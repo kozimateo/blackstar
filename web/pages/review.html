@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review queue</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+<header class="top"><nav><a href="/review">Queue</a><a href="#matches">Matches</a></nav><a class="bs-mark" href="/" aria-label="Black Star home"><canvas aria-hidden="true"></canvas></a></header><script src="/static/bs-mark.js" defer></script>
+<main>
+  <div id="login" class="card" hidden>
+    <h1>Reviewer login</h1>
+    <p class="muted">Paste the token from <span class="mono">cli reviewer-add</span>.</p>
+    <div class="row"><label class="grow"><span class="muted">Token</span><br><input id="tok" type="password" style="width:100%" autocomplete="off"></label>
+    <button class="primary" id="go">Log in</button></div><p id="lerr" class="muted"></p>
+  </div>
+  <section id="app" hidden>
+    <h1>Review queue</h1>
+    <div class="row"><label>Status <select id="st"><option value="new,reviewing,need_data">open</option><option value="confirmed">confirmed</option><option value="published">published</option><option value="dismissed">dismissed</option></select></label></div>
+    <div class="table-wrap"><table><thead><tr><th>Case</th><th>Tier</th><th>Score</th><th>Value €</th><th>Families</th><th>Summary</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <h2 id="matches">Entity matches to check (0.80–0.95)</h2>
+    <div id="mrows"></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(p, o) { const r = await fetch(p, o); if (r.status === 401) { $("#login").hidden = false; $("#app").hidden = true; throw 0; } return r.json(); }
+async function load() {
+  const rows = await api("/api/review/queue?status=" + $("#st").value);
+  $("#app").hidden = false;
+  $("#rows").innerHTML = rows.map(c => `<tr><td><a href="/review/case/${c.id}">#${c.id}</a>${c.names_person ? ' <span class="pill">person</span>' : ''}</td>
+    <td><span class="pill tier-${c.tier}">${c.tier}</span></td><td class="mono">${c.score.toFixed(0)}</td>
+    <td class="mono">${c.value_eur ? Math.round(c.value_eur).toLocaleString() : ""}</td><td>${(c.families||[]).join(" ")}</td><td>${esc(c.summary).slice(0,220)}</td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Nothing in this queue.</td></tr>`;
+  const m = await api("/api/review/matches");
+  $("#mrows").innerHTML = m.map(x => `<div class="card row"><div class="grow"><b>${esc(x.a.name)}</b> ↔ <b>${esc(x.b.name)}</b>
+     <div class="muted mono">p=${x.p} · ${esc(JSON.stringify(x.features))}</div></div>
+     <button onclick="decide(${x.id},true)">Same entity</button><button onclick="decide(${x.id},false)">Different</button></div>`).join("")
+     || `<p class="muted">No pending matches.</p>`;
+}
+async function decide(id, accept) { await api(`/api/review/matches/${id}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({accept})}); load(); }
+$("#go").onclick = async () => { const r = await fetch("/api/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({token: $("#tok").value})});
+  if (r.ok) { $("#login").hidden = true; load(); } else $("#lerr").textContent = "That token didn't work."; };
+$("#st").onchange = load; load().catch(()=>{});
+</script>
+</body></html>

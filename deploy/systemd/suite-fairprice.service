@@ -1,0 +1,17 @@
+[Unit]
+Description=M3 Fair Price: TED priced awards and models
+After=network-online.target
+
+[Service]
+TimeoutStartSec=6h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli fairprice-sync --years 2023-2026
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

@@ -1,0 +1,10 @@
+[Unit]
+Description=M6 Promise Ledger: statements, links, status (timer)
+
+[Timer]
+OnCalendar=*-*-* 04:40:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

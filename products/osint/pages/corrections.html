@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrections and right of reply</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <h1>Corrections and right of reply</h1>
+  <p class="muted">If something we publish is wrong, or you are named and want to reply, tell us. A reviewer reads every message; accepted corrections and replies are published next to the case.</p>
+  <div class="card">
+    <div class="row"><select id="kind"><option value="correction">Correction</option><option value="reply">Reply (I am named)</option></select><input id="case" placeholder="Case number (optional)" style="width:180px"></div>
+    <textarea id="msg" rows="7" style="width:100%;margin-top:8px" placeholder="What is wrong, and how do you know? Links to documents help."></textarea>
+    <input id="contact" placeholder="How can we reach you? (optional)" style="width:100%;margin-top:8px">
+    <button class="primary" id="send" style="margin-top:8px">Send</button><p id="res" class="muted"></p>
+  </div>
+</main>
+<footer>We use your contact only to answer you.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const c0 = new URLSearchParams(location.search).get("case"); if (c0) $("#case").value = c0;
+$("#send").onclick = async () => {
+  try {
+    const r = await getJSON("/api/public/correction", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({kind: $("#kind").value, case_id: +$("#case").value || null, message: $("#msg").value, contact: $("#contact").value || null})});
+    $("#res").textContent = r.detail;
+  } catch (e) { $("#res").textContent = "Please write at least a sentence (10 characters)."; }
+};
+</script></body></html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=Daily O2 document metadata
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli docs-xray
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

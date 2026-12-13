@@ -1,0 +1,15 @@
+# secrets and local data: never commit
+.env
+*.env
+!deploy/env.example
+data/
+*.db
+*.sqlite*
+# private review material (named people, cases waiting for review)
+docs/reports/person-audit-*
+docs/reports/review-batch-*
+# build and test leftovers
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/

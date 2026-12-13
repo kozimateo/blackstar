@@ -1,0 +1,10 @@
+[Unit]
+Description=Plot Watch: check every plot on new Sentinel-2 passes (timer)
+
+[Timer]
+OnCalendar=*-*-* 00/6:10:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

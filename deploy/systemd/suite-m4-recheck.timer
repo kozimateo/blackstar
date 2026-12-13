@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily M4 silent-edit recheck (timer)
+
+[Timer]
+OnCalendar=*-*-* 01:20:00
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

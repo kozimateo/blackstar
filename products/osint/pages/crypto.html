@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Trail</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><style> .mono { word-break: break-all; } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="filaments"><canvas tabindex="0" aria-label="Interactive illustration. A wallet traced a few hops toward sanctioned addresses."></canvas><figcaption><span>A wallet traced a few hops toward sanctioned addresses.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Crypto Trail</h1>
+  <p class="muted">Is a wallet on a sanctions list, or within two steps of sanctioned addresses, sanctioned mixers or reported scams? Known addresses come only from public sources; we never guess who owns an anonymous wallet.</p>
+  <form class="row" id="f"><input id="a" class="grow mono" placeholder="Bitcoin or Ethereum address"><button class="primary">Check</button></form>
+  <div class="card" id="out" hidden></div>
+  <h2>Addresses we watch (published by their owners)</h2><div class="card" id="w"></div>
+</main>
+<footer>Lists: US Treasury OFAC SDN digital currency addresses (public domain), reported scam lists. Explorers: Blockstream (Bitcoin), Blockscout / Etherscan (Ethereum). Anyone can send funds to a public address: exposure is a lead, not guilt.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const p0 = new URLSearchParams(location.search).get("address"); if (p0) { $("#a").value = p0; go(); }
+$("#f").onsubmit = e => { e.preventDefault(); go(); };
+async function go() {
+  $("#out").hidden = false; $("#out").textContent = "Following the money (up to 2 steps)…";
+  try {
+    const r = await getJSON("/api/crypto/check?address=" + encodeURIComponent($("#a").value.trim()));
+    $("#out").innerHTML = (r.listed ? `<p><span class="pill tier-high">${esc(r.listed.category)}</span> ${esc(r.listed.label)} — ${esc(r.listed.source)}</p>` : "<p>Not on the lists we hold.</p>") +
+      (r.paths.length ? r.paths.slice(0, 15).map(pp => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${pp.hops} step(s)</b> to ${esc(pp.category)}: ${esc(pp.label)}<div class="faint mono">${pp.steps.map(s => `${esc(s.from.slice(0, 12))}… → ${esc(s.to.slice(0, 12))}… (${s.value}) tx ${esc(String(s.tx).slice(0, 14))}…`).join("<br>")}</div></div>`).join("") : `<p class="muted">No path to a listed address within 2 steps (checked ${r.checked} addresses).</p>`);
+  } catch (e) { $("#out").textContent = e.message; }
+}
+getJSON("/api/crypto/watched").then(d => { table($("#w"), d.watched, [["label", "Owner (as published)"], ["address", "Address", v => `<span class="mono">${esc(v)}</span>`], ["source_url", "Source", v => `<a href="${esc(v)}" target="_blank" rel="noopener">link</a>`], ["paths_in", "Paths in"]]);
+  $("#w").insertAdjacentHTML("afterbegin", `<p class="faint">On lists: ${Object.entries(d.counts).map(([k, v]) => k + " " + v).join(" · ")}</p>`); });
+</script><script src="/static/bs-cloud.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

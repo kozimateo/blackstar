@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image &amp; Video Lab</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><style> #ela { max-width: 100%; border: 1px solid var(--line); border-radius: 0; } .pt-ai, .pt-edited, .pt-reused { color: var(--warn); } .pt-authentic { color: var(--good); } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="lens"><canvas tabindex="0" aria-label="Interactive illustration. Error levels, metadata and earlier copies of a picture."></canvas><figcaption><span>Error levels, metadata and earlier copies of a picture.</span><span>Photo: NASA KSC-05PD-1819 (public domain) · readouts are examples</span></figcaption></figure>
+  <h1>Image &amp; Video Lab</h1>
+  <p class="muted">One upload: metadata, signs of editing or AI generation written in the file, an error-level heat map, a first-seen check in our archive, links to reverse image search, and — if you give a place and time — the Geo-Truth checks. Nothing you upload is kept.</p>
+  <div class="card">
+    <input type="file" id="file" accept="image/*,video/*">
+    <div class="row" style="margin-top:8px"><input id="lat" placeholder="latitude (optional)"><input id="lon" placeholder="longitude"><input id="when" placeholder="2026-05-01T14:30+03:00"></div>
+    <button class="primary" id="go" style="margin-top:8px">Analyse</button>
+  </div>
+  <div id="out"></div>
+</main>
+<footer>Error level analysis shows where a JPEG was saved differently; it is a map to look at, not a verdict. AI generation is reported only from markers written in the file.</footer>
+<script src="/static/wd.js"></script>
+<script>
+$("#go").onclick = async () => {
+  const f = $("#file").files[0]; if (!f) return;
+  const fd = new FormData(); fd.append("file", f);
+  for (const k of ["lat", "lon", "when"]) if ($("#" + k).value.trim()) fd.append(k, $("#" + k).value.trim());
+  $("#out").innerHTML = '<p class="muted">Analysing…</p>';
+  try {
+    const r = await getJSON("/api/imagelab", {method: "POST", body: fd});
+    $("#out").innerHTML = `<div class="card"><div class="muted">Result</div><div class="score" style="font-size:26px">${esc(r.verdict)}</div><p class="faint">${esc(r.note)}</p>
+      ${r.findings.map(x => `<div class="pt-${x.points}">• ${esc(x.sign)} <span class="faint">(${x.weight})</span></div>`).join("")}</div>
+      ${r.ela.heatmap ? `<div class="card"><div class="muted">Error level heat map (score ${r.ela.score})</div><img id="ela" src="${r.ela.heatmap}" alt="error level analysis"></div>` : ""}
+      <div class="card"><div class="muted">Search where else it appears (upload it there):</div>${r.reverse_search.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ")}</div>`;
+  } catch (e) { $("#out").innerHTML = `<p>${esc(e.message)}</p>`; }
+};
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link Check: is this link safe?</title><meta name="description" content="Paste any link and get a 0-100 trust score with plain reasons.">
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  .hero { margin: 8px 0 14px; } .hero p { margin: 4px 0 0; }
+  form.check { display: flex; gap: 8px; flex-wrap: wrap; } form.check input { flex: 1 1 260px; min-width: 0; }
+  .verdict { display: flex; gap: 16px; align-items: center; }
+  .verdict .label { font-size: 22px; font-weight: 700; }
+  .bar { height: 6px; background: var(--surface-2); border-radius: 0; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; }
+  .facts dt { color: var(--muted); } .facts dd { margin: 0; word-break: break-all; }
+  ol.hops { padding-left: 20px; margin: 0; font-size: 13px; } ol.hops li { word-break: break-all; padding: 3px 0; }
+  .detail { display: block; color: var(--muted); font-size: 13px; margin-left: 1.4em; }
+  #busy { display: none; } .loading #busy { display: inline; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="beam"><canvas tabindex="0" aria-label="Interactive illustration. How a link is taken apart and scored."></canvas><figcaption><span>How a link is taken apart and scored.</span><span>Illustration with example data</span></figcaption></figure>
+  <div class="hero"><h1>Link Check</h1>
+    <p class="muted">Paste a link from a message or email. We open it safely on our server (no scripts run) and tell you how much to trust it.</p></div>
+  <form class="check" id="f">
+    <input id="u" name="u" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="https://example.com/…" aria-label="Link to check" required>
+    <button class="primary" type="submit">Check</button>
+  </form>
+  <p class="faint" style="font-size:12px">We don't keep a record of the links you check. Results are only saved if you press Share (kept 7 days).</p>
+  <p id="busy" class="muted">Checking… this takes up to 15 seconds.</p>
+  <p id="err" class="v-dangerous"></p>
+  <section id="out" hidden>
+    <div class="card">
+      <div class="verdict"><div class="score" id="score"></div>
+        <div class="grow"><div class="label" id="verdict"></div><div class="muted mono" id="dest" style="font-size:13px;word-break:break-all"></div>
+          <div class="bar"><i id="barfill"></i></div></div></div>
+    </div>
+    <h2>Why</h2>
+    <div class="card"><ul class="reasons" id="reasons"></ul></div>
+    <h2>Domain</h2>
+    <div class="card"><dl class="facts" id="facts"></dl></div>
+    <div id="hopsbox" hidden><h2>Redirect chain</h2><div class="card"><ol class="hops" id="hops"></ol></div></div>
+    <p id="skipped" class="faint" style="font-size:12px"></p>
+    <div class="row"><button id="share" type="button">Share result</button><span id="sharelink" class="mono" style="word-break:break-all"></span></div>
+  </section>
+  <div class="card" style="margin-top:24px"><b>Tips</b>
+    <ul class="muted" style="margin:6px 0 0;padding-left:18px">
+      <li>Banks, couriers and tax offices never ask for passwords or card numbers through a link in a text.</li>
+      <li>A "Safe" score isn't a guarantee: if a message pressures you to act fast, stop and call the company on a number you already know.</li>
+    </ul></div>
+</main>
+<footer>Link Check uses public registry data (RDAP), certificate logs (crt.sh) and public phishing lists. It's a guide, not a guarantee.</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let last = null;
+function color(v) { return v === "Safe" ? "var(--good)" : v === "Suspicious" ? "var(--warn)" : "var(--bad)"; }
+function render(r) {
+  last = r; $("#out").hidden = false;
+  $("#score").textContent = r.score; $("#score").style.color = color(r.verdict);
+  $("#verdict").textContent = r.verdict; $("#verdict").style.color = color(r.verdict);
+  $("#barfill").style.width = r.score + "%"; $("#barfill").style.background = color(r.verdict);
+  $("#dest").textContent = r.final_url !== r.url ? "Goes to " + r.final_url : r.url;
+  $("#reasons").innerHTML = r.reasons.map(x => `<li class="${x.kind}"><span class="sign">${x.kind === "good" ? "+" : x.kind === "bad" ? "−" : "·"}</span>${esc(x.text)}${x.detail ? `<span class="detail">${esc(x.detail)}</span>` : ""}</li>`).join("") || "<li class='muted'>No signals either way.</li>";
+  const d = r.domain || {};
+  const f = [["Domain", d.name + (d.unicode ? ` (shown as ${d.unicode})` : "")], ["Registered", d.registered ? `${d.registered}` : "unknown"],
+    ["Registrar", d.registrar], ["Expires", d.expires], ["First certificate", d.cert_first_seen], ["Popularity", d.rank ? "#" + d.rank.toLocaleString() : "not in top sites"],
+    ["Hosted on", d.platform], ["Name servers", (d.nameservers || []).join(", ")], ["Page title", (r.page || {}).title]];
+  $("#facts").innerHTML = f.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("");
+  $("#hopsbox").hidden = !(r.redirects && r.redirects.length > 1);
+  $("#hops").innerHTML = (r.redirects || []).map(h => `<li><span class="muted">${esc(h.status ?? "error")}</span> ${esc(h.url)}</li>`).join("");
+  $("#skipped").textContent = r.skipped && r.skipped.length ? "Not checked: " + r.skipped.join("; ") : "";
+  $("#share").hidden = !!r.share_id; $("#sharelink").textContent = r.share_id ? location.origin + "/r/" + r.share_id : "";
+}
+async function run(url, share) {
+  $("#err").textContent = ""; document.body.classList.add("loading");
+  try {
+    const r = await fetch("/api/check", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({url, share})});
+    const j = await r.json();
+    if (!r.ok) { $("#err").textContent = j.detail || "Check failed"; return; }
+    render(j);
+  } catch (e) { $("#err").textContent = "Network error, try again."; }
+  finally { document.body.classList.remove("loading"); }
+}
+$("#f").addEventListener("submit", e => { e.preventDefault(); run($("#u").value.trim(), false); });
+$("#share").addEventListener("click", () => last && run(last.url, true));
+const m = location.pathname.match(/^\/r\/([\w-]+)$/);
+if (m) fetch("/api/r/" + m[1]).then(r => r.json().then(j => r.ok ? render(j) : ($("#err").textContent = j.detail)));
+const q = new URLSearchParams(location.search).get("url"); if (q) { $("#u").value = q; run(q, false); }
+</script>
+<script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

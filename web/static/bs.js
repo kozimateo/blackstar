@@ -1,0 +1,138 @@
+/* Black Star: the tool launcher and nav behaviour, loaded on every page by the shared nav.
+   Press / or Ctrl+K (Cmd+K on a Mac) anywhere to find a tool. Nothing typed here leaves the page,
+   except when you choose "Search public records", which opens /search?q=... like the home page form. */
+(function () {
+  "use strict";
+  var TOOLS = [
+    ["Everyday checks", "Link Check", "/tools/link-check", "Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100.", "url phishing domain"],
+    ["Everyday checks", "Scam Radar", "/tools/scam-radar", "Paste a suspicious text, SMS or email. Checks its links, numbers and bank details.", "sms email message fraud"],
+    ["Everyday checks", "Real Company", "/tools/company", "Is this company real? Age, owners, directors, sanctions, website and public contracts.", "business registry"],
+    ["Everyday checks", "Money Finder", "/tools/money-finder", "Search official US sites for unclaimed money in your name.", "unclaimed property"],
+    ["Everyday checks", "Privacy Check", "/tools/privacy-check", "A 10-minute checklist: who can see your location, devices and app access.", "iphone android location"],
+    ["Everyday checks", "Rental Check", "/tools/rental-check", "Is this holiday rental real? Registration number, price, photos and payment links.", "airbnb booking listing"],
+    ["Everyday checks", "Plot Watch", "/tools/plot-watch", "Changes to land and building plots over time.", "land building"],
+    ["Watch", "Cam Monitor", "/tools/cams", "Thousands of official public traffic and road-weather cameras on one map.", "camera traffic map"],
+    ["Watch", "Street HUD", "/tools/street-hud", "Point your camera at the street: vehicles detected and labelled live, on your device.", "camera live detection vehicles night vision"],
+    ["Watch", "Road Radar", "/tools/road-radar", "Live vehicle speed estimates from your camera; the screen flashes red over the limit.", "speed camera traffic live"],
+    ["Watch", "Watch", "/tools/watch", "Disruptions, aircraft and satellite passes.", "aircraft satellite ships"],
+    ["Watch", "Geo-Truth", "/tools/geo-truth", "Was this photo really taken there, then?", "photo location exif"],
+    ["Watchdog", "Watchdog modules", "/tools/watchdog", "How public money and public power are used. Every result is a signal, with sources.", "hub"],
+    ["Watchdog", "Fair Price", "/tools/fair-price", "What a road, building or laptop should have cost, from comparable contracts.", "procurement"],
+    ["Watchdog", "Copy-Paste Consultants", "/tools/copy-paste", "Paid studies checked for copied text and cost per original page.", "plagiarism"],
+    ["Watchdog", "Promise Ledger", "/tools/promises", "Government promises tracked to money and to the ground.", ""],
+    ["Watchdog", "Mirror Gap", "/tools/mirror-gap", "Exports one country reports against imports the other reports.", "trade sanctions"],
+    ["Watchdog", "Election Fingerprint", "/tools/elections", "Established statistical tests on polling-station results.", "vote"],
+    ["Watchdog", "Profit Shift Radar", "/tools/profit-shift", "Where large groups book profits and pay tax.", "tax"],
+    ["Watchdog", "Offshore Property", "/tools/property", "Property held through overseas companies, checked against sanctions and public office.", "real estate"],
+    ["Watchdog", "Claim vs Plume", "/tools/plumes", "Company climate claims next to measured emissions and methane plumes.", "methane climate"],
+    ["Watchdog", "Double Dip", "/tools/double-dip", "The same project funded by several donors.", "grants"],
+    ["Watchdog", "Risk Forecast", "/tools/risk", "Where to watch in the next 90 days: regions and buyers, never people.", ""],
+    ["Watchdog", "Citizen Check", "/tools/citizen-check", "Photograph a public works site from the street.", "survey"],
+    ["Investigate", "Places", "/tools/place", "Everything public about a point on the map.", "place time machine"],
+    ["Investigate", "Infra X-ray", "/tools/infra", "Which websites share an operator.", "hosting dns"],
+    ["Investigate", "Media Ownership", "/tools/media", "Who owns each outlet.", "news"],
+    ["Investigate", "Court & Gazette Watch", "/tools/courts", "Insolvencies and court decisions about organisations.", "legal"],
+    ["Investigate", "Crypto Trail", "/tools/crypto", "Sanctions exposure of a wallet.", "bitcoin wallet"],
+    ["Investigate", "Image Lab", "/tools/image-lab", "Editing, AI markers, place and time in a picture or clip.", "video forensic"],
+    ["Space", "Sky Sweep", "/tools/sky-sweep", "Look up a star in NASA's archive, or check whether a dip you found is a known planet.", "exoplanet tess gaia telescope"],
+    ["Records", "Published cases", "/cases", "Reviewed cases with their sources and right of reply.", ""],
+    ["Records", "Methods", "/methods", "How every check works.", ""],
+    ["Records", "Corrections", "/corrections", "Corrections and right of reply.", ""],
+    ["Records", "Journalists", "/leads", "Lead queue for reporters.", ""]
+  ];
+  var pal, input, list, items = [], idx = 0, opener = null;
+
+  function score(t, q) {
+    var name = t[1].toLowerCase(), hay = (t[1] + " " + t[0] + " " + t[3] + " " + t[4]).toLowerCase(), s = 0;
+    var parts = q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (hay.indexOf(p) < 0) return -1;
+      s += name.indexOf(p) === 0 ? 3 : name.indexOf(p) > 0 ? 2 : 1;
+    }
+    return s;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function build() {
+    pal = document.createElement("div");
+    pal.className = "bs-pal"; pal.setAttribute("role", "dialog"); pal.setAttribute("aria-modal", "true"); pal.setAttribute("aria-label", "Find a tool");
+    pal.innerHTML = '<div class="box"><div class="q"><span>$</span><input type="text" autocomplete="off" spellcheck="false" placeholder="Find a tool, or type something to search public records" aria-label="Find a tool"></div><ul role="listbox"></ul><div class="foot"><span>↑ ↓ choose</span><span>Enter open</span><span>Esc close</span></div></div>';
+    document.body.appendChild(pal);
+    input = pal.querySelector("input"); list = pal.querySelector("ul");
+    input.addEventListener("input", render);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Enter") { e.preventDefault(); go(); }
+      else if (e.key === "Tab") { e.preventDefault(); move(e.shiftKey ? -1 : 1); }
+    });
+    pal.addEventListener("mousedown", function (e) { if (e.target === pal) close(); });
+    list.addEventListener("mousemove", function (e) {
+      var a = e.target.closest("a"); if (!a) return; var n = +a.getAttribute("data-i"); if (n !== idx) { idx = n; mark(); }
+    });
+  }
+  function render() {
+    var q = input.value.trim(), rows = [];
+    if (!q) rows = TOOLS.map(function (t) { return t; });
+    else {
+      var scored = [];
+      TOOLS.forEach(function (t) { var s = score(t, q); if (s >= 0) scored.push([s, t]); });
+      scored.sort(function (a, b) { return b[0] - a[0]; });
+      rows = scored.map(function (x) { return x[1]; });
+    }
+    items = rows.map(function (t) { return { href: t[2], title: t[1], sub: t[3], tag: t[0] }; });
+    if (q) items.push({ href: "/search?q=" + encodeURIComponent(q), title: "Search public records for “" + q + "”", sub: "Organisations, officials in their public role, places, websites, wallets and documents.", tag: "Search" });
+    idx = 0; list.innerHTML = items.map(function (it, i) {
+      return '<li><a href="' + esc(it.href) + '" data-i="' + i + '" role="option"><b>' + esc(it.title) + '</b><em>' + esc(it.tag) + '</em><small>' + esc(it.sub) + '</small></a></li>';
+    }).join("") || '<li class="none">Nothing matches.</li>';
+    mark();
+  }
+  function mark() {
+    var els = list.querySelectorAll("a");
+    for (var i = 0; i < els.length; i++) {
+      var on = i === idx; els[i].classList.toggle("on", on); els[i].setAttribute("aria-selected", on ? "true" : "false");
+      if (on) { var t = els[i].offsetTop, h = els[i].offsetHeight; if (t < list.scrollTop) list.scrollTop = t - 6; else if (t + h > list.scrollTop + list.clientHeight) list.scrollTop = t + h - list.clientHeight + 6; }
+    }
+  }
+  function move(d) { if (!items.length) return; idx = (idx + d + items.length) % items.length; mark(); }
+  function go() { if (items[idx]) location.href = items[idx].href; }
+  function open() {
+    if (!pal) build();
+    opener = document.activeElement; input.value = ""; render(); pal.classList.add("open"); document.documentElement.style.overflow = "hidden"; input.focus();
+  }
+  function close() {
+    if (!pal) return; pal.classList.remove("open"); document.documentElement.style.overflow = "";
+    if (opener && opener.focus) try { opener.focus(); } catch (e) { }
+  }
+  function typing(el) { return el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable); }
+
+  document.addEventListener("keydown", function (e) {
+    var isOpen = pal && pal.classList.contains("open");
+    if (e.key === "Escape" && isOpen) { e.preventDefault(); close(); return; }
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); isOpen ? close() : open(); return; }
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !isOpen && !typing(document.activeElement)) { e.preventDefault(); open(); }
+  });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".bs-launch")) open(); });
+
+  /* nav: mark the current page, keep it in view, show a fade only while more links lie to the right */
+  function navInit() {
+    var nav = document.querySelector("header.top nav"); if (!nav) return;
+    var path = location.pathname.replace(/\/+$/, "") || "/", best = null, bl = -1;
+    nav.querySelectorAll("a").forEach(function (a) {
+      var h = a.getAttribute("href").replace(/\/+$/, "") || "/";
+      var hit = path === h || (h !== "/tools" && path.indexOf(h + "/") === 0);
+      if (hit && h.length > bl) { best = a; bl = h.length; }
+    });
+    if (best) { best.setAttribute("aria-current", "page"); var c = best.offsetLeft - (nav.clientWidth - best.offsetWidth) / 2; nav.scrollLeft = Math.max(0, c); }
+    function fade() { if (nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4) nav.setAttribute("data-more", ""); else nav.removeAttribute("data-more"); }
+    nav.addEventListener("scroll", fade, { passive: true }); window.addEventListener("resize", fade); fade();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", navInit); else navInit();
+  /* halo rims on tool tiles follow the pointer */
+  document.addEventListener("pointermove", function (e) {
+    var a = e.target.closest && e.target.closest(".mods a.card"); if (!a) return;
+    var r = a.getBoundingClientRect(); a.style.setProperty("--mx", (e.clientX - r.left) + "px"); a.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+  window.BlackStar = { open: open, tools: TOOLS };
+})();

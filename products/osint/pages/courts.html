@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Court &amp; Gazette Watch</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="courts"><canvas tabindex="0" aria-label="Interactive illustration. Gazette notices and court decisions matched to organisations."></canvas><figcaption><span>Gazette notices and court decisions matched to organisations.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Court &amp; Gazette Watch</h1>
+  <p class="muted">Insolvencies, gazette notices and court decisions about organisations, matched to the companies and public bodies in our data, with alerts for watchlists. Personal insolvencies and notices about private people are never read.</p>
+  <label class="muted"><input type="checkbox" id="m"> only notices matched to organisations we track</label>
+  <div class="card" id="list"></div>
+</main>
+<footer>Sources: The Gazette (UK official public record, Open Government Licence), CourtListener (US courts, Free Law Project), Diavgeia. A name match is a lead: open the notice.</footer>
+<script src="/static/wd.js"></script>
+<script>
+async function load() {
+  const d = await getJSON("/api/gazette" + ($("#m").checked ? "?matched=true" : ""));
+  table($("#list"), d.notices, [["published", "Date"], ["kind", "Notice"], ["title", "Organisation", (v, r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(v)}</a>`], ["country", ""], ["entities", "Matched", v => v.length ? '<span class="pill tier-high">' + v.length + "</span>" : ""]]);
+}
+$("#m").onchange = load; load();
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

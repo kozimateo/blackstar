@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead queue</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <h1>Lead queue</h1>
+  <p class="muted">For journalists with an account: cases confirmed by reviewers but not yet published, with their evidence. Claim one to tell the team you are working on it. Journalists can't change verdicts.</p>
+  <div class="row" id="login"><input id="tok" type="password" placeholder="Your access code" class="grow"><button class="primary" id="go">Open</button></div>
+  <div class="card" id="list" hidden></div>
+</main>
+<footer>Evidence packs contain archived copies of the public sources with their fingerprints.</footer>
+<script src="/static/wd.js"></script>
+<script>
+let tok = "";
+$("#go").onclick = () => { tok = $("#tok").value.trim(); load(); };
+async function load() {
+  try {
+    const d = await getJSON("/api/leads", {headers: {authorization: "Bearer " + tok}});
+    $("#login").hidden = true; $("#list").hidden = false;
+    table($("#list"), d.leads, [["summary", "Lead", (v, r) => `<a href="#" data-c="${r.id}">${esc(v)}</a>`], ["tier", "Level"], ["value_eur", "Money", eur], ["claimed_by", "Claimed by", (v, r) => v.length ? v.map(esc).join(", ") : `<button data-claim="${r.id}">Claim</button>`]]);
+    document.querySelectorAll("button[data-claim]").forEach(b => b.onclick = async () => { await getJSON(`/api/leads/${b.dataset.claim}/claim`, {method: "POST", headers: {authorization: "Bearer " + tok, "content-type": "application/json"}, body: "{}"}); load(); });
+    document.querySelectorAll("a[data-c]").forEach(a => a.onclick = async ev => { ev.preventDefault(); const c = await getJSON("/api/review/case/" + a.dataset.c, {headers: {authorization: "Bearer " + tok}});
+      a.insertAdjacentHTML("afterend", `<div class="faint" style="font-size:13px">${c.flags.map(f => esc(f.detector + ": " + (f.summary || ""))).join("<br>")}<br>Sources: ${c.documents.map(d => `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.url.slice(0, 60))}</a>`).join(", ")}</div>`); });
+  } catch (e) { alert("That code doesn't open the lead queue."); }
+}
+</script></body></html>

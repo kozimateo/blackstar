@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh phishing/malware lists (timer)
+
+[Timer]
+OnCalendar=*:07
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

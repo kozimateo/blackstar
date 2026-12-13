@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citizen Check</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  #map { height: 52vh; min-height: 300px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
+  .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9); }
+  .leaflet-container { background: var(--bg); font: inherit; } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { background: rgba(0,0,0,.7) !important; color: var(--muted) !important; } .leaflet-control-attribution a { color: var(--muted) !important; }
+  #map { height: 40vh; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-lidar="/static/scans/il-town.bin" data-v="site"><canvas tabindex="0" aria-label="Interactive illustration. A public works site, checked from the street and from above."></canvas><figcaption><span>A public works site, checked from the street and from above.</span><span>Real laser scan: USGS 3DEP LiDAR, a small town in Illinois (public domain) · labels are examples</span></figcaption></figure>
+  <h1>Citizen Check</h1>
+  <p class="muted">Help settle what satellites can't see: photograph a public works site from the street. Photos are checked (the photo's own GPS and time, daylight and weather, duplicates), faces and number plates are blurred automatically, and three agreeing photos from different people give the verdict.</p>
+  <div class="card" id="rules"><b>Rules</b><ul class="muted" style="margin:6px 0 0 18px;padding:0">
+    <li>Public spaces only. Never enter private property or building sites.</li><li>Only public works sites get tasks; never homes.</li>
+    <li>Your area is stored rounded to about 1 km; no name or address is asked.</li><li>Your camera's location must be on for the photo.</li></ul></div>
+  <div class="card" id="joinbox">
+    <div class="row"><input id="handle" placeholder="Nickname (optional)" maxlength="40" class="grow"><select id="radius"><option value="3">3 km</option><option value="5" selected>5 km</option><option value="10">10 km</option></select></div>
+    <p class="muted" style="font-size:13px">Tap the map to set your area.</p>
+    <label class="muted" style="font-size:13px"><input type="checkbox" id="consent"> I accept the rules above</label>
+    <div class="row" style="margin-top:8px"><button class="primary" id="join">Join</button><input id="tok" placeholder="…or paste your code" class="grow"><button id="use">Use code</button></div>
+    <p id="jmsg" class="muted"></p>
+  </div>
+  <div id="map"></div>
+  <div class="card" id="me" hidden></div>
+  <div class="card" id="up" hidden>
+    <div id="tname" class="muted"></div>
+    <div class="row"><input type="file" id="file" accept="image/*" capture="environment" class="grow">
+      <select id="label"><option value="built">Built</option><option value="partly_built">Partly built</option><option value="nothing">Nothing there</option></select>
+      <button class="primary" id="send">Send</button></div>
+    <p id="umsg"></p>
+  </div>
+</main>
+<footer>Photos are kept only in their blurred form, without metadata. Verified labels are attached to the case; contributors are never named.</footer>
+<script src="/static/vendor/leaflet/leaflet.js"></script><script src="/static/wd.js"></script>
+<script>
+let token = "", area = null, marker = null, task = null;
+const map = L.map("map").setView([38.4, 23.8], 6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 17, attribution: "© OpenStreetMap"}).addTo(map);
+map.on("click", e => { if (token) return; area = e.latlng; marker ? marker.setLatLng(area) : marker = L.circleMarker(area, {radius: 8, color: "var(--accent)"}).addTo(map); });
+getJSON("/api/citizen/tasks").then(d => d.tasks.forEach(t => L.circleMarker([t.lat, t.lon], {radius: 5, color: "#000", weight: 1, fillColor: t.status === "verified" ? "#5dc082" : "#848487", fillOpacity: .8}).bindPopup(esc(t.name) + (t.label ? "<br>Verified: " + t.label : "")).addTo(map)));
+$("#join").onclick = async () => {
+  if (!area) { $("#jmsg").textContent = "Tap the map to set your area first."; return; }
+  try {
+    const r = await getJSON("/api/citizen/join", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({handle: $("#handle").value || "contributor", lat: area.lat, lon: area.lng, radius_km: +$("#radius").value, consent: $("#consent").checked})});
+    token = r.token; $("#jmsg").innerHTML = `Your code (shown once, keep it): <span class="mono">${esc(r.token)}</span>`; me();
+  } catch (e) { $("#jmsg").textContent = e.message; }
+};
+$("#use").onclick = () => { token = $("#tok").value.trim(); me(); };
+async function me() {
+  try {
+    const r = await getJSON("/api/citizen/me", {headers: {"x-citizen-token": token}});
+    $("#me").hidden = false;
+    $("#me").innerHTML = `<b>${esc(r.handle)}</b> · ${r.points} points · reputation ${num(r.reputation * 100)}%<h2>Tasks near you</h2>` + (r.tasks.length ? r.tasks.map(t => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><a href="#" data-id="${t.id}" data-name="${esc(t.name)}">${esc(t.name)}</a></div>`).join("") : '<p class="muted">No open tasks in your area right now.</p>');
+    $("#me").querySelectorAll("a[data-id]").forEach(a => a.onclick = ev => { ev.preventDefault(); task = +a.dataset.id; $("#up").hidden = false; $("#tname").textContent = a.dataset.name; });
+  } catch (e) { $("#jmsg").textContent = "That code doesn't work."; }
+}
+$("#send").onclick = async () => {
+  const f = $("#file").files[0]; if (!f || !task) return;
+  const fd = new FormData(); fd.append("file", f); fd.append("label", $("#label").value);
+  $("#umsg").textContent = "Checking…";
+  try {
+    const r = await getJSON(`/api/citizen/tasks/${task}/photo`, {method: "POST", headers: {"x-citizen-token": token}, body: fd});
+    $("#umsg").innerHTML = r.accepted ? `Accepted, thank you. ${r.task_status === "verified" ? "The site is now verified." : ""}` : "Not accepted: " + r.reasons.map(esc).join("; ");
+  } catch (e) { $("#umsg").textContent = e.message; }
+};
+</script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-lidar.js"></script></body></html>

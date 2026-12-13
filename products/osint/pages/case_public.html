@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><style> .chk { padding: 10px 0; border-bottom: 1px solid var(--line); } </style></head>
+<body>
+{{nav}}
+<main>
+  <div id="c"><p class="muted">Loading…</p></div>
+  <div class="card"><b>Is something wrong or missing?</b> <a id="corr" href="/corrections">Send a correction or a reply</a> — accepted ones are published here.</div>
+</main>
+<footer>Signals from public data, reviewed by people. Innocent explanations are listed with every check.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const id = location.pathname.split("/").pop(); $("#corr").href = "/corrections?case=" + id;
+getJSON("/api/public/cases/" + id).then(c => {
+  document.title = "Case " + c.id;
+  $("#c").innerHTML = `<h1>${esc(c.summary || "Case " + c.id)}</h1><p class="muted">Level ${esc(c.tier)} · ${(c.families || []).join(", ")} · money involved ${eur(c.value_eur)}</p>
+    <div class="card">${c.checks.map(x => `<div class="chk"><b>${esc(x.check)}</b> ${esc(x.what)}<div>${esc(x.summary || "")}</div>
+      <div class="faint" style="font-size:13px">Could also be: ${x.innocent_explanations.map(esc).join("; ") || "–"}</div></div>`).join("")}</div>
+    ${c.corrections.length ? "<h2>Corrections and replies</h2><div class='card'>" + c.corrections.map(r => `<p>${esc(r.kind)} (${r.date || ""}): ${esc(r.reply)}</p>`).join("") + "</div>" : ""}`;
+}).catch(() => $("#c").innerHTML = "<h1>Not found</h1><p class='muted'>This case is not published.</p>");
+</script></body></html>

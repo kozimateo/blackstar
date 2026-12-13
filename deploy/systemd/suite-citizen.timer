@@ -1,0 +1,10 @@
+[Unit]
+Description=M8 Citizen Check: open tasks for undecided sites (timer)
+
+[Timer]
+OnCalendar=*-*-* 06:10:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

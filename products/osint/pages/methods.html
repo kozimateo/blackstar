@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methods</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <h1>How the checks work</h1>
+  <p class="muted">Every signal comes from one of these checks. Each has a version, a plain description and the innocent explanations we always show. The code and the backtests are published.</p>
+  <div id="m"></div>
+</main>
+<footer>A signal is a reason to look, never proof. Corrections: <a href="/corrections">/corrections</a>.</footer>
+<script src="/static/wd.js"></script>
+<script>getJSON("/api/public/methods").then(d => $("#m").innerHTML = d.areas.map(a => `<h2>${esc(a.area)}</h2><div class="card">${a.checks.map(c => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(c.id)}</b> <span class="faint">v${esc(c.version)}</span> ${esc(c.what)}
+  ${c.innocent_explanations.length ? `<div class="faint" style="font-size:13px">Innocent explanations: ${c.innocent_explanations.map(esc).join("; ")}</div>` : ""}</div>`).join("")}</div>`).join(""));</script>
+</body></html>

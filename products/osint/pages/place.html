@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Place Time Machine</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  #map { height: 50vh; min-height: 300px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
+  .leaflet-tile-pane .base { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9); }
+  .leaflet-container { background: var(--bg); font: inherit; } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { background: rgba(0,0,0,.7) !important; color: var(--muted) !important; } .leaflet-control-attribution a { color: var(--muted) !important; }
+  .leaflet-control-layers { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+  .scenes { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; } .scenes figure { margin: 0; flex: 0 0 160px; } .scenes img { width: 160px; height: 160px; object-fit: cover; border: 1px solid var(--line); border-radius: 0; background: #111; }
+  .scenes figcaption { font-size: 12px; color: var(--muted); } .sec h3 { margin: 10px 0 4px; font-size: 15px; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-lidar="/static/scans/sf-fidi.bin" data-v="place"><canvas tabindex="0" aria-label="Interactive illustration. Everything public about one spot, by day and by night."></canvas><figcaption><span>Everything public about one spot, by day and by night.</span><span>Real laser scan: USGS 3DEP LiDAR, San Francisco (public domain) · labels are examples</span></figcaption></figure>
+  <h1>Place Time Machine</h1>
+  <p class="muted">Click anywhere: satellite history, night lights, public projects and their money, permits, buildings, ground movement, fires, cameras, disasters, leaks, promises — everything public about that spot, with sources.</p>
+  <div id="map"></div>
+  <div id="out"></div>
+</main>
+<footer>Satellite: Copernicus Sentinel-2 (Earth Search, open). Night lights: NASA Black Marble via GIBS. Map © OpenStreetMap contributors. Each item links to its module and source.</footer>
+<script src="/static/vendor/leaflet/leaflet.js"></script><script src="/static/wd.js"></script>
+<script>
+const qp = new URLSearchParams(location.search);
+const map = L.map("map").setView([+(qp.get("lat") || 38.2), +(qp.get("lon") || 23.7)], qp.get("lat") ? 14 : 6);
+const base = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, attribution: "© OpenStreetMap", className: "base"}).addTo(map);
+const night = L.tileLayer("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png", {maxNativeZoom: 8, maxZoom: 18, opacity: .85, attribution: "NASA Black Marble (GIBS)"});
+L.control.layers({"Map": base}, {"Night lights (2016)": night}).addTo(map);
+let mk = null;
+map.on("click", e => go(e.latlng.lat, e.latlng.lng));
+if (qp.get("lat")) go(+qp.get("lat"), +qp.get("lon"));
+async function go(lat, lon) {
+  mk ? mk.setLatLng([lat, lon]) : mk = L.circleMarker([lat, lon], {radius: 8, color: "var(--accent)"}).addTo(map);
+  history.replaceState(null, "", `?lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}`);
+  $("#out").innerHTML = '<p class="muted">Gathering…</p>';
+  const d = await getJSON(`/api/place?lat=${lat}&lon=${lon}`);
+  const sec = (title, rows, f) => rows && rows.length ? `<div class="sec"><h3>${title} (${rows.length})</h3>${rows.slice(0, 12).map(f).join("")}</div>` : "";
+  $("#out").innerHTML = `<div class="card"><b>${d.lat}, ${d.lon}</b><div id="sats" class="scenes"><span class="faint">Loading satellite history…</span></div></div><div class="card">` +
+    sec("Public projects within 1 km", d.projects, p => `<div>${esc(p.name)} · ${eur(p.funded_eur)} · ${p.start || ""}–${p.end || ""} <span class="faint">${p.distance_m} m</span></div>`) +
+    sec("Building permits within 300 m", d.permits, p => `<div>${esc(p.kind || "permit")} · ${p.issued || ""} <span class="faint">${p.distance_m} m</span></div>`) +
+    sec("New buildings seen within 300 m", d.footprints, p => `<div>first seen ${p.first_seen || "?"} <span class="faint">${p.distance_m} m</span></div>`) +
+    sec("Ground movement within 500 m", d.ground_movement, g => `<div>${esc(g.asset || "point")} · ${num(g.velocity_mm_yr, 1)} mm/year <span class="faint">${g.distance_m} m</span></div>`) +
+    sec("Burnt areas within 3 km", d.burn_areas, b => `<div>fire ${b.fire_date || ""} <span class="faint">${b.distance_m} m</span></div>`) +
+    sec("Methane / CO₂ plumes within 3 km", d.plumes, p => `<div>${p.gas} ${num(p.kg_h)} kg/h · ${p.at} · ${esc(p.operator || "")}</div>`) +
+    sec("Disruptions and disasters within 25 km (2 years)", d.events, e => `<div>${esc(e.type)} · ${esc(e.title || "")} · ${e.start || ""}</div>`) +
+    sec("Public cameras within 5 km", d.cameras, c => `<div><a href="/tools/cams?lat=${lat}&lon=${lon}&z=14">${esc(c.source)} camera</a> · ${c.status || ""} <span class="faint">${c.distance_m} m</span></div>`) +
+    sec("Promises made for this place", d.promises, p => `<div>${esc(p.what)} · ${p.status} <a href="${esc(p.url)}" target="_blank" rel="noopener">source</a></div>`) +
+    sec("Citizen checks", d.citizen_tasks, t => `<div>${esc(t.name)} · ${t.status}${t.label ? " · " + t.label : ""}</div>`) +
+    sec("Next satellite passes", d.next_passes, p => `<div>${esc(p.sat || p.name || "")} · ${esc(p.time || p.at || "")}${p.daylight === false ? " (night)" : ""}</div>`) + "</div>";
+  try {
+    const h = await getJSON(`/api/place/history?lat=${lat}&lon=${lon}`);
+    $("#sats").innerHTML = h.scenes.length ? h.scenes.slice(-16).reverse().map(s => `<figure><img loading="lazy" data-src="/api/place/scene?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&id=${encodeURIComponent(s.id)}" alt="Sentinel-2 ${s.date}"><figcaption>${s.date} · cloud ${num(s.cloud)}%</figcaption></figure>`).join("") : '<span class="faint">No clear scenes found.</span>';
+    loadScenes();
+  } catch (e) { $("#sats").innerHTML = '<span class="faint">Satellite history unavailable right now.</span>'; }
+}
+async function loadScenes() {  // one crop at a time, newest first: kinder to the imagery servers
+  for (const img of document.querySelectorAll("#sats img[data-src]")) {
+    await new Promise(ok => { img.onload = img.onerror = ok; img.src = img.dataset.src; img.removeAttribute("data-src"); });
+  }
+}
+</script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-lidar.js"></script></body></html>

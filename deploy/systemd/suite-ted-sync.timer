@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily TED sync (timer)
+
+[Timer]
+OnCalendar=*-*-* 06:40:00
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

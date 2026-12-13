@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Election Fingerprint</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style> .hi { color: var(--warn); } .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; } svg { width: 100%; height: auto; } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="elections"><canvas tabindex="0" aria-label="Interactive illustration. Polling-station results and the patterns tests look for."></canvas><figcaption><span>Polling-station results and the patterns tests look for.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Election Fingerprint</h1>
+  <p class="muted">Established statistical tests on official polling-station results: the turnout vs winner-share fingerprint (Klimek et al.), whole-percent spikes (Kobak et al.), last digits, 100% stations, changes beyond the national swing and reporting-time patterns. Every result is a <b>statistical anomaly that needs checking</b> — never proof of fraud. Method and code are published.</p>
+  <select id="el"></select>
+  <div class="grid2">
+    <div class="card"><div class="muted">Turnout (x) vs winner share (y), weighted by voters</div><svg id="fp" viewBox="0 0 250 250"></svg></div>
+    <div class="card"><div class="muted">Voters by turnout (0.1% steps): spikes at whole percents are suspicious</div><svg id="hist" viewBox="0 0 400 200" preserveAspectRatio="none"></svg></div>
+  </div>
+  <h2>Regions</h2><div class="card" id="reg"></div>
+</main>
+<footer>Data: official results published by each election authority. Tests: Klimek, Yegorov, Hanel & Thurner (PNAS 2012); Kobak, Shpilkin & Pshenichnikov (Ann. Appl. Stat. 2016). Innocent reasons: special stations (hospitals, military, prisons), real local mobilisation, data entry errors.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const p = v => v == null ? "–" : v < 1e-4 ? v.toExponential(1) : num(v, 4);
+getJSON("/api/elections").then(d => { if (!d.elections.length) { $("#el").insertAdjacentHTML("afterend", '<p class="muted">No election results are loaded yet. They appear here after an import.</p>'); return; } $("#el").innerHTML = d.elections.map(e => `<option>${esc(e.election)}</option>`).join(""); $("#el").onchange = load; load(); });
+async function load() {
+  const r = await getJSON("/api/elections/" + encodeURIComponent($("#el").value));
+  const h = r.fingerprint, n = h.length, mx = Math.max(...h.flat()) || 1, cell = 250 / n;
+  $("#fp").innerHTML = h.map((row, wi) => row.map((v, ti) => v ? `<rect x="${ti * cell}" y="${250 - (wi + 1) * cell}" width="${cell}" height="${cell}" fill="var(--accent)" fill-opacity="${Math.min(1, Math.sqrt(v / mx)).toFixed(3)}"/>` : "").join("")).join("");
+  const hh = r.turnout_hist.filter(x => x[0] >= 30), m2 = Math.max(...hh.map(x => x[1])) || 1;
+  $("#hist").innerHTML = hh.map(([t, v]) => `<rect x="${((t - 30) / 70 * 400).toFixed(2)}" y="${(200 - 190 * v / m2).toFixed(1)}" width="0.7" height="${(190 * v / m2).toFixed(1)}" fill="${Math.abs(t - Math.round(t)) < 0.05 ? "var(--accent)" : "#888"}"/>`).join("");
+  table($("#reg"), r.regions.sort((a, b) => (b.ef01_national?.share ?? 0) - (a.ef01_national?.share ?? 0)), [["region", "Region"], ["stations", "Stations", num], ["turnout", "Turnout", v => num(v * 100, 1) + "%"], ["winner_share", "Winner", v => num(v * 100, 1) + "%"],
+    ["ef01", "EF01 80/80 corner (obs / exp in region)", v => v ? `<span class="${v.p < 0.001 && v.observed > 3 * v.expected && v.corr > 0.3 ? "hi" : ""}">${v.observed} / ${num(v.expected, 1)}</span>` : "–"],
+    ["ef01_national", "vs country cloud", v => v ? `<span class="${v.p < 0.001 && v.observed > 3 * v.expected && v.share >= 0.1 ? "hi" : ""}">${num(v.share * 100, 0)}% / ${num(v.expected, 1)}</span>` : "–"],
+    ["ef02", "EF02 whole % (obs/exp)", v => v ? `<span class="${v.p < 0.001 && v.observed > 1.2 * v.expected ? "hi" : ""}">${v.observed}/${num(v.expected, 0)}</span>` : "–"],
+    ["ef03", "EF03 digits p", v => v ? p(v.p) : "–"], ["ef04_n", "EF04 100%", num], ["ef05", "EF05 swing", v => (v || []).length]]);
+}
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

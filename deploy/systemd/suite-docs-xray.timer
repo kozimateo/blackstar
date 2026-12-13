@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily O2 document metadata (timer)
+
+[Timer]
+OnCalendar=*-*-* 05:10:00
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

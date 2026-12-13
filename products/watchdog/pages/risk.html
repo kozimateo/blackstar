@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk Forecast</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  #map { height: 52vh; min-height: 300px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
+  .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9); }
+  .leaflet-container { background: var(--bg); font: inherit; } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { background: rgba(0,0,0,.7) !important; color: var(--muted) !important; } .leaflet-control-attribution a { color: var(--muted) !important; }
+  .lv-high { color: var(--bad); } .lv-medium { color: var(--warn); } .lv-low { color: var(--muted); }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-lidar="/static/scans/sf-fidi.bin" data-v="risk"><canvas tabindex="0" aria-label="Interactive illustration. Regions and buyers to watch in the next 90 days."></canvas><figcaption><span>Regions and buyers to watch in the next 90 days.</span><span>Real laser scan: USGS 3DEP LiDAR, San Francisco (public domain) · labels are examples</span></figcaption></figure>
+  <h1>Risk Forecast</h1>
+  <p class="muted">Where to watch in the next 90 days: public buyers whose new contracts are most likely to raise flags, with the reasons. It never rates a person. Validated walk-forward: trained only on earlier months, tested on later ones.</p>
+  <div class="card" id="val"></div>
+  <div id="map"></div>
+  <h2>Buyers</h2><div class="card" id="list"></div>
+</main>
+<footer>Inputs: our flags on TED and Diavgeia contracts, contract volumes and procedures, EU cohesion projects, official election calendars, Power Map positions. Reasons are SHAP attributions of the forecast.</footer>
+<script src="/static/vendor/leaflet/leaflet.js"></script><script src="/static/wd.js"></script>
+<script>
+const map = L.map("map").setView([38.4, 23.8], 6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 17, attribution: "© OpenStreetMap"}).addTo(map);
+const col = {high: "#e04e6a", medium: "#dfcc66", low: "#848487"};
+getJSON("/api/risk").then(d => {
+  const v = d.validation;
+  $("#val").innerHTML = v ? `Walk-forward test over ${(v.windows || []).length} quarters: ranking accuracy (Spearman) ${num(v.mean_spearman_chosen, 2)}; buyers in the top 10% had ${num(v.mean_lift_top10_chosen, 1)}× the average flag rate.
+    ${v.model_weight === 0 ? "With the flag history so far, a buyer's own past flag rate predicts better than the full model, so the forecast uses it; the model is re-tested every month and takes over when it wins." : `Model weight ${v.model_weight}.`}` : "Not validated yet.";
+  d.rows.filter(r => r.lat).forEach(r => L.circleMarker([r.lat, r.lon], {radius: r.level === "high" ? 7 : 5, color: "#000", weight: 1, fillColor: col[r.level], fillOpacity: .85})
+    .bindPopup(`<b>${esc(r.buyer)}</b><br>${r.level} · ${(r.predicted * 100).toFixed(0)}%<br>${r.reasons.map(x => esc(x.label)).join(", ")}`).addTo(map));
+  table($("#list"), d.rows.slice(0, 120), [["buyer", "Buyer"], ["city", "Town"], ["level", "Risk", v => `<b class="lv-${v}">${v}</b>`], ["predicted", "Expected flag rate", v => (v * 100).toFixed(0) + "%"],
+    ["reasons", "Why", v => v.slice(0, 3).map(x => `${esc(x.label)} (${x.effect > 0 ? "+" : ""}${(x.effect * 100).toFixed(0)} pts)`).join("; ")]]);
+});
+</script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-lidar.js"></script></body></html>

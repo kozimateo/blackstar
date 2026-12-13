@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Map</title>
+<meta name="description" content="Public officials: offices, declared interests, votes, disclosed trades and company links, each with its source.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  form.s { display: flex; gap: 8px; flex-wrap: wrap; } form.s input { flex: 1 1 260px; min-width: 0; }
+  .res { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .res b { color: var(--accent); } .res:hover { text-decoration: none; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { font-size: 13px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); }
+  .row-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .row-item:last-child { border-bottom: 0; }
+  .src { font-size: 12px; } .hidden-name { color: var(--muted); font-style: italic; }
+  .flag { border-left: 2px solid var(--accent); padding-left: 10px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  textarea { width: 100%; min-height: 90px; } #busy { display: none; } .loading #busy { display: inline; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; } td, th { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <h1>Power Map</h1>
+  <p class="muted">Public officials in their public role: offices held, declared interests and assets, votes, disclosed trades and company links from official registers. Every item links to its source.</p>
+  <form class="s" id="f"><input id="q" placeholder="Name of an MP, minister, mayor or MEP" aria-label="Name" required minlength="2">
+    <button class="primary" type="submit">Search</button></form>
+  <p id="busy" class="muted">Loading…</p><p id="err" class="v-dangerous"></p>
+  <section id="results" hidden><h2>Results</h2><div class="card" id="rlist"></div></section>
+  <section id="prof" hidden>
+    <div class="card"><h1 id="pname" style="margin:0"></h1><div class="muted" id="psub"></div><div class="chips" id="chips"></div></div>
+    <p class="muted" id="note" style="font-size:13px"></p>
+    <h2>Offices</h2><div class="card" id="pos"></div>
+    <h2>Declarations</h2><div class="card" id="decl"></div>
+    <h2>Votes</h2><div class="card" id="votes"></div>
+    <h2>Company links (official registers)</h2><div class="card" id="comp"></div>
+    <div id="moneybox"><h2>Money Moves (disclosed trades)</h2><div class="card" id="money"></div></div>
+    <h2>Circle Check</h2><div class="card" id="circle"></div>
+    <div id="donbox" hidden><h2>Donations from organisations</h2><div class="card" id="don"></div></div>
+    <div id="lobbox" hidden><h2>Lobby meetings</h2><div class="card" id="lob"></div></div>
+    <h2>Patterns worth checking</h2><div class="card" id="flags"></div>
+    <div id="repbox" hidden><h2>Replies and corrections</h2><div class="card" id="rep"></div></div>
+    <h2>Sources</h2><div class="card" id="srcs"></div>
+    <h2>Correction or right of reply</h2>
+    <div class="card"><form id="cf">
+      <p class="muted" style="font-size:13px">Something wrong or missing? If this page is about you, you can also send a reply; accepted replies are shown next to the item.</p>
+      <label><input type="radio" name="kind" value="correction" checked> Correction</label>
+      <label style="margin-left:12px"><input type="radio" name="kind" value="reply"> Reply from the person named</label>
+      <p><select id="csec"><option value="">Whole page</option><option>offices</option><option>declarations</option><option>votes</option><option>companies</option><option>money</option><option>circle</option><option>flags</option></select></p>
+      <textarea id="cmsg" required minlength="10" maxlength="5000" placeholder="What should change, and a source if you have one"></textarea>
+      <p><input id="ccon" maxlength="200" placeholder="Email (optional, only to answer you)"></p>
+      <button class="primary" type="submit">Send</button> <span id="cout" class="muted"></span>
+    </form></div>
+  </section>
+</main>
+<footer>Public role only. No home addresses, private accounts or undeclared family. A pattern is a reason to look closer, not proof of wrongdoing.</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const busy = on => document.body.classList.toggle("loading", on);
+const eur = v => v == null ? "–" : "€" + Math.round(v).toLocaleString("en");
+let SRC = {}, PID = null;
+const src = id => id && SRC[id] ? ` <a class="src" href="${esc(SRC[id].url)}" rel="noopener nofollow" target="_blank">[${esc(SRC[id].source)}]</a>` : "";
+async function j(url, opt) { const r = await fetch(url, opt); const x = await r.json().catch(() => ({})); if (!r.ok) throw new Error(x.detail || (r.status === 401 ? "Reviewer login needed: Power Map pages are private until the legal review." : "Request failed")); return x; }
+const empty = t => `<p class="muted">${t}</p>`;
+async function search(q) {
+  busy(true); $("#err").textContent = ""; $("#prof").hidden = true;
+  try {
+    const r = await j("/api/power/search?q=" + encodeURIComponent(q));
+    $("#results").hidden = false;
+    $("#rlist").innerHTML = r.map(x => `<a class="res" href="/power/person/${x.id}"><b>${esc(x.name)}</b> <span class="muted">${esc(x.country || "")}</span></a>`).join("") || empty("No official found with that name.");
+  } catch (e) { $("#err").textContent = e.message; } finally { busy(false); }
+}
+async function load(id) {
+  busy(true); PID = id;
+  try {
+    const p = await j("/api/power/person/" + id);
+    SRC = Object.fromEntries(p.sources.map(s => [s.id, s]));
+    $("#prof").hidden = false; document.title = p.name + " · Power Map";
+    $("#pname").textContent = p.name;
+    $("#psub").textContent = [p.country, p.party].filter(Boolean).join(" · ") + (p.other_names.length ? " · also: " + p.other_names.join(", ") : "");
+    $("#chips").innerHTML = p.ids.map(i => `<span class="chip mono">${esc(i.scheme)}: ${esc(i.value)}</span>`).join("") + `<span class="chip">record ${Math.round(p.completeness * 100)}% complete</span>`;
+    $("#note").textContent = p.note;
+    $("#pos").innerHTML = p.positions.map(x => `<div class="row-item"><b>${esc(x.role)}</b>${x.body ? " · " + esc(x.body) : ""}<br><span class="muted">${esc(x.start || "?")} – ${esc(x.end || "now")}${x.party ? " · " + esc(x.party) : ""}</span>${src(x.source_doc)}</div>`).join("") || empty("No offices on record.");
+    $("#decl").innerHTML = p.declarations.map(d => `<div class="row-item"><b>${d.year}</b> · income ${eur(d.income)} · assets ${eur(d.assets)}${d.filed ? " · filed " + esc(d.filed) : ""}${d.sectors.length ? "<br><span class='muted'>declared interests in: " + esc(d.sectors.join(", ")) + "</span>" : ""}${src(d.source_doc)}</div>`).join("") || empty("No declarations loaded yet for this person.");
+    $("#votes").innerHTML = p.votes.total ? `<p class="muted">${p.votes.total} recorded votes.</p>` + p.votes.recent.map(v => `<div class="row-item">${esc(v.date || "")} · <b>${esc(v.vote)}</b> · ${v.url ? `<a href="${esc(v.url)}" rel="noopener nofollow" target="_blank">${esc(v.title)}</a>` : esc(v.title)}</div>`).join("") : empty("No roll-call votes on record.");
+    $("#comp").innerHTML = p.companies.map(c => `<div class="row-item"><a href="/company/${c.id}">${esc(c.company)}</a> · ${esc(c.link)}${c.role ? " (" + esc(c.role) + ")" : ""} <span class="muted">${esc(c.from || "")}${c.to ? " – " + esc(c.to) : ""}</span>${src(c.source_doc)}</div>`).join("") || empty("No company roles found in the registers we check.");
+    $("#moneybox").hidden = !p.money_moves.length && p.country !== "US";
+    $("#money").innerHTML = p.money_moves.length ? `<table><tr><th>Date</th><th>Owner</th><th>Asset</th><th>Type</th><th>Amount</th><th>Next events</th></tr>` + p.money_moves.slice(0, 60).map(t => `<tr><td>${esc(t.date)}${t.late_days > 0 ? `<br><span class="muted">filed ${t.late_days}d late</span>` : ""}</td><td>${esc(t.owner)}</td><td>${esc(t.ticker || "")} ${esc((t.asset || "").slice(0, 40))}</td><td>${esc(t.kind)}</td><td>${eur(t.amount[0])}–${eur(t.amount[1])}</td><td>${t.events_after.map(e => esc(e.date + " " + e.title.slice(0, 60))).join("<br>")}${t.source ? ` <a class="src" href="${esc(t.source)}" rel="noopener nofollow" target="_blank">[filing]</a>` : ""}</td></tr>`).join("") + "</table>" : empty("No disclosed trades. (Trade disclosures exist for the US Congress; EU and Greek officials declare holdings yearly instead.)");
+    const c = p.circle;
+    $("#circle").innerHTML = (c.declared_relatives.map(r => `<div class="row-item">${esc(r.relation)}: ${r.hidden ? `<span class="hidden-name">name hidden until two reviewers check it (${r.approvals}/2)</span> <button data-rel="${r.relation_id}" class="appr">Approve</button>` : `<b>${esc(r.name)}</b>`}${r.companies.length ? "<br><span class='muted'>companies: " + r.companies.map(f => esc(f.name)).join(", ") + "</span>" : ""}${src(r.source_doc)}</div>`).join("") || empty("No relatives declared in official declarations we hold.")) +
+      (c.registry_associates.length ? `<details><summary>${c.registry_associates.length} people on the same company boards (official register)</summary>` + c.registry_associates.map(a => `<div class="row-item">${esc(a.name)} · <a href="/company/${a.company_id}">${esc(a.company)}</a>${src(a.source_doc)}</div>`).join("") + "</details>" : "");
+    document.querySelectorAll(".appr").forEach(b => b.onclick = async () => { try { const r = await j(`/api/power/relative/${b.dataset.rel}/approve`, {method: "POST"}); load(PID); } catch (e) { alert(e.message); } });
+    $("#donbox").hidden = !p.donations.length; $("#don").innerHTML = p.donations.map(d => `<div class="row-item"><a href="/company/${d.id}">${esc(d.donor)}</a> · ${eur(d.total)}</div>`).join("");
+    $("#lobbox").hidden = !p.lobby_meetings.length; $("#lob").innerHTML = p.lobby_meetings.map(m => `<div class="row-item">${esc(m.date || "")} · ${esc(m.org || "")} · <span class="muted">${esc(m.topic)}</span>${src(m.source_doc)}</div>`).join("");
+    $("#flags").innerHTML = p.flags.map(f => `<div class="row-item flag"><b>${esc(f.detector)}</b> ${esc(f.summary)}${f.date ? ` <span class="muted">(${esc(f.date)})</span>` : ""}${f.evidence.map(src).join("")}${f.innocent.length ? `<details><summary>Possible innocent explanations</summary><ul>${f.innocent.map(i => "<li>" + esc(i) + "</li>").join("")}</ul></details>` : ""}</div>`).join("") || empty("No patterns flagged.");
+    $("#repbox").hidden = !p.replies.length; $("#rep").innerHTML = p.replies.map(r => `<div class="row-item"><b>${esc(r.section || "page")}</b> ${esc(r.reply)} <span class="muted">${esc(r.date)}</span></div>`).join("");
+    $("#srcs").innerHTML = p.sources.map(s => `<div class="row-item src"><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.source)}</a> <span class="muted">fetched ${esc(s.fetched)}</span></div>`).join("") || empty("No sources.");
+  } catch (e) { $("#err").textContent = e.message; } finally { busy(false); }
+}
+$("#f").onsubmit = e => { e.preventDefault(); search($("#q").value.trim()); };
+$("#cf").onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = await j("/api/power/correction", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({kind: document.querySelector("input[name=kind]:checked").value, subject: PID, section: $("#csec").value || null, message: $("#cmsg").value, contact: $("#ccon").value || null})});
+    $("#cout").textContent = r.detail; $("#cmsg").value = "";
+  } catch (e) { $("#cout").textContent = e.message; }
+};
+const m = location.pathname.match(/^\/power\/person\/(\d+)/); if (m) load(m[1]);
+</script>
+</body></html>

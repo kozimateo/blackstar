@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{mode}} | Black Star</title>
+<meta name="description" content="Point your camera at the street: vehicles detected and labelled live on your device. Nothing is sent or saved.">
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+ .live-wrap { position: relative; border: 1px solid var(--line); background: #050507; margin: 4px 0 14px; }
+ #view { display: block; width: 100%; height: min(72vh, 640px); touch-action: none; }
+ .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+ .ctl label { display: flex; flex-direction: column; gap: 4px; font: 400 11px var(--mono); color: var(--muted); }
+ .ctl input { width: 110px; }
+ button[aria-pressed="true"] { border-color: var(--good); color: var(--good); }
+ .st { font: 400 12.5px/1.5 var(--mono); color: var(--muted); margin: 10px 0 0; min-height: 20px; } .st.ok { color: var(--good); } .st.bad { color: var(--bad); }
+ .radar-only { display: none; } body[data-mode="radar"] .radar-only { display: flex; }
+ @media (max-width: 700px) { #view { height: 62vh; } }
+</style></head>
+<body data-mode="{{mode}}">
+{{nav}}
+<main>
+  <h1 id="h"></h1>
+  <p class="muted" id="lede"></p>
+  <div class="live-wrap"><canvas id="view" aria-label="Live camera view with detected vehicles"></canvas></div>
+  <div class="ctl">
+    <button class="primary" id="go" type="button">Start camera</button>
+    <button id="flip" type="button" disabled>Switch camera</button>
+    <button id="nv" type="button" aria-pressed="false">Night vision</button>
+    <span class="radar-only ctl"><button id="setroad" type="button">Set road</button>
+      <label>Distance between the points (m)<input id="dist" type="number" min="1" max="500" step="0.5" value="10" inputmode="decimal"></label>
+      <label>Speed limit (km/h)<input id="lim" type="number" min="5" max="200" step="5" value="50" inputmode="numeric"></label></span>
+  </div>
+  <p class="st" id="status" aria-live="polite">Press Start camera. Your browser will ask to use the camera.</p>
+  <details><summary>How it works and what it never does</summary>
+    <p>A small object detector (YOLO11n) runs inside your browser. Each video frame is checked on your device. No frame, picture or result is sent to us or saved anywhere.</p>
+    <p>It labels cars, trucks, buses, motorbikes, bicycles and trains, with type, colour, certainty and how long each has been tracked. People are pixelated on screen and never labelled. It does not read number plates or recognise faces.</p>
+    <p class="radar-only" style="display:block">Road Radar turns a known distance along the road into a speed estimate. Pick two points a measured distance apart, such as lane markings, ideally with the camera side-on to traffic. Speeds are estimates and not evidence for any fine.</p>
+  </details>
+</main>
+<footer>Detection runs on your device with onnxruntime-web (MIT) and the YOLO11n model (Ultralytics, AGPL-3.0). Nothing you film is stored.</footer>
+<script>
+document.title = document.body.dataset.mode === "radar" ? "Road Radar | Black Star" : "Street HUD | Black Star";
+document.getElementById("h").textContent = document.body.dataset.mode === "radar" ? "Road Radar" : "Street HUD";
+document.getElementById("lede").textContent = document.body.dataset.mode === "radar"
+  ? "Point your phone at a road: every vehicle gets a live speed estimate, and the screen flashes red over the limit. Nothing leaves your device."
+  : "Point your phone at the street: vehicles are detected, tracked and labelled live. Night vision for the dark. Nothing leaves your device.";
+</script>
+<script src="/static/vendor/ort/ort.wasm.min.js"></script>
+<script src="/static/bs-street.js"></script></body></html>

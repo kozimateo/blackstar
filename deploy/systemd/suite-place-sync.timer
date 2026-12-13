@@ -1,0 +1,10 @@
+[Unit]
+Description=Place data (Kohesio, EFFIS, NUTS, NYC permits, EGMS files) (timer)
+
+[Timer]
+OnCalendar=Mon *-*-* 02:40:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

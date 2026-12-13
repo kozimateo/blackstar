@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy-Paste Consultants</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style> .seg { line-height: 1.7; font-size: 14px; } mark { background: rgba(223,204,102,.28); color: var(--text); border-radius: 0; }
+ .hi { color: var(--warn); } #text { max-height: 60vh; overflow: auto; } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="copy"><canvas tabindex="0" aria-label="Interactive illustration. A paid study scanned for text copied from elsewhere."></canvas><figcaption><span>A paid study scanned for text copied from elsewhere.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Copy-Paste Consultants</h1>
+  <p class="muted">Paid studies and reports, checked for text copied from other reports, Wikipedia and the web. A word counts as copied when it sits inside a run of 8 or more words found elsewhere. Also shown: the cost per original page and a weak AI-writing signal (never used alone).</p>
+  <div class="card" id="list"><p class="muted">Loading…</p></div>
+  <div id="detail" hidden>
+    <h2 id="dtitle"></h2>
+    <div class="card" id="dmeta"></div>
+    <div class="card" id="dsrc"></div>
+    <h2>Text (copied passages highlighted)</h2>
+    <div class="card seg" id="text"></div>
+  </div>
+</main>
+<footer>Sources compared: our report library, Wikipedia (CC BY-SA, text read through its public API), web search snippets when enabled. Quoted legal texts and standards can be reused on purpose.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const pct = v => v == null ? "–" : (v * 100).toFixed(1) + "%";
+getJSON("/api/copypaste/reports").then(d => table($("#list"), d.rows, [["title", "Report"], ["buyer", "Buyer"], ["year", "Year"], ["pages", "Pages", num],
+  ["copied_share", "Copied", (v, r) => `<b class="${v > .3 ? "hi" : ""}">${pct(v)}</b>${r.complete ? "" : ' <span class="pill">check incomplete</span>'}`],
+  ["eur_per_original_page", "€ / original page", eur], ["ai_score", "AI signal", v => num(v, 2)]], r => show(r.id)));
+async function show(id) {
+  const r = await getJSON("/api/copypaste/reports/" + id);
+  $("#detail").hidden = false; $("#dtitle").textContent = r.title || "Report";
+  $("#dmeta").innerHTML = `<div class="row"><div class="grow"><div class="muted">Copied</div><div class="score">${pct(r.copied_share)}</div></div>
+    <div class="grow"><div class="muted">Pages / words</div><div class="score" style="font-size:28px">${num(r.pages)} / ${num(r.words)}</div></div>
+    <div class="grow"><div class="muted">€ per original page</div><div class="score" style="font-size:28px">${eur(r.eur_per_original_page)}</div></div></div>
+    <p class="muted">${esc(r.buyer || "")} ${r.supplier ? "· supplier " + esc(r.supplier) : ""} ${r.url ? `· <a href="${esc(r.url)}" target="_blank" rel="noopener">report</a>` : ""}</p>`;
+  table($("#dsrc"), r.sources, [["kind", "Source"], ["title", "Title", (v, s) => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)], ["share", "Share of report", pct]]);
+  $("#text").innerHTML = r.segments.map(s => s.src == null ? esc(s.t) : `<mark title="${esc((r.sources[s.src] || {}).title || "")}">${esc(s.t)}</mark>`).join(" ");
+  $("#detail").scrollIntoView({behavior: "smooth"});
+}
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

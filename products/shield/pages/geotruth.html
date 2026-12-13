@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geo-Truth: was this photo really taken there, then?</title>
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  form.gt { display: grid; gap: 8px; } form.gt .row { display: flex; gap: 8px; flex-wrap: wrap; } form.gt .row > * { flex: 1 1 140px; min-width: 0; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  .row-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .row-item:last-child { border: 0; }
+  .v-supports { color: var(--good, #3fb950); } .v-contradicts { color: var(--bad); } .v-neutral { color: var(--muted); }
+  #pic { max-width: 100%; border-radius: 0; margin-top: 8px; display: none; touch-action: none; }
+  #busy { display: none; } .loading #busy { display: inline; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-lidar="/static/scans/il-town.bin" data-v="geo"><canvas tabindex="0" aria-label="Interactive illustration. Sun, shadow and skyline against the claimed place and time."></canvas><figcaption><span>Sun, shadow and skyline against the claimed place and time.</span><span>Real laser scan: USGS 3DEP LiDAR, Champaign County IL (public domain) · labels are examples</span></figcaption></figure>
+  <h1>Geo-Truth</h1>
+  <p class="muted">Upload a photo or short video and the place and time it is said to show. We check the camera data, daylight, the sun and shadows, the weather records, satellite images and the skyline. Nothing you upload is kept.</p>
+  <form class="gt" id="f">
+    <input type="file" id="file" accept="image/*,video/*" required aria-label="Photo or video">
+    <div class="row"><input id="lat" inputmode="decimal" placeholder="Latitude (e.g. 38.13)" required><input id="lon" inputmode="decimal" placeholder="Longitude (e.g. 23.92)" required></div>
+    <div class="row"><input id="when" type="datetime-local" required aria-label="Claimed date and time"><select id="tz" aria-label="Time zone"><option value="+02:00">Greece winter (UTC+2)</option><option value="+03:00">Greece summer (UTC+3)</option><option value="Z">UTC</option><option value="+01:00">UTC+1</option><option value="-05:00">UTC−5</option></select></div>
+    <select id="event" aria-label="What it shows"><option value="">What does it show? (optional)</option><option value="fire">A fire or smoke</option><option value="flood">A flood</option><option value="snow">Snow</option><option value="destruction">Destruction / demolition</option></select>
+    <details><summary>Shadows and skyline (makes the check much stronger)</summary>
+      <div class="row" style="margin-top:8px"><input id="saz" inputmode="decimal" placeholder="Shadow direction, ° from north"><input id="srat" inputmode="decimal" placeholder="Shadow length ÷ object height"></div>
+      <div class="row" style="margin-top:8px"><input id="heading" inputmode="decimal" placeholder="Camera facing, ° from north"><input id="hfov" inputmode="decimal" placeholder="Field of view ° (default 60)"></div>
+      <p class="faint" style="font-size:12px">To check the skyline, tap along the horizon in the picture (left to right, at least 5 taps).</p>
+      <canvas id="pic"></canvas><button type="button" id="clr">Clear horizon taps</button>
+    </details>
+    <button class="primary" type="submit">Check</button>
+  </form>
+  <p id="busy" class="muted">Checking… satellite images can take up to a minute.</p><p id="err" class="v-dangerous"></p>
+  <section id="out" hidden>
+    <div class="card"><div style="font-size:22px;font-weight:700" id="vl"></div><div class="muted" id="vs"></div></div>
+    <h2>Checks</h2><div class="card" id="checks"></div>
+    <h2>Find where it was first posted</h2><div class="card muted" style="font-size:14px">Search the picture on <a href="https://lens.google.com/" target="_blank" rel="noopener">Google Lens</a>, <a href="https://tineye.com/" target="_blank" rel="noopener">TinEye</a> or <a href="https://yandex.com/images/" target="_blank" rel="noopener">Yandex</a>. Old results mean a recycled picture.</div>
+  </section>
+</main>
+<footer>Sun: NOAA algorithm. Weather: Open-Meteo (ERA5). Satellite: Copernicus Sentinel-2. Terrain: Copernicus DEM GLO-30.</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let taps = [];
+const cv = $("#pic"), ctx = cv.getContext("2d"); let img = null;
+$("#file").onchange = () => { const f = $("#file").files[0]; if (!f || !f.type.startsWith("image/")) { cv.style.display = "none"; return; }
+  img = new Image(); img.onload = () => { cv.width = img.width; cv.height = img.height; draw(); cv.style.display = "block"; }; img.src = URL.createObjectURL(f); taps = []; };
+function draw() { if (!img) return; ctx.drawImage(img, 0, 0); ctx.strokeStyle = "#dfcc66"; ctx.lineWidth = Math.max(2, img.width / 300); ctx.beginPath(); taps.forEach((p, i) => { const x = p[0] * cv.width, y = p[1] * cv.height; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
+cv.onclick = e => { const r = cv.getBoundingClientRect(); taps.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); draw(); };
+$("#clr").onclick = () => { taps = []; draw(); };
+$("#f").onsubmit = async e => {
+  e.preventDefault(); document.body.classList.add("loading"); $("#err").textContent = ""; $("#out").hidden = true;
+  const fd = new FormData(); fd.append("file", $("#file").files[0]); fd.append("lat", $("#lat").value); fd.append("lon", $("#lon").value);
+  fd.append("when", $("#when").value + ($("#tz").value === "Z" ? "Z" : $("#tz").value)); if ($("#event").value) fd.append("event", $("#event").value);
+  for (const [k, id] of [["shadow_az", "saz"], ["shadow_ratio", "srat"], ["heading", "heading"], ["hfov", "hfov"]]) if ($("#" + id).value) fd.append(k, $("#" + id).value);
+  if (taps.length >= 5) fd.append("skyline", JSON.stringify(taps));
+  try {
+    const r = await fetch("/api/geotruth", {method: "POST", body: fd}); const x = await r.json(); if (!r.ok) throw new Error(x.detail || "Check failed");
+    const L = {consistent: ["Consistent with the claim", "v-safe"], unclear: ["Not enough evidence either way", "v-suspicious"], contradicted: ["The evidence contradicts the claim", "v-dangerous"]}[x.verdict];
+    $("#vl").textContent = L[0]; $("#vl").className = L[1]; $("#vs").textContent = `Score ${x.score}/100 · sun ${x.sun.elevation}° high, azimuth ${x.sun.azimuth}°`;
+    $("#checks").innerHTML = x.checks.map(c => `<div class="row-item"><span class="v-${c.verdict}">${c.verdict === "supports" ? "✓" : c.verdict === "contradicts" ? "✗" : "·"}</span> ${esc(c.text)}</div>`).join("") || "<p class='muted'>No checks could run.</p>";
+    $("#out").hidden = false;
+  } catch (e) { $("#err").textContent = e.message; } finally { document.body.classList.remove("loading"); }
+};
+</script>
+<script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-lidar.js"></script></body></html>

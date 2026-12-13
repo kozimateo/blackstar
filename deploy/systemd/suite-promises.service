@@ -1,0 +1,17 @@
+[Unit]
+Description=M6 Promise Ledger: statements, links, status
+After=network-online.target
+
+[Service]
+TimeoutStartSec=2h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli promises-sync --since 2019-01-01 --per-topic 50
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

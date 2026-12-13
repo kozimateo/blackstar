@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirror Gap</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style> .hi { color: var(--warn); } svg.line { width: 100%; height: 160px; } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="mirror"><canvas tabindex="0" aria-label="Interactive illustration. What one country says it sent, against what the other says it got."></canvas><figcaption><span>What one country says it sent, against what the other says it got.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Mirror Gap</h1>
+  <p class="muted">Official trade statistics checked against themselves: what one country says it exported vs what the other says it imported, battlefield-relevant goods (the Common High Priority list) going to transit countries, and prices per kg far from normal. Trade data lags by months; the data age is shown below.</p>
+  <p class="faint" id="age"></p>
+  <h2>Transit spikes: EU exports of CHP items vs 2021</h2><div class="card" id="spikes"><p class="faint">Loading…</p></div>
+  <div class="card" id="series" hidden><div id="stitle" class="muted"></div><svg class="line" id="svg" viewBox="0 0 600 160" preserveAspectRatio="none"></svg></div>
+  <h2>For comparison: sanctioned and reference partners</h2><div class="card" id="ref"></div>
+  <h2>Price per kg far from the median</h2><div class="card" id="unit"></div>
+  <h2 id="mtitle">Mirror gaps between EU members</h2><div class="card" id="mirror"></div>
+</main>
+<footer>Data: Eurostat Comext DS-045409 (© European Union, reuse allowed with attribution). CHP list: UK/EU Common High Priority items (OGL). Innocent reasons: re-exports, consignment vs origin, timing, confidential trade.</footer>
+<script src="/static/wd.js"></script>
+<script>
+getJSON("/api/mirrorgap").then(d => {
+  $("#age").textContent = "Monthly data up to " + (d.data_to || "–") + ".";
+  const cols = [["partner_name", "Partner"], ["product", "HS6"], ["tier", "Tier"], ["label", "Item", v => esc(String(v).slice(0, 70))], ["baseline_2021_month", "€/month 2021", eur], ["recent_month", "€/month now", eur], ["ratio", "×", (v, r) => `<b class="${r.flag ? "hi" : ""}">${v == null ? "new" : num(v, 1)}</b>`]];
+  table($("#spikes"), d.spikes.filter(r => r.flag).slice(0, 40), cols, show);
+  table($("#ref"), d.reference.slice(0, 15), cols, show);
+  table($("#unit"), d.unit_prices, [["partner", "Partner"], ["product", "HS6"], ["year", "Year"], ["value_eur", "Value", eur], ["eur_per_kg", "€/kg", v => num(v, 2)], ["median_eur_per_kg", "Median €/kg", v => num(v, 2)], ["ratio", "×", v => num(v, 2)]]);
+  $("#mtitle").textContent = "Mirror gaps between EU members" + (d.mirror_year ? " (" + d.mirror_year + ", HS2)" : "");
+  table($("#mirror"), d.mirror, [["exporter", "Exporter"], ["importer", "Importer"], ["product", "HS2"], ["exports_declared", "Exports declared", eur], ["imports_declared", "Imports declared", eur], ["gap", "Gap", eur]]);
+});
+async function show(r) {
+  const d = await getJSON(`/api/mirrorgap/series?partner=${r.partner}&product=${r.product}`);
+  $("#series").hidden = false; $("#stitle").textContent = `EU exports to ${r.partner_name} · HS ${r.product} · monthly €`;
+  const pts = d.points, max = Math.max(1, ...pts.map(p => p.value)), X = i => 10 + 580 * i / Math.max(1, pts.length - 1), Y = v => 150 - 140 * v / max;
+  const i22 = pts.findIndex(p => p.period >= "2022-02");
+  $("#svg").innerHTML = (i22 > 0 ? `<line x1="${X(i22)}" x2="${X(i22)}" y1="0" y2="160" stroke="#6b6b70" stroke-dasharray="3 3"/>` : "") +
+    `<polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts.map((p, i) => X(i).toFixed(1) + "," + Y(p.value).toFixed(1)).join(" ")}"/>`;
+  $("#series").scrollIntoView({behavior: "smooth"});
+}
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=Re-test Money Finder links
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli moneyfinder-check
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

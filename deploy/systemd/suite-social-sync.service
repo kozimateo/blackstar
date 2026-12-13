@@ -1,0 +1,17 @@
+[Unit]
+Description=M9 Social Watch fetch (confirmed official accounts) and Meta Ad Library
+After=network-online.target
+
+[Service]
+TimeoutStartSec=2h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli social-sync
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

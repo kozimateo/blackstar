@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Shift Radar</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><style> .hi { color: var(--warn); } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="profit"><canvas tabindex="0" aria-label="Interactive illustration. Where profit is booked, against where people work."></canvas><figcaption><span>Where profit is booked, against where people work.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Profit Shift Radar</h1>
+  <p class="muted">Where large groups book their profits and pay tax, from their own public country-by-country reports: profit and staff per country, effective tax rate, and how much profit sits in low-tax places compared with the people working there. Companies only.</p>
+  <div class="card" id="sum"></div>
+  <h2>Groups: share of profit in low-tax jurisdictions vs share of staff there</h2><div class="card" id="rank"></div>
+  <div id="detail" hidden><h2 id="dt"></h2><div class="card" id="drows"></div></div>
+  <h2>Profit magnets (all groups)</h2><div class="card" id="mag"></div>
+</main>
+<footer>Data: public country-by-country reports (EU Directive 2021/2101; banks under CRD IV, collected by the EU Tax Observatory, Barake 2022); statutory rates: OECD Corporate Tax Statistics; EU list of non-cooperative jurisdictions. Innocent reasons: holding and treasury functions, loss carry-forwards, accrued vs paid tax.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const pc = v => v == null ? "–" : (v * 100).toFixed(1) + "%";
+getJSON("/api/profitshift").then(d => {
+  const s = d.summary;
+  $("#sum").innerHTML = `<div class="row"><div class="grow"><div class="muted">Profit booked in low-tax jurisdictions</div><div class="score">${pc(s.profit_share_low_tax)}</div></div>
+    <div class="grow"><div class="muted">Staff working there</div><div class="score">${pc(s.staff_share_low_tax)}</div></div>
+    <div class="grow"><div class="muted">Profit per employee: low-tax / elsewhere (median)</div><div class="score" style="font-size:28px">${eur(s.median_profit_per_employee_low_tax)} / ${eur(s.median_profit_per_employee_elsewhere)}</div></div></div>
+    <p class="faint">${num(s.rows)} report lines · PS01 ${s.ps01} · PS02 ${s.ps02} · PS03 ${s.ps03}</p>`;
+  table($("#rank"), d.ranking, [["company", "Group"], ["year", "Year"], ["profit_low_tax", "Profit share low-tax", pc], ["staff_low_tax", "Staff share low-tax", pc], ["gap", "Gap", v => `<b class="${v > .2 ? "hi" : ""}">${pc(v)}</b>`], ["flags", "Flags"]], r => show(r.company, r.year));
+  table($("#mag"), d.magnets, [["jurisdiction", "Jurisdiction"], ["groups", "Groups"], ["profit_share", "Profit share", pc], ["staff_share", "Staff share", pc], ["magnet", "Profit ÷ staff share", v => num(v, 1)], ["etr", "Effective tax", pc], ["low_tax", "Low-tax because", v => esc(v || "")]]);
+});
+async function show(name, year) {
+  const d = await getJSON(`/api/profitshift/company?name=${encodeURIComponent(name)}&year=${year}`);
+  $("#detail").hidden = false; $("#dt").textContent = name + " · " + year;
+  table($("#drows"), d.rows, [["jurisdiction", "Jurisdiction"], ["profit", "Profit", eur], ["employees", "Staff", num], ["profit_share", "Profit share", pc], ["staff_share", "Staff share", pc], ["profit_per_employee", "Profit / employee", eur], ["etr", "Effective tax", pc], ["statutory", "Statutory %", v => num(v, 1)], ["low_tax", "", (v, r) => (r.ps01 ? '<span class="pill tier-high">PS01</span> ' : "") + (r.ps02 ? '<span class="pill tier-high">PS02</span>' : "")]]);
+  $("#detail").scrollIntoView({behavior: "smooth"});
+}
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

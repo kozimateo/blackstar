@@ -1,0 +1,10 @@
+[Unit]
+Description=M9 Social Watch fetch (confirmed official accounts) and Meta Ad Library (timer)
+
+[Timer]
+OnCalendar=*-*-* 00/4:35:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

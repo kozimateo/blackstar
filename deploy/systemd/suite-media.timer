@@ -1,0 +1,10 @@
+[Unit]
+Description=O3 Media Ownership: Wikidata outlets and owners (timer)
+
+[Timer]
+OnCalendar=Sat *-*-* 04:20:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

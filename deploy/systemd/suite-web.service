@@ -1,0 +1,23 @@
+[Unit]
+Description=Suite web (FastAPI)
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+
+[Service]
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/bin/sh -c 'exec /opt/suite/venv/bin/python -m cli serve --host 127.0.0.1 --port ${SUITE_PORT:-8090}'
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target

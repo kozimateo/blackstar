@@ -1,0 +1,10 @@
+[Unit]
+Description=O5 Crypto Trail: OFAC addresses and watched wallets (timer)
+
+[Timer]
+OnCalendar=*-*-* 05:50:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

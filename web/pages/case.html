@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+<header class="top"><nav><a href="/review">← Queue</a></nav><a class="bs-mark" href="/" aria-label="Black Star home"><canvas aria-hidden="true"></canvas></a></header><script src="/static/bs-mark.js" defer></script>
+<main id="m"><p class="muted">Loading…</p></main>
+<script>
+const id = location.pathname.split("/").pop();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load() {
+  const r = await fetch(`/api/review/case/${id}`); if (r.status === 401) { location = "/review"; return; }
+  const d = await r.json(), c = d.case;
+  document.getElementById("m").innerHTML = `
+  <h1>Case #${c.id} <span class="pill tier-${c.tier}">${c.tier}</span> <span class="pill">${c.status}</span></h1>
+  <div class="card row"><div class="score">${c.score.toFixed(0)}</div><div class="grow">${esc(c.summary)}
+    <div class="muted">Families: ${(c.families||[]).join(", ")} ${c.value_eur ? "· €" + Math.round(c.value_eur).toLocaleString() : ""}
+    ${c.names_person ? "· names a person: two reviewers must confirm before publishing" : ""}</div></div></div>
+  <p class="muted">A red flag is a lead, not proof. Check the documents and the innocent explanations before acting.</p>
+  <h2>Flags</h2>${d.flags.map(f => `<div class="card"><b>${f.detector}</b> <span class="faint">v${esc(f.version)}</span> · strength ${f.strength}
+     <div>${esc(f.summary)}</div><div class="muted mono">metrics ${esc(JSON.stringify(f.metrics))}</div>
+     <div class="muted mono">baseline ${esc(JSON.stringify(f.baseline))}</div>
+     ${(f.innocent_reasons||[]).length ? `<div class="faint">Possible innocent reasons: ${f.innocent_reasons.map(esc).join("; ")}</div>` : ""}</div>`).join("")}
+  <h2>Entities</h2><ul>${d.entities.map(e => `<li>${esc(e.name)} <span class="faint">(${e.kind}, ${e.country || "?"}, cluster ${e.cluster})</span></li>`).join("")}</ul>
+  <h2>Documents</h2><ul>${d.documents.map(x => `<li><a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.url)}</a> · <a href="/archive/${x.id}">archived copy</a> <span class="faint mono">${esc(x.sha256).slice(0,16)}…</span></li>`).join("") || "<li class=muted>none</li>"}</ul>
+  <h2>Decision</h2>
+  <div class="card"><div class="row">
+    <button class="primary" onclick="act('confirm')">Confirm lead</button>
+    <select id="reason"><option value="">Dismiss reason…</option><option>data_error</option><option>legitimate</option><option>duplicate</option><option>other</option></select>
+    <button onclick="act('dismiss')">Dismiss</button><button onclick="act('need_data')">Need data</button><button onclick="act('publish')">Publish</button></div>
+    <textarea id="note" rows="2" style="width:100%;margin-top:8px" placeholder="Note (optional)"></textarea><p id="err" class="muted"></p></div>
+  <h2>History</h2><ul>${d.actions.map(a => `<li class="mono">${esc(a.at)} ${esc(a.reviewer)}: ${esc(a.action)} ${esc(a.reason || "")} ${esc(a.note || "")}</li>`).join("") || "<li class=muted>none</li>"}</ul>`;
+}
+async function act(action) {
+  const body = {action, note: document.getElementById("note").value || null, reason_code: document.getElementById("reason").value || null};
+  const r = await fetch(`/api/review/case/${id}/action`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) { document.getElementById("err").textContent = (await r.json()).detail; return; } load();
+}
+load();
+</script>
+</body></html>

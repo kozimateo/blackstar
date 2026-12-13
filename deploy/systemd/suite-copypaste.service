@@ -1,0 +1,17 @@
+[Unit]
+Description=M2 Copy-Paste Consultants: check new reports
+After=network-online.target
+
+[Service]
+TimeoutStartSec=3h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli copypaste-run
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

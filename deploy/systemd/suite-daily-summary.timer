@@ -1,0 +1,10 @@
+[Unit]
+Description=Suite daily summary to Telegram (timer)
+
+[Timer]
+OnCalendar=*-*-* 07:05:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

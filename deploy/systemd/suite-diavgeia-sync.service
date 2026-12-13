@@ -1,0 +1,17 @@
+[Unit]
+Description=Hourly Diavgeia sync
+After=network-online.target
+
+[Service]
+TimeoutStartSec=6h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli diavgeia-sync
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

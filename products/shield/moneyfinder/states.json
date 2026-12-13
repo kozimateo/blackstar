@@ -1,0 +1,257 @@
+[
+ {
+  "code": "AL",
+  "name": "Alabama",
+  "url": "https://unclaimed.alabama.gov/"
+ },
+ {
+  "code": "AK",
+  "name": "Alaska",
+  "url": "https://unclaimedproperty.alaska.gov/"
+ },
+ {
+  "code": "AZ",
+  "name": "Arizona",
+  "url": "https://azdor.gov/unclaimed-property"
+ },
+ {
+  "code": "AR",
+  "name": "Arkansas",
+  "url": "https://www.claimitar.gov/"
+ },
+ {
+  "code": "CA",
+  "name": "California",
+  "url": "https://claimit.ca.gov/"
+ },
+ {
+  "code": "CO",
+  "name": "Colorado",
+  "url": "https://unclaimedproperty.colorado.gov/"
+ },
+ {
+  "code": "CT",
+  "name": "Connecticut",
+  "url": "https://ctbiglist.gov/"
+ },
+ {
+  "code": "DE",
+  "name": "Delaware",
+  "url": "https://unclaimedproperty.delaware.gov/"
+ },
+ {
+  "code": "DC",
+  "name": "District of Columbia",
+  "url": "https://unclaimedproperty.dc.gov/"
+ },
+ {
+  "code": "FL",
+  "name": "Florida",
+  "url": "https://claimyourcashfl.gov/"
+ },
+ {
+  "code": "GA",
+  "name": "Georgia",
+  "url": "https://dor.georgia.gov/unclaimed-property"
+ },
+ {
+  "code": "HI",
+  "name": "Hawaii",
+  "url": "https://budget.hawaii.gov/finance/unclaimedproperty/"
+ },
+ {
+  "code": "ID",
+  "name": "Idaho",
+  "url": "https://yourmoney.idaho.gov/"
+ },
+ {
+  "code": "IL",
+  "name": "Illinois",
+  "url": "https://icash.illinoistreasurer.gov/"
+ },
+ {
+  "code": "IN",
+  "name": "Indiana",
+  "url": "https://indianaunclaimed.gov/"
+ },
+ {
+  "code": "IA",
+  "name": "Iowa",
+  "url": "https://www.iowatreasurer.gov/for-citizens/great-iowa-treasure-hunt"
+ },
+ {
+  "code": "KS",
+  "name": "Kansas",
+  "url": "https://kansascash.ks.gov/"
+ },
+ {
+  "code": "KY",
+  "name": "Kentucky",
+  "url": "https://treasury.ky.gov/unclaimedproperty/Pages/overview.aspx"
+ },
+ {
+  "code": "LA",
+  "name": "Louisiana",
+  "url": "https://lacashclaim.org/"
+ },
+ {
+  "code": "ME",
+  "name": "Maine",
+  "url": "https://www.maineunclaimedproperty.gov/"
+ },
+ {
+  "code": "MD",
+  "name": "Maryland",
+  "url": "https://www.claimitmd.gov/"
+ },
+ {
+  "code": "MA",
+  "name": "Massachusetts",
+  "url": "https://www.findmassmoney.gov/"
+ },
+ {
+  "code": "MI",
+  "name": "Michigan",
+  "url": "https://unclaimedproperty.michigan.gov/"
+ },
+ {
+  "code": "MN",
+  "name": "Minnesota",
+  "url": "https://mn.gov/commerce/consumers/your-money/find-missing-money/"
+ },
+ {
+  "code": "MS",
+  "name": "Mississippi",
+  "url": "https://treasury.ms.gov/for-citizens/unclaimed-property/"
+ },
+ {
+  "code": "MO",
+  "name": "Missouri",
+  "url": "https://treasurer.mo.gov/UnclaimedProperty/en/"
+ },
+ {
+  "code": "MT",
+  "name": "Montana",
+  "url": "https://revenue.mt.gov/unclaimed-property/"
+ },
+ {
+  "code": "NE",
+  "name": "Nebraska",
+  "url": "https://treasurer.nebraska.gov/up/"
+ },
+ {
+  "code": "NV",
+  "name": "Nevada",
+  "url": "https://www.nvup.gov/"
+ },
+ {
+  "code": "NH",
+  "name": "New Hampshire",
+  "url": "https://www.findnhmoney.gov/"
+ },
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "url": "https://www.nj.gov/treasury/unclaimed-property/"
+ },
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "url": "https://www.tax.newmexico.gov/individuals/what-is-unclaimed-property/search-unclaimed-property/"
+ },
+ {
+  "code": "NY",
+  "name": "New York",
+  "url": "https://www.osc.ny.gov/unclaimed-funds"
+ },
+ {
+  "code": "NC",
+  "name": "North Carolina",
+  "url": "https://www.nccash.gov/"
+ },
+ {
+  "code": "ND",
+  "name": "North Dakota",
+  "url": "https://unclaimedproperty.nd.gov/"
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "url": "https://com.ohio.gov/unfd/"
+ },
+ {
+  "code": "OK",
+  "name": "Oklahoma",
+  "url": "https://oklahoma.gov/treasurer/unclaimed-property.html"
+ },
+ {
+  "code": "OR",
+  "name": "Oregon",
+  "url": "https://unclaimed.oregon.gov/"
+ },
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "url": "https://www.patreasury.gov/unclaimed-property/"
+ },
+ {
+  "code": "RI",
+  "name": "Rhode Island",
+  "url": "https://www.findrimoney.gov/"
+ },
+ {
+  "code": "SC",
+  "name": "South Carolina",
+  "url": "https://treasurer.sc.gov/what-we-do/for-citizens/unclaimed-property-program/"
+ },
+ {
+  "code": "SD",
+  "name": "South Dakota",
+  "url": "https://southdakota.findyourunclaimedproperty.com/"
+ },
+ {
+  "code": "TN",
+  "name": "Tennessee",
+  "url": "https://treasury.tn.gov/Unclaimed-Property/Claim-Unclaimed-Property/Find-Your-Missing-Money"
+ },
+ {
+  "code": "TX",
+  "name": "Texas",
+  "url": "https://www.claimittexas.gov/"
+ },
+ {
+  "code": "UT",
+  "name": "Utah",
+  "url": "https://mycash.utah.gov/"
+ },
+ {
+  "code": "VT",
+  "name": "Vermont",
+  "url": "https://www.vermonttreasurer.gov/content/unclaimed-property"
+ },
+ {
+  "code": "VA",
+  "name": "Virginia",
+  "url": "https://www.vamoneysearch.gov/"
+ },
+ {
+  "code": "WA",
+  "name": "Washington",
+  "url": "https://ucp.dor.wa.gov/"
+ },
+ {
+  "code": "WV",
+  "name": "West Virginia",
+  "url": "https://www.wvunclaimedproperty.gov/"
+ },
+ {
+  "code": "WI",
+  "name": "Wisconsin",
+  "url": "https://www.revenue.wi.gov/Pages/UnclaimedProperty/Home.aspx"
+ },
+ {
+  "code": "WY",
+  "name": "Wyoming",
+  "url": "https://statetreasurer.wyo.gov/unclaimed-property/"
+ }
+]

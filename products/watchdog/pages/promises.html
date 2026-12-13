@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promise Ledger</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style> .st { white-space: nowrap; } .st-overdue, .st-abandoned { color: var(--bad); } .st-contracted, .st-tendered, .st-funded { color: var(--warn); } .st-completed { color: var(--good); }
+ blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13px; } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="promise"><canvas tabindex="0" aria-label="Interactive illustration. A promise followed to the budget and to the ground."></canvas><figcaption><span>A promise followed to the budget and to the ground.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Promise Ledger</h1>
+  <p class="muted">Concrete public promises (an amount or a number, plus a deadline or a place), each with the original quote, tracked to tenders and contracts and, for building work, to the ground. Status: announced → funded → tendered → contracted → under construction → completed; overdue or abandoned when the deadline passes first.</p>
+  <h2>Scorecard by department</h2><div class="card" id="score"></div>
+  <h2>Promises</h2>
+  <div class="row"><select id="st"><option value="">All statuses</option><option>announced</option><option>tendered</option><option>contracted</option><option>overdue</option><option>abandoned</option><option>completed</option></select></div>
+  <div class="card" id="list"></div>
+</main>
+<footer>Statements: GOV.UK press releases (Open Government Licence v3.0) and other official sources; contracts: UK Contracts Finder (OGL), TED, Diavgeia. A missing link can mean funding sits in a budget line we don't read.</footer>
+<script src="/static/wd.js"></script>
+<script>
+async function load() {
+  const d = await getJSON("/api/promises" + ($("#st").value ? "?status=" + $("#st").value : ""));
+  table($("#score"), d.scorecard.slice(0, 20), [["name", "Department"], ["promises", "Promises", num], ["announced", "Announced"], ["tendered", "Tendered"], ["contracted", "Contracted"], ["overdue", "Overdue"], ["abandoned", "Abandoned"], ["reannounced", "Re-announced"]]);
+  $("#list").innerHTML = d.rows.length ? d.rows.map(p => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+    <div><span class="pill st st-${p.status}">${p.status}</span> <span class="faint">${p.said} · ${esc(p.org || "")}${p.who ? " · " + esc(p.who) : ""}</span>
+    ${p.times_announced > 1 ? ` <span class="pill tier-high">announced ${p.times_announced}×</span>` : ""}</div>
+    <blockquote>“${esc(p.quote)}”</blockquote>
+    <div class="faint" style="font-size:13px">${p.amount ? (p.currency === "GBP" ? "£" : "€") + num(p.amount) + " · " : ""}${p.count ? num(p.count) + " " + esc(p.count_noun) + " · " : ""}${p.deadline ? "deadline " + p.deadline : "no deadline"}${p.place ? " · " + esc(p.place) : ""}
+    · <a href="${esc(p.url)}" target="_blank" rel="noopener">source</a>${p.links.length ? " · " + p.links.slice(0, 3).map(l => `<a href="${esc(l.url || "#")}" target="_blank" rel="noopener">${esc(l.kind)}: ${esc(l.title.slice(0, 60))}</a>`).join(", ") : ""}</div></div>`).join("") : '<p class="muted">Nothing yet.</p>';
+}
+$("#st").onchange = load; load();
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

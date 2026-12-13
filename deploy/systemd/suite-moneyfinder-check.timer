@@ -1,0 +1,11 @@
+[Unit]
+Description=Re-test Money Finder links (timer)
+
+[Timer]
+OnCalendar=Mon *-*-1..7 05:40:00
+OnBootSec=2min
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

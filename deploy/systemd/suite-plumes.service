@@ -1,0 +1,17 @@
+[Unit]
+Description=W2 Claim vs Plume: plumes and operators
+After=network-online.target
+
+[Service]
+TimeoutStartSec=4h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli plumes-sync
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

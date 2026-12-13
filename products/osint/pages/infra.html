@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infra X-ray</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><style> .mono { word-break: break-all; } </style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="xray"><canvas tabindex="0" aria-label="Interactive illustration. Websites linked by the IDs and servers they share."></canvas><figcaption><span>Websites linked by the IDs and servers they share.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Infra X-ray</h1>
+  <p class="muted">Which websites are run by the same operator: shared analytics and ad IDs, certificates, private name servers and dedicated addresses. Big shared hosts and CDNs are ignored. Your look-up is not stored.</p>
+  <form class="row" id="f"><input id="d" class="grow" placeholder="example.com"><button class="primary">X-ray</button></form>
+  <div class="card" id="out" hidden></div>
+  <h2>Networks found in our crawl</h2><div class="card" id="cl"></div>
+</main>
+<footer>Sources: DNS (over HTTPS), certificate transparency logs (crt.sh), RDAP registration data, the site's own home page (read as text, scripts never run).</footer>
+<script src="/static/wd.js"></script>
+<script>
+const p = new URLSearchParams(location.search).get("domain"); if (p) { $("#d").value = p; go(); }
+$("#f").onsubmit = e => { e.preventDefault(); go(); };
+async function go() {
+  $("#out").hidden = false; $("#out").textContent = "Looking…";
+  try {
+    const r = await getJSON("/api/infra?domain=" + encodeURIComponent($("#d").value)), s = r.snapshot;
+    $("#out").innerHTML = `<h2>${esc(r.domain)}</h2><p class="muted">${esc(s.title || "")}</p>
+      <p><b>Tracking and ad IDs:</b> <span class="mono">${(s.trackers || []).map(esc).join(", ") || "none found"}</span></p>
+      <p><b>Addresses:</b> <span class="mono">${(s.ips || []).map(esc).join(", ") || "–"}</span><br><b>Name servers:</b> <span class="mono">${(s.ns || []).map(esc).join(", ") || "–"}</span>
+      <br><b>Registrar:</b> ${esc(s.registrar || "–")} ${s.registered ? "· registered " + esc(s.registered.slice(0, 10)) : ""}</p>
+      <p><b>Other names on its certificates:</b> <span class="mono">${(s.cert_names || []).slice(0, 30).map(esc).join(", ") || "–"}</span></p>
+      ${r.network ? `<h2>Same operator (${r.network.size} sites)</h2>` + r.network.links.slice(0, 40).map(l => `<div class="faint">${esc(l.a)} ↔ ${esc(l.b)}: ${l.signals.map(x => esc(x.kind + " " + x.value)).join(", ")}</div>`).join("") : "<p class='faint'>Not linked to other sites in our crawl.</p>"}`;
+  } catch (e) { $("#out").textContent = e.message; }
+}
+getJSON("/api/infra/clusters").then(d => $("#cl").innerHTML = d.clusters.length ? d.clusters.map(c => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${c.size} sites</b> · ${c.domains.slice(0, 12).map(x => `<a href="?domain=${esc(x)}">${esc(x)}</a>`).join(", ")}<div class="faint mono">${c.signals.slice(0, 6).map(esc).join(" · ")}</div></div>`).join("") + `<p class="faint">Shared accounts are a lead, not proof of common ownership. ${d.innocent_reasons.map(esc).join(" ")}</p>` : '<p class="muted">No networks yet.</p>');
+</script><script src="/static/bs-cloud.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

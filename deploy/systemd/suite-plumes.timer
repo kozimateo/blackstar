@@ -1,0 +1,10 @@
+[Unit]
+Description=W2 Claim vs Plume: plumes and operators (timer)
+
+[Timer]
+OnCalendar=Mon *-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

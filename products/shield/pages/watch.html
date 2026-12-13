@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch: disruptions, aircraft and satellite passes</title>
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  #map { height: 56vh; min-height: 320px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
+  .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9); }
+  .leaflet-container { background: var(--bg); font: inherit; } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { background: rgba(0,0,0,.7) !important; color: var(--muted) !important; } .leaflet-control-attribution a { color: var(--muted) !important; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; } .chips label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
+  .chips input { width: auto; margin: 0; padding: 0; accent-color: var(--accent); }
+  .row-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .row-item:last-child { border: 0; }
+  .sev-extreme, .sev-severe { color: var(--bad); } .sev-moderate { color: var(--warn); }
+  .ev { width: 10px; height: 10px; border-radius: 0; transform: rotate(45deg); border: 1px solid #000; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; } td, th { text-align: left; padding: 4px; border-bottom: 1px solid var(--line); }
+  .spark { width: 100%; height: 60px; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-space="earth"><canvas tabindex="0" aria-label="Interactive illustration. Official alerts, aircraft and satellite passes on one globe."></canvas><figcaption><span>Official alerts, aircraft and satellite passes on one globe.</span><span>Example alerts · imagery: Solar System Scope (CC BY 4.0), NASA data</span></figcaption></figure>
+  <h1>Watch</h1>
+  <p class="muted">Live disruptions from official feeds: earthquakes, disasters, weather warnings, fires, power cuts, transit alerts and camera events. Tap an event to see when a satellite next passes over it.</p>
+  <div class="chips" id="types"></div>
+  <div id="map"></div>
+  <h2 id="ptitle" hidden>Next satellite passes</h2><div class="card" id="passes" hidden></div>
+  <h2>Latest events</h2><div class="card" id="list"><p class="muted">Loading…</p></div>
+  <h2>Narrative Radar</h2>
+  <div class="card"><select id="topic" aria-label="Topic"></select><svg class="spark" id="spark" viewBox="0 0 300 60" preserveAspectRatio="none"></svg><div id="nar" class="muted" style="font-size:13px"></div></div>
+</main>
+<footer>Sources: USGS, GDACS, Meteoalarm/EUMETNET, NOAA NWS, NASA FIRMS, ΔΕΔΔΗΕ, transit operators; aircraft: adsb.lol and plane-alert-db (ODbL); orbits: CelesTrak. News volume: GDELT.</footer>
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ececed";
+const TYPES = {earthquake: "Earthquakes", disaster: "Disasters", weather: "Weather", fire: "Fires", power: "Power cuts", water: "Water cuts", transit: "Transit", camera: "Camera events", aircraft: "Gov/mil aircraft"};
+const on = new Set(Object.keys(TYPES).filter(t => t !== "aircraft"));
+$("#types").innerHTML = Object.entries(TYPES).map(([k, v]) => `<label><input type="checkbox" value="${k}" ${on.has(k) ? "checked" : ""}> ${v}</label>`).join("");
+document.querySelectorAll("#types input").forEach(i => i.onchange = () => { i.checked ? on.add(i.value) : on.delete(i.value); load(); });
+const map = L.map("map", {worldCopyJump: true}).setView([38.5, 23.5], 5);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 16, attribution: "© OpenStreetMap"}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+const COLOR = {extreme: "#e04e6a", severe: "#eb9974", moderate: "#dfcc66", minor: "#848487"};
+function when(iso) { return iso ? new Date(iso).toLocaleString([], {dateStyle: "short", timeStyle: "short"}) : ""; }
+async function passes(lat, lon, title) {
+  $("#ptitle").hidden = $("#passes").hidden = false; $("#passes").innerHTML = '<p class="muted">Computing orbits…</p>';
+  const p = await (await fetch(`/api/passes?lat=${lat}&lon=${lon}`)).json();
+  $("#passes").innerHTML = `<p class="muted" style="margin-top:0">Over: ${esc(title)}</p><table><tr><th>When</th><th>Satellite</th><th>Useful?</th></tr>` +
+    p.slice(0, 10).map(x => `<tr><td>${when(x.time)}</td><td>${esc(x.satellite)}</td><td>${x.useful ? (x.optical ? "daylight image" : "radar (day/night)") : "night pass"}</td></tr>`).join("") + "</table>";
+}
+async function load() {
+  layer.clearLayers();
+  const t = [...on].filter(x => x !== "aircraft");
+  const g = t.length ? await (await fetch("/api/disruptions?types=" + t.join(","))).json() : {features: []};
+  g.features.forEach(f => {
+    const [lon, lat] = f.geometry.coordinates, p = f.properties;
+    const m = L.marker([lat, lon], {icon: L.divIcon({className: "", html: `<div class="ev" style="background:${COLOR[p.severity] || "#848487"}"></div>`, iconSize: [10, 10]})}).addTo(layer);
+    m.bindPopup(`<b>${esc(p.title)}</b><br>${esc(p.description || "").slice(0, 200)}<br><span style="color:var(--muted)">${esc(p.source)} · ${when(p.start)}${p.end ? " → " + when(p.end) : ""}</span>`);
+    m.on("click", () => passes(lat, lon, p.title));
+  });
+  $("#list").innerHTML = g.features.slice(0, 40).map(f => { const p = f.properties; return `<div class="row-item"><span class="sev-${esc(p.severity)}">${esc(TYPES[p.type] || p.type)}</span> ${esc(p.title)} <span class="muted">· ${when(p.start)} · ${esc(p.source)}</span></div>`; }).join("") || "<p class='muted'>No events for these filters.</p>";
+  if (on.has("aircraft")) {
+    const a = await (await fetch("/api/assets?kind=aircraft")).json();
+    a.features.forEach(f => { const [lon, lat] = f.geometry.coordinates, p = f.properties;
+      L.marker([lat, lon], {icon: L.divIcon({className: "", html: `<div style="color:${accent};transform:rotate(${p.heading || 0}deg);font-size:14px">✈</div>`, iconSize: [14, 14]})}).addTo(layer)
+        .bindPopup(`<b>${esc(p.name || p.ident)}</b><br>${esc(p.operator || p.category)}<br><span style="color:var(--muted)">${esc(p.speed ? p.speed + " kt" : "")} · ${when(p.at)}</span>`); });
+  }
+}
+async function narrative() {
+  const t = (await (await fetch("/api/narrative")).json()).topics;
+  $("#topic").innerHTML = t.map(x => `<option>${esc(x)}</option>`).join("");
+  const show = async () => {
+    const r = await (await fetch("/api/narrative?topic=" + encodeURIComponent($("#topic").value))).json();
+    const v = r.series.map(x => x.volume || 0), mx = Math.max(...v, 1e-9);
+    $("#spark").innerHTML = v.length ? `<polyline fill="none" stroke="${accent}" stroke-width="1.5" points="${v.map((y, i) => `${(i / Math.max(1, v.length - 1) * 300).toFixed(1)},${(58 - y / mx * 54).toFixed(1)}`).join(" ")}"/>` : "";
+    $("#nar").textContent = v.length ? `${r.series.length} days of news coverage (GDELT). Spikes: ${r.spikes.map(s => s.day).join(", ") || "none"}. Top source countries: ${Object.keys(r.countries || {}).join(", ")}` : "No data yet for this topic.";
+  };
+  $("#topic").onchange = show; show();
+}
+load(); narrative();
+</script>
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-space.js"></script></body></html>

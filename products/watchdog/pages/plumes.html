@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claim vs Plume</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  #map { height: 52vh; min-height: 300px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
+  .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9); }
+  .leaflet-container { background: var(--bg); font: inherit; } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+  .leaflet-control-attribution { background: rgba(0,0,0,.7) !important; color: var(--muted) !important; } .leaflet-control-attribution a { color: var(--muted) !important; }
+  blockquote { margin: 4px 0; padding-left: 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13px; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-lidar="/static/scans/il-farm.bin" data-v="plume"><canvas tabindex="0" aria-label="Interactive illustration. A methane plume next to the company that claims net zero."></canvas><figcaption><span>A methane plume next to the company that claims net zero.</span><span>Real laser scan: USGS 3DEP LiDAR, farmland near Champaign, Illinois (public domain) · labels are examples</span></figcaption></figure>
+  <h1>Claim vs Plume</h1>
+  <p class="muted">Methane and CO₂ plumes seen from aircraft and satellites, grouped into sources, linked to the operator named on the map, and set next to that company's published climate targets. A plume is a snapshot in kg per hour, not an annual total.</p>
+  <div id="map"></div>
+  <h2>Repeated leaks at companies with climate claims</h2><div class="card" id="cp"></div>
+  <h2>Largest sources</h2><div class="card" id="src"></div>
+</main>
+<footer>Plumes: Carbon Mapper (data CC BY 4.0, attribution required). Operators: OpenStreetMap contributors (ODbL). Claims: Science Based Targets initiative target dashboard. Verified emissions: EU ETS Union Registry.</footer>
+<script src="/static/vendor/leaflet/leaflet.js"></script><script src="/static/wd.js"></script>
+<script>
+const map = L.map("map").setView([45, 15], 4);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 17, attribution: "© OpenStreetMap"}).addTo(map);
+getJSON("/api/plumes").then(d => {
+  d.sources.forEach(s => L.circleMarker([s.lat, s.lon], {radius: Math.min(14, 3 + Math.sqrt(s.max_kg_h) / 8), color: "#000", weight: 1, fillColor: s.gas === "CH4" ? "#ececed" : "#7fa3e6", fillOpacity: .8})
+    .bindPopup(`<b>${esc(s.operator || "operator unknown")}</b><br>${s.plumes} plumes on ${s.days} days · max ${num(s.max_kg_h)} kg/h ${s.gas}<br>last ${s.last}`).addTo(map));
+  $("#cp").innerHTML = d.cp01.length ? d.cp01.map(r => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(r.company)}</b> <span class="faint">(site operator on the map: ${esc(r.operator)})</span><br>
+    <span class="faint">${r.plumes} plumes on ${r.days} days, ${r.first} → ${r.last}, mean ${num(r.mean_kg_h)} kg/h (max ${num(r.max_kg_h)})</span>
+    ${r.claims.map(c => `<blockquote>${esc(c.kind.replace(/_/g, " "))} · ${esc(c.status || "")}${c.year ? " · " + c.year : ""}<br>${esc(c.quote)}</blockquote>`).join("")}</div>`).join("") : '<p class="muted">No repeated leak matched to a company with a climate claim yet.</p>';
+  table($("#src"), d.sources.slice(0, 40), [["operator", "Operator (OSM)", v => esc(v || "–")], ["gas", "Gas"], ["plumes", "Plumes"], ["days", "Days"], ["max_kg_h", "Max kg/h", num], ["last", "Last seen"]], s => map.setView([s.lat, s.lon], 12));
+});
+</script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-lidar.js"></script></body></html>

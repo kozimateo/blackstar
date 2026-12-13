@@ -1,0 +1,17 @@
+[Unit]
+Description=M8 Citizen Check: open tasks for undecided sites
+After=network-online.target
+
+[Service]
+TimeoutStartSec=10min
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli citizen-tasks
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

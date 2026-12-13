@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Double Dip</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="blueprint" data-v="dip"><canvas tabindex="0" aria-label="Interactive illustration. Two donors, one project."></canvas><figcaption><span>Two donors, one project.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Double Dip</h1>
+  <p class="muted">Projects funded by different donors that look like the same work: similar descriptions, overlapping years, the same place or the same implementer. Co-financing is common and legitimate, and money passed from one donor to another's programme shows up twice by design — those pairs are marked.</p>
+  <div class="row"><input id="cc" value="MD" maxlength="2" style="width:80px"><button id="go">Show</button></div>
+  <div class="card" id="pairs"></div>
+</main>
+<footer>Data: IATI (via d-portal, open data from donors), World Bank projects API (CC BY 4.0), EU cohesion projects (Kohesio). Similarity: TF-IDF of titles and descriptions.</footer>
+<script src="/static/wd.js"></script>
+<script>
+async function load() {
+  const d = await getJSON("/api/doubledip?country=" + encodeURIComponent($("#cc").value));
+  $("#pairs").innerHTML = d.pairs.length ? d.pairs.map(r => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+    <div><b>${num(r.sim, 2)}</b> similar · ${r.same_place ? '<span class="pill tier-high">same place</span> ' : ""}${r.same_implementer ? '<span class="pill tier-high">same implementer</span> ' : ""}${r.passthrough ? '<span class="pill">likely pass-through</span>' : ""}</div>
+    ${[0, 1].map(i => `<div class="faint" style="font-size:13px">${esc(r.funders[i])} · ${r.years[i * 2]}–${r.years[i * 2 + 1]} · ${eur(r.amounts_eur[i])} · <a href="${esc(r.urls[i] || "#")}" target="_blank" rel="noopener">${esc(r.titles[i])}</a></div>`).join("")}</div>`).join("") : '<p class="muted">No similar pairs.</p>';
+}
+$("#go").onclick = load; load();
+</script><script src="/static/bs-scene.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style> .grp h2 { margin-top: 18px; } .item { padding: 8px 0; border-bottom: 1px solid var(--line); } .item .faint { font-size: 13px; }
+ #graph svg { width: 100%; height: 420px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; }
+ #graph text { fill: var(--text); font-size: 11px; } .edge { stroke: #4d4c50; } .edge.sel { stroke: var(--accent); stroke-width: 2.5; } </style></head>
+<body>
+{{nav}}
+<main>
+  <form class="row" id="f"><input name="q" id="q" class="grow" placeholder="Search…"><button class="primary">Search</button></form>
+  <p id="note" class="muted"></p>
+  <div id="res"></div>
+  <div id="graph" hidden><h2 id="gt"></h2><p class="faint">Click a line to see where the link comes from.</p><svg id="svg" viewBox="0 0 800 420"></svg><div class="card" id="why"></div></div>
+</main>
+<footer>Every link carries its source. Names alone are not proof that two records are the same person or company.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const q0 = new URLSearchParams(location.search).get("q") || ""; $("#q").value = q0;
+$("#f").onsubmit = e => { e.preventDefault(); history.replaceState(null, "", "/search?q=" + encodeURIComponent($("#q").value)); run($("#q").value); };
+async function run(q) {
+  if (!q.trim()) return;
+  const d = await getJSON("/api/search?q=" + encodeURIComponent(q));
+  $("#note").textContent = d.note || (d.groups.length ? "" : "Nothing found.");
+  $("#res").innerHTML = d.groups.map(g => `<div class="grp"><h2>${esc(g.label)}</h2>` + g.items.map(i => `<div class="item"><a href="${esc(i.url || "#")}">${esc(i.title)}</a>
+    ${i.graph ? ` · <a href="#" data-g="${i.graph}" data-n="${esc(i.title)}">graph</a>` : ""}<div class="faint">${esc(i.subtitle || "")}</div></div>`).join("") + "</div>").join("");
+  document.querySelectorAll("a[data-g]").forEach(a => a.onclick = ev => { ev.preventDefault(); graph(+a.dataset.g, a.dataset.n); });
+}
+async function graph(id, name) {
+  const g = await getJSON("/api/graph/" + id);
+  $("#graph").hidden = false; $("#gt").textContent = "Links of " + name;
+  const n = g.nodes, W = 800, H = 420, pos = {};
+  n.forEach((x, i) => { const a = 2 * Math.PI * i / Math.max(1, n.length - 1); pos[x.id] = x.center ? [W / 2, H / 2] : [W / 2 + Math.cos(a) * 300, H / 2 + Math.sin(a) * 160]; });
+  $("#svg").innerHTML = g.edges.map((e, i) => `<line class="edge" data-i="${i}" x1="${pos[e.src]?.[0]}" y1="${pos[e.src]?.[1]}" x2="${pos[e.dst]?.[0]}" y2="${pos[e.dst]?.[1]}" stroke-width="2" style="cursor:pointer"/>`).join("") +
+    n.map(x => `<circle cx="${pos[x.id][0]}" cy="${pos[x.id][1]}" r="${x.center ? 9 : 6}" fill="${x.center ? "var(--accent)" : x.kind === "person" ? "#848487" : "#4d4c50"}"/><text x="${pos[x.id][0] + 10}" y="${pos[x.id][1] + 4}">${esc((x.name || "").slice(0, 34))}</text>`).join("");
+  document.querySelectorAll("line.edge").forEach(l => l.onclick = async () => {
+    document.querySelectorAll("line.edge").forEach(x => x.classList.remove("sel")); l.classList.add("sel");
+    const e = g.edges[+l.dataset.i], ex = await getJSON(`/api/graph/explain?a=${e.src}&b=${e.dst}`);
+    $("#why").innerHTML = `<b>${esc(e.type.replace(/_/g, " "))}</b> ${e.start ? "since " + e.start : ""} — source: ${e.source ? `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(e.source.source || e.source.url)}</a> (${esc(e.source.fetched || "")})` : "not recorded"}
+      ${ex.paths.length > 1 ? "<p class='faint'>Other paths between these two:</p>" + ex.paths.slice(1, 5).map(p => p.map(st => `${esc(st.from)} —${esc(st.type)}→ ${esc(st.to)}`).join(" · ")).join("<br>") : ""}`;
+  });
+  $("#graph").scrollIntoView({behavior: "smooth"});
+}
+if (q0) run(q0);
+</script></body></html>

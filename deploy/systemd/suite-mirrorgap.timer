@@ -1,0 +1,10 @@
+[Unit]
+Description=W1 Mirror Gap: Comext monthly trade (timer)
+
+[Timer]
+OnCalendar=*-*-15 05:10:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

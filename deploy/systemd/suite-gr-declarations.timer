@@ -1,0 +1,10 @@
+[Unit]
+Description=Greek asset declarations (Hellenic Parliament index) (timer)
+
+[Timer]
+OnCalendar=Mon *-*-* 05:15:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

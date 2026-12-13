@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Sweep: is this planet already known?</title>
+<meta name="description" content="Look up any star in NASA's exoplanet archive, or check whether a dip in starlight you found is already a known planet or candidate.">
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+ .stack { display: grid; gap: 0; max-width: 820px; }
+ .res { margin-top: 14px; } .res:empty { display: none; }
+ .star-line { display: flex; flex-wrap: wrap; gap: 6px 26px; font: 400 13px/1.5 var(--mono); color: var(--muted); margin: 0 0 12px; max-width: none; }
+ .star-line b { color: var(--hi); font-weight: 600; }
+ .verdict { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+ .verdict .pill { font-size: 12px; padding: 2px 10px; } .verdict + p { margin-top: 4px; }
+ .v-known { color: var(--info); border-color: var(--info); } .v-new { color: var(--medium); border-color: var(--medium); }
+ .ok { color: var(--good); } .st-fp { color: var(--faint); } .st-pc { color: var(--medium); }
+ .cmd { position: relative; margin: 8px 0; } .cmd pre { margin: 0; padding-right: 76px; }
+ .cmd button { position: absolute; top: 6px; right: 6px; min-height: 28px; padding: 0 10px; font-size: 11px; }
+ form .row label { display: flex; flex-direction: column; gap: 4px; font: 400 11px var(--mono); color: var(--muted); letter-spacing: .06em; }
+ form .row input { min-width: 0; }
+ ol.how { margin: 8px 0 0; padding-left: 20px; max-width: 70ch; } ol.how li { margin: 5px 0; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-space="sky"><canvas tabindex="0" aria-label="Interactive illustration. A planet crossing its star, and the dip it leaves."></canvas><figcaption><span>A planet crossing its star, and the dip it leaves.</span><span>Illustration · imagery: Solar System Scope (CC BY 4.0), NASA data</span></figcaption></figure>
+  <h1>Sky Sweep</h1>
+  <p class="muted">Look up any star in NASA's exoplanet archive, or find out whether a dip in starlight you spotted is already known. Nothing you type is stored.</p>
+  <div class="stack">
+    <section class="card" aria-labelledby="h-star">
+      <h3 id="h-star" style="margin-top:0">Look up a star</h3>
+      <form id="f-star" class="row" autocomplete="off">
+        <input id="q" class="grow" name="q" maxlength="60" placeholder="TIC 307210830, WASP-18, TOI-700, Kepler-22" aria-label="Star, planet or TIC number" required>
+        <button class="primary">Look up</button>
+      </form>
+      <div class="res" id="star" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-x">
+      <h3 id="h-x" style="margin-top:0">Is my signal already known?</h3>
+      <p class="muted" style="margin-top:0">Found a regular dip on a star? Enter its TESS number (TIC) and the time between dips. We check it against every confirmed planet and TESS candidate on that star, including double, half and triple periods.</p>
+      <form id="f-x" class="row" autocomplete="off">
+        <label>TIC number<input id="tic" type="number" min="1" step="1" inputmode="numeric" required placeholder="307210830"></label>
+        <label>Days between dips<input id="per" type="number" min="0.1" max="2000" step="any" inputmode="decimal" required placeholder="0.9414"></label>
+        <button class="primary" style="align-self:flex-end">Check</button>
+      </form>
+      <div class="res" id="x" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-hunt">
+      <h3 id="h-hunt" style="margin-top:0">Hunt for new planets yourself</h3>
+      <p class="muted" style="margin-top:0">The hunting program lives in <code>tools/skysweep</code> and runs on your own computer, because each star takes 20 to 60 seconds of processing. It reads NASA's TESS brightness measurements, searches for repeating dips, then tests each one against what could fake a planet: eclipsing binary stars, pulsating stars, a neighbouring star in the same pixels, and ESA's Gaia measurements of the star's own motion.</p>
+      <div class="cmd"><pre id="c1">pip install -r requirements.txt
+python skysweep.py sync
+python skysweep.py hunt --tic 307210830
+python skysweep.py report</pre><button type="button" data-copy="c1">Copy</button></div>
+      <ol class="how">
+        <li><b>sync</b> downloads the catalogue of known planets and candidates once.</li>
+        <li><b>hunt</b> scans the stars you name, or random stars from a TESS sector.</li>
+        <li><b>report</b> builds a page with every signal, its folded dip and its verdict.</li>
+      </ol>
+      <p class="faint" style="font-size:13px">A dip is a lead, not a discovery. Most dips turn out to be two stars eclipsing each other or a star that pulses. Bring a promising one to the Check box above first.</p>
+    </section>
+  </div>
+</main>
+<footer>Data: NASA Exoplanet Archive, TESS (NASA MAST) and ESA Gaia DR3, all public. Nothing you type here is stored.</footer>
+<script src="/static/wd.js"></script>
+<script>
+const ALIAS = {"1": "", "2": " (your period is twice the listed one)", "0.5": " (your period is half the listed one)", "3": " (your period is three times the listed one)", "0.333": " (your period is a third of the listed one)"};
+const STATUS_CLASS = s => s === "CONFIRMED" || s === "KNOWN PLANET" ? "ok" : /FALSE/.test(s) ? "st-fp" : "st-pc";
+const d = (v, n = 4) => v == null ? "–" : num(v, n);
+
+async function call(url, out) {
+  out.innerHTML = '<p class="muted">Asking NASA’s archive…</p>';
+  try { return await getJSON(url); }
+  catch (e) { let m = e.message; try { m = JSON.parse(m).detail || m; } catch (_) {} out.innerHTML = `<p class="v-dangerous">${esc(m)}</p>`; return null; }
+}
+
+function showStar(r, q) {
+  const out = $("#star");
+  if (!r.found) { out.innerHTML = `<p class="muted">Nothing on file for “${esc(q)}”. The archive lists only stars with a confirmed planet or a TESS candidate, so a star with neither is not an error. Check the spelling, or try its TIC number.</p>`; return; }
+  const s = r.star, bits = [];
+  if (s.name) bits.push(`<span>Star <b>${esc(s.name)}</b></span>`);
+  if (s.tic) bits.push(`<span>TIC <b>${s.tic}</b></span>`);
+  if (s.dist_pc) bits.push(`<span>Distance <b>${num(s.dist_pc, 1)}</b> parsecs</span>`);
+  let h = `<p class="star-line">${bits.join("")}</p>`;
+  if (r.planets.length) h += `<h2>Confirmed planets</h2><div class="table-wrap"><table><thead><tr><th>Planet</th><th>Period (days)</th><th>Radius (Earth = 1)</th><th>Found</th></tr></thead><tbody>` +
+    r.planets.map(p => `<tr><td><b class="hi">${esc(p.name)}</b></td><td class="mono">${d(p.period_d)}</td><td class="mono">${d(p.radius_earth, 2)}</td><td>${esc([p.method, p.year].filter(Boolean).join(", "))}</td></tr>`).join("") + "</tbody></table></div>";
+  if (r.candidates.length) h += `<h2>TESS candidates</h2><div class="table-wrap"><table><thead><tr><th>Candidate</th><th>Period (days)</th><th>Radius (Earth = 1)</th><th>Status</th></tr></thead><tbody>` +
+    r.candidates.map(c => `<tr><td><b class="hi">${esc(c.name)}</b></td><td class="mono">${d(c.period_d)}</td><td class="mono">${d(c.radius_earth, 2)}</td><td class="${STATUS_CLASS(c.status)}">${esc(c.status.toLowerCase())}</td></tr>`).join("") + "</tbody></table></div>";
+  const acts = [];
+  if (s.tic) acts.push(`<button type="button" id="use">Check a period on this star</button>`);
+  if (s.exofop) acts.push(`<a href="${esc(s.exofop)}" rel="noopener noreferrer" target="_blank" style="align-self:center">TESS follow-up page for this star</a>`);
+  if (acts.length) h += `<div class="row" style="margin-top:14px">${acts.join("")}</div>`;
+  out.innerHTML = h;
+  const u = $("#use"); if (u) u.onclick = () => { $("#tic").value = s.tic; $("#per").focus(); $("#f-x").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); };
+}
+
+async function lookup(q) {
+  q = q.trim(); if (!q) return;
+  history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+  const r = await call("/api/sky/star?q=" + encodeURIComponent(q), $("#star"));
+  if (r) showStar(r, q);
+}
+$("#f-star").addEventListener("submit", e => { e.preventDefault(); lookup($("#q").value); });
+
+$("#f-x").addEventListener("submit", async e => {
+  e.preventDefault();
+  const out = $("#x"), tic = $("#tic").value, per = $("#per").value;
+  const r = await call(`/api/sky/crosscheck?tic=${encodeURIComponent(tic)}&period=${encodeURIComponent(per)}`, out);
+  if (!r) return;
+  const v = r.verdict, known = v.startsWith("KNOWN"), cls = known ? "v-known" : "v-new";
+  let msg;
+  if (v === "KNOWN PLANET") msg = `It matches <b class="hi">${esc(r.match)}</b>, a confirmed planet with a ${d(r.match_period_d)} day period${ALIAS[String(r.alias)] || ""}. This is not a new find, but it is a good sign your method works.`;
+  else if (v === "KNOWN CANDIDATE") msg = `TESS already lists it as <b class="hi">${esc(r.match)}</b> (${esc(r.status.toLowerCase())}), period ${d(r.match_period_d)} days${ALIAS[String(r.alias)] || ""}. Candidates are still waiting for follow-up, so it is known but not settled.`;
+  else if (v === "KNOWN FALSE POSITIVE") msg = `Astronomers already looked at this one: <b class="hi">${esc(r.match)}</b> was ruled out (${esc(r.status.toLowerCase())}). The dip is real but it is not a planet.`;
+  else if (v === "NOT ON FILE") msg = "No confirmed planet or candidate is listed for this star. That does not make your dip a planet: most dips come from two stars eclipsing each other or from a pulsating star. Vet it with the hunting program below before you believe it.";
+  else msg = `Nothing is listed at this period, but the star has other entries: ${(r.other_entries || []).map(o => `${esc(o.name)} (${d(o.period_d)} d)`).join(", ")}. A new period in a known system can be a real extra planet, a stellar pulse or noise. Vet it first.`;
+  out.innerHTML = `<div class="verdict"><span class="pill ${cls}">${esc(v.toLowerCase())}</span></div><p>${msg}</p>`;
+});
+
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const t = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch (_) { b.textContent = "Select and copy"; }
+  setTimeout(() => b.textContent = "Copy", 1800);
+}));
+
+const first = new URLSearchParams(location.search).get("q");
+if (first) { $("#q").value = first; lookup(first); }
+</script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-space.js"></script></body></html>

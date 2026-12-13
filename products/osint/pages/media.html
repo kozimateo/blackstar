@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Ownership</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th" data-fx="galaxy"><canvas tabindex="0" aria-label="Interactive illustration. Who owns an outlet, and the public money around it."></canvas><figcaption><span>Who owns an outlet, and the public money around it.</span><span>Illustration with example data</span></figcaption></figure>
+  <h1>Media Ownership</h1>
+  <p class="muted">Who owns each outlet, the owners' other companies, the public contracts those companies won, state advertising money where it is published, and links (with sources) to people in public office.</p>
+  <div class="row"><select id="cc"><option value="GR">Greece</option><option value="CY">Cyprus</option><option value="">All</option></select></div>
+  <div class="card" id="list"></div>
+  <div id="detail" hidden><h2 id="dt"></h2><div class="card" id="db"></div></div>
+</main>
+<footer>Sources: Wikidata (CC0) ownership statements, national media registries, published state advertising lists. Each ownership link shows its source.</footer>
+<script src="/static/wd.js"></script>
+<script>
+async function load() {
+  const d = await getJSON("/api/media/outlets" + ($("#cc").value ? "?country=" + $("#cc").value : ""));
+  table($("#list"), d.outlets, [["name", "Outlet"], ["type", "Type"], ["owners", "Owned by", v => (v || []).map(esc).join(", ") || '<span class="faint">not recorded</span>'], ["website", "Website", v => v ? `<a href="/tools/infra?domain=${encodeURIComponent(v)}">infra</a>` : ""]], r => show(r.id, r.name));
+}
+async function show(id, name) {
+  const r = await getJSON("/api/media/outlet/" + id);
+  $("#detail").hidden = false; $("#dt").textContent = name;
+  $("#db").innerHTML = `<p><b>Ownership chains:</b><br>${r.owners.length ? r.owners.map(c => c.map(o => esc(o.name)).join(" ← ")).join("<br>") : "not recorded"}</p>
+    <p><b>Owners' other companies:</b> ${num(r.owner_companies)} · <b>public contracts won by them:</b> ${num(r.contracts.count)} (${eur(r.contracts.value_eur)})</p>
+    <p><b>Links to people in public office (≤ 2 steps):</b> ${r.links_to_officials.length}</p>
+    ${r.state_ads.length ? "<p><b>State advertising:</b><br>" + r.state_ads.map(a => `${a.year}: ${eur(a.amount_eur)} ${esc(a.campaign || "")}`).join("<br>") + "</p>" : ""}`;
+  $("#detail").scrollIntoView({behavior: "smooth"});
+}
+$("#cc").onchange = load; load();
+</script><script src="/static/bs-cloud.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-fx.js"></script></body></html>

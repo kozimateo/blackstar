@@ -1,0 +1,10 @@
+[Unit]
+Description=Disruptions, aircraft, orbits (timer)
+
+[Timer]
+OnCalendar=*-*-* *:0/10:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

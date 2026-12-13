@@ -1,0 +1,17 @@
+[Unit]
+Description=E5 events-only camera analysis
+After=network-online.target
+
+[Service]
+TimeoutStartSec=9min
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli vision-run --limit 200
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

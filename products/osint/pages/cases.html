@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Published cases</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <h1>Published cases</h1>
+  <p class="muted">Each case was checked by reviewers (two when a person is named) before publication. A case is a set of signals from public data with the innocent explanations next to each; it is not an accusation.</p>
+  <div class="card" id="list"></div>
+  <p class="muted"><a href="/methods">How the checks work</a> · <a href="/corrections">Corrections and right of reply</a></p>
+</main>
+<footer>Every case links to its sources. Corrections and replies are published next to the case.</footer>
+<script src="/static/wd.js"></script>
+<script>getJSON("/api/public/cases").then(d => table($("#list"), d.cases, [["summary", "Case", (v, r) => `<a href="/cases/${r.id}">${esc(v)}</a>`], ["tier", "Level"], ["families", "Areas", v => (v || []).join(", ")], ["value_eur", "Money involved", eur], ["first_seen", "Found"]]));</script>
+</body></html>

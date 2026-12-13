@@ -1,0 +1,10 @@
+[Unit]
+Description=O1 Infra X-ray: re-snapshot crawled domains (timer)
+
+[Timer]
+OnCalendar=Tue *-*-* 02:10:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

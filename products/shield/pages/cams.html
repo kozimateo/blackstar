@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cam Monitor: official public cameras</title>
+<meta name="description" content="Thousands of official public traffic and road-weather cameras on one map.">
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  main { max-width: none; padding: 0; }
+  #map { position: fixed; inset: 52px 0 0 0; background: var(--bg); }
+  .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9); }
+  .leaflet-container { background: var(--bg); font: inherit; }
+  .leaflet-control-attribution { background: rgba(0,0,0,.7) !important; color: var(--muted) !important; max-width: 70vw; }
+  .leaflet-control-attribution a { color: var(--muted) !important; }
+  .panel { position: fixed; z-index: 500; top: 62px; left: 10px; right: 10px; max-width: 420px; background: rgba(12,12,12,.94);
+           border: 1px solid var(--line); border-radius: 0; padding: 10px; }
+  .panel .row { display: flex; gap: 6px; flex-wrap: wrap; } .panel input { flex: 1 1 140px; min-width: 0; }
+  .panel select { flex: 1 1 0; min-width: 0; }
+  .leaflet-bottom { bottom: 20px; } .count { font-size: 13px; color: var(--muted); margin-top: 6px; } .count b { color: var(--accent); }
+  .card { position: fixed; z-index: 600; left: 10px; right: 10px; bottom: 10px; max-width: 520px; padding: 0; overflow: hidden; display: none; }
+  .card img, .card video { width: 100%; display: block; background: #000; max-height: 46vh; object-fit: contain; }
+  .card .meta { padding: 8px 10px; font-size: 14px; } .card .x { position: absolute; right: 8px; top: 6px; z-index: 2; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #000; }
+  .clu { background: rgba(20,20,20,.92); border: 1px solid var(--accent); color: var(--text); border-radius: 50%; display: flex;
+         align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+  #attrib { position: fixed; z-index: 500; bottom: 0; left: 0; right: 0; font-size: 11px; color: var(--faint); padding: 2px 8px;
+            background: rgba(0,0,0,.7); white-space: nowrap; overflow-x: auto; }
+</style></head>
+<body>
+{{nav}}
+<main>
+  <div id="map"></div>
+  <div class="panel">
+    <div class="row"><input id="q" placeholder="Fly to a place" aria-label="Place"><button id="go">Go</button></div>
+    <div class="row" style="margin-top:6px">
+      <select id="kind" aria-label="Type"><option value="">Images + video</option><option value="image">Images</option><option value="hls">Video</option></select>
+      <select id="src" aria-label="Source"><option value="">All sources</option></select>
+    </div>
+    <div class="count" id="count">Loading…</div>
+  </div>
+  <div class="card" id="card"><button class="x" id="close" aria-label="Close">✕</button><div id="media"></div><div class="meta" id="meta"></div></div>
+  <div id="attrib"></div>
+</main>
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/vendor/hls/hls.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ececed";
+const qp = new URLSearchParams(location.search), qlat = parseFloat(qp.get("lat")), qlon = parseFloat(qp.get("lon"));
+const map = L.map("map", {zoomControl: false, worldCopyJump: true}).setView(
+  isFinite(qlat) && isFinite(qlon) ? [qlat, qlon] : [39, -40], Math.min(Math.max(parseInt(qp.get("z")) || (isFinite(qlat) ? 11 : 3), 2), 17));
+L.control.zoom({position: "bottomright"}).addTo(map);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, attribution: "© OpenStreetMap"}).addTo(map);
+const layer = L.layerGroup().addTo(map);
+let timer = null, hls = null, refresh = null;
+function icon(f) {
+  const p = f.properties;
+  if (p.cluster) { const n = p.count, d = n > 999 ? 46 : n > 99 ? 38 : 30; return L.divIcon({className: "", html: `<div class="clu" style="width:${d}px;height:${d}px">${n > 999 ? Math.round(n / 1000) + "k" : n}</div>`, iconSize: [d, d]}); }
+  return L.divIcon({className: "", html: `<div class="dot" style="background:${p.status === "live" ? "#5dc082" : "#77777b"}"></div>`, iconSize: [10, 10]});
+}
+async function load() {
+  const b = map.getBounds(), z = map.getZoom();
+  const qs = new URLSearchParams({bbox: [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(x => x.toFixed(4)).join(","), zoom: z});
+  if ($("#kind").value) qs.set("kind", $("#kind").value); if ($("#src").value) qs.set("source", $("#src").value);
+  const r = await fetch("/api/cams?" + qs); if (!r.ok) return; const g = await r.json();
+  layer.clearLayers();
+  g.features.forEach(f => {
+    const [lon, lat] = f.geometry.coordinates; const m = L.marker([lat, lon], {icon: icon(f)}).addTo(layer);
+    m.on("click", () => f.properties.cluster ? map.setView([lat, lon], Math.min(map.getZoom() + 3, 16)) : open(f.properties.id));
+  });
+}
+map.on("moveend", () => { clearTimeout(timer); timer = setTimeout(load, 250); });
+async function stats() {
+  const s = await (await fetch("/api/cams/stats")).json();
+  $("#count").innerHTML = `<b>${s.live.toLocaleString()}</b> cameras live now · ${s.stale.toLocaleString()} stale`;
+  const sel = $("#src"); s.sources.forEach(x => { const o = document.createElement("option"); o.value = x.source; o.textContent = `${x.source} (${x.live})`; sel.appendChild(o); });
+  $("#attrib").textContent = "Cameras: " + [...new Set(s.sources.map(x => x.attribution).filter(Boolean))].join(" · ");
+}
+function ago(iso) { if (!iso) return "unknown"; const s = Math.round((Date.now() - Date.parse(iso)) / 1000); return s < 90 ? s + " s ago" : s < 5400 ? Math.round(s / 60) + " min ago" : Math.round(s / 3600) + " h ago"; }
+async function open(id) {
+  close(); const c = await (await fetch("/api/cam/" + id)).json();
+  $("#card").style.display = "block";
+  $("#meta").innerHTML = `<b>${esc(c.name)}</b>${c.direction ? " · " + esc(c.direction) : ""}<br><span class="muted">${esc(c.region || c.country || "")} · ${esc(c.attribution || c.source)} · <span id="age"></span></span>`;
+  if (c.kind === "hls" && c.stream) {
+    $("#media").innerHTML = `<video id="v" muted playsinline controls></video>`;
+    const v = $("#v");
+    if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = c.stream; v.play().catch(() => {}); }
+    else if (window.Hls && Hls.isSupported()) { hls = new Hls(); hls.loadSource(c.stream); hls.attachMedia(v); hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) $("#media").innerHTML = `<p class="muted" style="padding:10px">This stream can't play inside our page. <a href="${esc(c.stream)}" target="_blank" rel="noopener nofollow">Open it at the source</a>.</p>`; }); }
+    $("#age").textContent = "live video";
+  } else {
+    const t0 = performance.now();
+    const load1 = () => { const img = new Image(); img.alt = c.name || "camera"; img.onload = () => { $("#media").replaceChildren(img); $("#age").textContent = "updated " + new Date().toLocaleTimeString() + ` (${Math.round(performance.now() - t0)} ms)`; }; img.onerror = () => { $("#media").innerHTML = '<p class="muted" style="padding:10px">The camera isn\'t answering right now.</p>'; }; img.src = `/snap/${c.id}?t=${Date.now()}`; };
+    $("#media").innerHTML = '<p class="muted" style="padding:10px">Loading picture…</p>'; load1();
+    refresh = setInterval(load1, Math.max(30, c.update_rate_s || 60) * 1000);
+  }
+}
+function close() { $("#card").style.display = "none"; $("#media").innerHTML = ""; if (hls) { hls.destroy(); hls = null; } clearInterval(refresh); }
+$("#close").onclick = close; $("#kind").onchange = load; $("#src").onchange = load;
+$("#go").onclick = async () => { const q = $("#q").value.trim(); if (!q) return; const r = await fetch("/api/geocode?q=" + encodeURIComponent(q)); if (r.ok) { const g = await r.json(); if (g.lat) map.setView([g.lat, g.lon], 11); } };
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
+const h = location.hash.match(/cam=(\d+)/); if (h) open(+h[1]);
+stats(); load();
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+[Unit]
+Description=O4 Court & Gazette Watch: notices, matches, alerts (timer)
+
+[Timer]
+OnCalendar=*-*-* 07:40:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

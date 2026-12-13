@@ -1,0 +1,10 @@
+[Unit]
+Description=Power Map sources (Wikidata, HowTheyVote, UK, Congress, STOCK Act, EU Transparency Register) (timer)
+
+[Timer]
+OnCalendar=*-*-* 04:20:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

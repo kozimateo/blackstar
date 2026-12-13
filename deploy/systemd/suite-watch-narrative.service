@@ -1,0 +1,17 @@
+[Unit]
+Description=Narrative Radar (GDELT)
+After=network-online.target
+
+[Service]
+TimeoutStartSec=1h
+Type=oneshot
+User=suite
+Group=suite
+WorkingDirectory=/opt/suite/app
+EnvironmentFile=/opt/suite/.env
+Environment=SUITE_ENV=/opt/suite/.env
+ExecStart=/opt/suite/venv/bin/python -m cli watch-sync --only usgs --narrative
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/suite/data

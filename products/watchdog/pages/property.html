@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offshore Property</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin></head>
+<body>
+{{nav}}
+<main>
+  <figure class="th tall" data-lidar="/static/scans/sf-fidi.bin" data-v="property"><canvas tabindex="0" aria-label="Interactive illustration. A property traced to the company that holds it."></canvas><figcaption><span>A property traced to the company that holds it.</span><span>Real laser scan: USGS 3DEP LiDAR, San Francisco (public domain) · labels are examples</span></figcaption></figure>
+  <h1>Offshore Property</h1>
+  <p class="muted">Property in England and Wales held through overseas companies, checked against sanctions lists, people in public office (public role only), offshore leaks and prices of similar sales nearby. Owners are companies; people appear only as registered beneficial owners or as listed sanctioned persons.</p>
+  <div class="card" id="state"></div>
+  <h2>Owner countries</h2><div class="card" id="cty"></div>
+  <h2>Signals</h2><div class="card" id="flags"></div>
+</main>
+<footer>Data: HM Land Registry Overseas Companies Ownership Data and Price Paid Data (Crown copyright, OGL / HMLR licence), Companies House Register of Overseas Entities, sanctions lists, ICIJ Offshore Leaks (ODbL). A name match is a lead, not identity.</footer>
+<script src="/static/wd.js"></script>
+<script>
+getJSON("/api/property").then(d => {
+  $("#state").innerHTML = d.titles ? `<b>${num(d.titles)}</b> titles held by overseas companies.` : '<p class="muted">No ownership file loaded yet. The register is free but needs an HM Land Registry account: download the Overseas Companies file into <span class="mono">data/property/</span> on the server, then run <span class="mono">python -m cli property-sync</span>.</p>';
+  table($("#cty"), d.by_country, [["country", "Incorporated in"], ["titles", "Titles", num]]);
+  table($("#flags"), d.flags, [["detector", "Check"], ["summary", "Signal"]]);
+});
+</script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-lidar.js"></script></body></html>

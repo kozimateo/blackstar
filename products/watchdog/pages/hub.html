@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watchdog modules</title><link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="icon" href="/static/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="preload" href="/static/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style> .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+ .mods a.card { display: block; color: var(--text); margin: 0; } .mods a.card:hover { border-color: var(--accent); text-decoration: none; }
+ .mods b { color: var(--accent); } </style></head>
+<body>
+{{nav}}
+<main>
+  <section class="deck" data-set="watchdog" aria-label="Tool switcher"></section>
+  <h1>Watchdog</h1>
+  <p class="muted">Public-data checks on how public money and public power are used. Every result is a statistical signal that needs checking, with its sources and the innocent explanations next to it.</p>
+  <div class="mods">
+    <a class="card" href="/tools/fair-price"><b>Fair Price</b><br><span class="muted">What a road, building or laptop should have cost, from comparable contracts across Europe.</span></a>
+    <a class="card" href="/tools/copy-paste"><b>Copy-Paste Consultants</b><br><span class="muted">Paid studies checked for copied text and cost per original page.</span></a>
+    <a class="card" href="/tools/promises"><b>Promise Ledger</b><br><span class="muted">Concrete promises by governments, tracked to money and to the ground.</span></a>
+    <a class="card" href="/tools/mirror-gap"><b>Mirror Gap</b><br><span class="muted">Exports one country reports vs imports the other reports; sanctions transit spikes.</span></a>
+    <a class="card" href="/tools/elections"><b>Election Fingerprint</b><br><span class="muted">Established statistical tests on polling-station results.</span></a>
+    <a class="card" href="/tools/profit-shift"><b>Profit Shift Radar</b><br><span class="muted">Where large groups book profits and pay tax, from their own country-by-country reports.</span></a>
+    <a class="card" href="/tools/property"><b>Offshore Property</b><br><span class="muted">Property held through overseas companies, checked against sanctions and public office.</span></a>
+    <a class="card" href="/tools/plumes"><b>Claim vs Plume</b><br><span class="muted">Company climate claims next to measured emissions and satellite methane plumes.</span></a>
+    <a class="card" href="/tools/double-dip"><b>Double Dip</b><br><span class="muted">The same project funded by several donors.</span></a>
+    <a class="card" href="/tools/risk"><b>Risk Forecast</b><br><span class="muted">Where to watch in the next 90 days: regions and buyers, never people.</span></a>
+    <a class="card" href="/tools/citizen-check"><b>Citizen Check</b><br><span class="muted">Photograph a public works site from the street to settle what satellites can't.</span></a>
+  </div>
+</main>
+<footer>Methods and code are published. Corrections: use the form on each case page.</footer>
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-deck.js"></script></body></html>

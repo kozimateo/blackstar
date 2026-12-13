@@ -1,0 +1,10 @@
+[Unit]
+Description=E5 events-only camera analysis (timer)
+
+[Timer]
+OnCalendar=*-*-* *:0/10:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

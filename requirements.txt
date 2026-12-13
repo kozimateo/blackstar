@@ -1,0 +1,31 @@
+# core
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0,<3
+alembic>=1.13
+psycopg[binary]>=3.2
+httpx>=0.27
+pydantic>=2.7
+python-multipart>=0.0.9
+redis>=5
+rq>=1.16
+# matching / graph / scoring
+rapidfuzz>=3.9
+phonenumbers>=8.13
+dnspython>=2.6
+tldextract>=5
+python-igraph>=0.11
+networkx>=3.3
+numpy>=1.26
+scikit-learn>=1.5
+rasterio>=1.4
+shapely>=2.0
+pyproj>=3.6
+pypdf>=4.0
+# phases 6-8
+scipy>=1.13
+openpyxl>=3.1
+opencv-python-headless>=4.10
+onnxruntime>=1.18
+sgp4>=2.23
+shap>=0.46

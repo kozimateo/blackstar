@@ -1,0 +1,11 @@
+[
+ {"id": "missingmoney", "name": "MissingMoney.com", "what": "One search across most US states (run by the state treasurers' association, NAST/NAUPA).", "url": "https://www.missingmoney.com/", "main": true},
+ {"id": "irs", "name": "IRS: undelivered tax refunds", "what": "Refunds returned to the IRS because of a wrong address. Check with Where's My Refund.", "url": "https://www.irs.gov/refunds"},
+ {"id": "pbgc", "name": "PBGC: unclaimed pensions", "what": "Pensions from companies whose plans ended.", "url": "https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits/search-unclaimed"},
+ {"id": "fdic", "name": "FDIC: failed bank deposits", "what": "Money left in banks that failed.", "url": "https://closedbanks.fdic.gov/funds/"},
+ {"id": "ncua", "name": "NCUA: closed credit unions", "what": "Deposits from credit unions that closed.", "url": "https://ncua.gov/support-services/conservatorships-liquidations/unclaimed-deposits"},
+ {"id": "sec", "name": "SEC: payouts to harmed investors", "what": "Money returned to investors after SEC enforcement cases.", "url": "https://www.sec.gov/enforcement-litigation/distributions-harmed-investors"},
+ {"id": "treasuryhunt", "name": "Treasury Hunt: savings bonds", "what": "Matured US savings bonds that stopped earning interest.", "url": "https://www.treasurydirect.gov/savings-bonds/treasury-hunt/"},
+ {"id": "hud", "name": "HUD: FHA mortgage insurance refunds", "what": "Refunds for people who paid off an FHA-insured mortgage early.", "url": "https://entp.hud.gov/dsrs/refunds/"},
+ {"id": "va", "name": "VA: life insurance", "what": "Unclaimed VA life insurance for veterans' families.", "url": "https://www.va.gov/life-insurance/"}
+]

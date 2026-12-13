@@ -1,0 +1,1842 @@
+{
+ "owner": "blackstar",
+ "fetchedAt": "2026-12-12T21:39:02.610Z",
+ "about": {
+  "repo": "blackstar",
+  "lines": [
+   "# Black Star",
+   "",
+   "Free tools that check public money, public power and the messages people send you. Official public data only. Nothing you check is stored.",
+   "",
+   "31 tools · public data only · no tracking of private people",
+   "",
+   "[How every check works](/methods)",
+   "[Published cases](/cases)",
+   "[Corrections and right of reply](/corrections)",
+   "[Journalists](/leads)"
+  ]
+ },
+ "projects": [
+  {
+   "repo": "place-time-machine",
+   "url": "/tools/place",
+   "description": "Everything public about one point on the map, by day and by night.",
+   "tag": "Investigate · 6 checks",
+   "stars": null,
+   "language": "satellite history",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "satellite history",
+    "night lights",
+    "projects",
+    "permits",
+    "fires"
+   ],
+   "images": [
+    {
+     "file": "shots/place.webp",
+     "source": "shots/place.webp",
+     "alt": "Place Time Machine screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Place Time Machine",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Everything public about one point on the map, by day and by night.",
+    "",
+    "Everything public about one point on the map, by day and by night. Checks:",
+    "satellite history, night lights, projects, permits, fires, cameras. Public",
+    "data only; nothing you check is kept.",
+    "",
+    "Built with satellite history · night lights · projects · permits · fires",
+    "",
+    "[Visit](/tools/place)"
+   ]
+  },
+  {
+   "repo": "offshore-property",
+   "url": "/tools/property",
+   "description": "Property held through overseas companies, against sanctions and office.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "land registry",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "land registry",
+    "company owners",
+    "sanctions",
+    "price paid"
+   ],
+   "images": [
+    {
+     "file": "shots/property.webp",
+     "source": "shots/property.webp",
+     "alt": "Offshore Property screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Offshore Property",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Property held through overseas companies, against sanctions and office.",
+    "",
+    "Property held through overseas companies, against sanctions and office.",
+    "Checks: land registry, company owners, sanctions, price paid. Public data",
+    "only; nothing you check is kept.",
+    "",
+    "Built with land registry · company owners · sanctions · price paid",
+    "",
+    "[Visit](/tools/property)"
+   ]
+  },
+  {
+   "repo": "risk-forecast",
+   "url": "/tools/risk",
+   "description": "Where to watch in the next 90 days: regions and buyers, never people.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "buyers",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "buyers",
+    "regions",
+    "walk-forward test",
+    "reasons"
+   ],
+   "images": [
+    {
+     "file": "shots/risk.webp",
+     "source": "shots/risk.webp",
+     "alt": "Risk Forecast screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Risk Forecast",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Where to watch in the next 90 days: regions and buyers, never people.",
+    "",
+    "Where to watch in the next 90 days: regions and buyers, never people.",
+    "Checks: buyers, regions, walk-forward test, reasons. Public data only;",
+    "nothing you check is kept.",
+    "",
+    "Built with buyers · regions · walk-forward test · reasons",
+    "",
+    "[Visit](/tools/risk)"
+   ]
+  },
+  {
+   "repo": "sky-sweep",
+   "url": "/tools/sky-sweep",
+   "description": "Look up a star in NASA's archive, or check if a dip is a known planet.",
+   "tag": "Space · 5 checks",
+   "stars": null,
+   "language": "TESS",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "TESS",
+    "exoplanet archive",
+    "TOI list",
+    "Gaia",
+    "aliases"
+   ],
+   "images": [
+    {
+     "file": "shots/sky-sweep.webp",
+     "source": "shots/sky-sweep.webp",
+     "alt": "Sky Sweep screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Sky Sweep",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Look up a star in NASA's archive, or check if a dip is a known planet.",
+    "",
+    "Look up a star in NASA's archive, or check if a dip is a known planet.",
+    "Checks: TESS, exoplanet archive, TOI list, Gaia, aliases. Public data only;",
+    "nothing you check is kept.",
+    "",
+    "Built with TESS · exoplanet archive · TOI list · Gaia · aliases",
+    "",
+    "[Visit](/tools/sky-sweep)"
+   ]
+  },
+  {
+   "repo": "watch",
+   "url": "/tools/watch",
+   "description": "Official alerts, aircraft and satellite passes on one globe.",
+   "tag": "Watch · 7 checks",
+   "stars": null,
+   "language": "earthquakes",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "earthquakes",
+    "disasters",
+    "weather",
+    "fires",
+    "power cuts"
+   ],
+   "images": [
+    {
+     "file": "shots/watch.webp",
+     "source": "shots/watch.webp",
+     "alt": "Watch screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Watch",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Official alerts, aircraft and satellite passes on one globe.",
+    "",
+    "Official alerts, aircraft and satellite passes on one globe. Checks:",
+    "earthquakes, disasters, weather, fires, power cuts, aircraft, satellites.",
+    "Public data only; nothing you check is kept.",
+    "",
+    "Built with earthquakes · disasters · weather · fires · power cuts",
+    "",
+    "[Visit](/tools/watch)"
+   ]
+  },
+  {
+   "repo": "plot-watch",
+   "url": "/tools/plot-watch",
+   "description": "A plot of land watched from above on every new satellite pass.",
+   "tag": "Watch · 5 checks",
+   "stars": null,
+   "language": "sentinel-2",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "sentinel-2",
+    "new building",
+    "cleared ground",
+    "fire",
+    "two-pass rule"
+   ],
+   "images": [
+    {
+     "file": "shots/plot-watch.webp",
+     "source": "shots/plot-watch.webp",
+     "alt": "Plot Watch screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Plot Watch",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### A plot of land watched from above on every new satellite pass.",
+    "",
+    "A plot of land watched from above on every new satellite pass. Checks:",
+    "sentinel-2, new building, cleared ground, fire, two-pass rule. Public data",
+    "only; nothing you check is kept.",
+    "",
+    "Built with sentinel-2 · new building · cleared ground · fire · two-pass rule",
+    "",
+    "[Visit](/tools/plot-watch)"
+   ]
+  },
+  {
+   "repo": "citizen-check",
+   "url": "/tools/citizen-check",
+   "description": "Photograph a public works site from the street to settle what satellites can't.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "GPS check",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "GPS check",
+    "time check",
+    "duplicates",
+    "3 agreeing photos"
+   ],
+   "images": [
+    {
+     "file": "shots/citizen-check.webp",
+     "source": "shots/citizen-check.webp",
+     "alt": "Citizen Check screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Citizen Check",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Photograph a public works site from the street to settle what satellites can't.",
+    "",
+    "Photograph a public works site from the street to settle what satellites",
+    "can't. Checks: GPS check, time check, duplicates, 3 agreeing photos. Public",
+    "data only; nothing you check is kept.",
+    "",
+    "Built with GPS check · time check · duplicates · 3 agreeing photos",
+    "",
+    "[Visit](/tools/citizen-check)"
+   ]
+  },
+  {
+   "repo": "claim-vs-plume",
+   "url": "/tools/plumes",
+   "description": "Company climate claims next to measured methane plumes.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "plumes",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "plumes",
+    "operators",
+    "targets",
+    "emissions"
+   ],
+   "images": [
+    {
+     "file": "shots/plumes.webp",
+     "source": "shots/plumes.webp",
+     "alt": "Claim vs Plume screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Claim vs Plume",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Company climate claims next to measured methane plumes.",
+    "",
+    "Company climate claims next to measured methane plumes. Checks: plumes,",
+    "operators, targets, emissions. Public data only; nothing you check is kept.",
+    "",
+    "Built with plumes · operators · targets · emissions",
+    "",
+    "[Visit](/tools/plumes)"
+   ]
+  },
+  {
+   "repo": "street-hud",
+   "url": "/tools/street-hud",
+   "description": "Point your camera at the street: vehicles detected and labelled live, on your device.",
+   "tag": "Camera · 5 checks",
+   "stars": null,
+   "language": "detect",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "detect",
+    "track",
+    "type",
+    "colour",
+    "night vision"
+   ],
+   "images": [
+    {
+     "file": "shots/street-hud.webp",
+     "source": "shots/street-hud.webp",
+     "alt": "Street HUD screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Street HUD",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Point your camera at the street: vehicles detected and labelled live, on your device.",
+    "",
+    "Point your camera at the street: vehicles detected and labelled live, on",
+    "your device. Checks: detect, track, type, colour, night vision. Public data",
+    "only; nothing you check is kept.",
+    "",
+    "Built with detect · track · type · colour · night vision",
+    "",
+    "[Visit](/tools/street-hud)"
+   ]
+  },
+  {
+   "repo": "road-radar",
+   "url": "/tools/road-radar",
+   "description": "Live speed estimates from your camera. The screen flashes red over the limit.",
+   "tag": "Camera · 5 checks",
+   "stars": null,
+   "language": "detect",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "detect",
+    "track",
+    "calibrate",
+    "speed",
+    "limit"
+   ],
+   "images": [
+    {
+     "file": "shots/road-radar.webp",
+     "source": "shots/road-radar.webp",
+     "alt": "Road Radar screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Road Radar",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Live speed estimates from your camera. The screen flashes red over the limit.",
+    "",
+    "Live speed estimates from your camera. The screen flashes red over the",
+    "limit. Checks: detect, track, calibrate, speed, limit. Public data only;",
+    "nothing you check is kept.",
+    "",
+    "Built with detect · track · calibrate · speed · limit",
+    "",
+    "[Visit](/tools/road-radar)"
+   ]
+  },
+  {
+   "repo": "link-check",
+   "url": "/tools/link-check",
+   "description": "Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100.",
+   "tag": "Everyday · 6 checks",
+   "stars": null,
+   "language": "domain age",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "domain age",
+    "lookalike brands",
+    "redirect chain",
+    "phishing lists",
+    "certificate"
+   ],
+   "images": [
+    {
+     "file": "shots/link-check.webp",
+     "source": "shots/link-check.webp",
+     "alt": "Link Check screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Link Check",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100.",
+    "",
+    "Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0",
+    "to 100. Checks: domain age, lookalike brands, redirect chain, phishing",
+    "lists, certificate, hosting. Public data only; nothing you check is kept.",
+    "",
+    "Built with domain age · lookalike brands · redirect chain · phishing lists · certificate",
+    "",
+    "[Visit](/tools/link-check)"
+   ]
+  },
+  {
+   "repo": "scam-radar",
+   "url": "/tools/scam-radar",
+   "description": "Paste a suspicious text, SMS or email. Its links, numbers and bank details are checked.",
+   "tag": "Everyday · 5 checks",
+   "stars": null,
+   "language": "links",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "links",
+    "phone numbers",
+    "bank accounts",
+    "scam waves",
+    "brand copies"
+   ],
+   "images": [
+    {
+     "file": "shots/scam-radar.webp",
+     "source": "shots/scam-radar.webp",
+     "alt": "Scam Radar screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Scam Radar",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Paste a suspicious text, SMS or email. Its links, numbers and bank details are checked.",
+    "",
+    "Paste a suspicious text, SMS or email. Its links, numbers and bank details",
+    "are checked. Checks: links, phone numbers, bank accounts, scam waves, brand",
+    "copies. Public data only; nothing you check is kept.",
+    "",
+    "Built with links · phone numbers · bank accounts · scam waves · brand copies",
+    "",
+    "[Visit](/tools/scam-radar)"
+   ]
+  },
+  {
+   "repo": "real-company",
+   "url": "/tools/company",
+   "description": "Is this company real? Age, owners, directors, sanctions, website and public contracts.",
+   "tag": "Everyday · 7 checks",
+   "stars": null,
+   "language": "registers",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "registers",
+    "officers",
+    "owners",
+    "sanctions",
+    "offshore leaks"
+   ],
+   "images": [
+    {
+     "file": "shots/company.webp",
+     "source": "shots/company.webp",
+     "alt": "Real Company screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Real Company",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Is this company real? Age, owners, directors, sanctions, website and public contracts.",
+    "",
+    "Is this company real? Age, owners, directors, sanctions, website and public",
+    "contracts. Checks: registers, officers, owners, sanctions, offshore leaks,",
+    "contracts, website. Public data only; nothing you check is kept.",
+    "",
+    "Built with registers · officers · owners · sanctions · offshore leaks",
+    "",
+    "[Visit](/tools/company)"
+   ]
+  },
+  {
+   "repo": "money-finder",
+   "url": "/tools/money-finder",
+   "description": "Every official US site for unclaimed money in your name, from one place.",
+   "tag": "Everyday · 7 checks",
+   "stars": null,
+   "language": "50 states + DC",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "50 states + DC",
+    "IRS",
+    "PBGC",
+    "FDIC",
+    "NCUA"
+   ],
+   "images": [
+    {
+     "file": "shots/money-finder.webp",
+     "source": "shots/money-finder.webp",
+     "alt": "Money Finder screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Money Finder",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Every official US site for unclaimed money in your name, from one place.",
+    "",
+    "Every official US site for unclaimed money in your name, from one place.",
+    "Checks: 50 states + DC, IRS, PBGC, FDIC, NCUA, SEC, Treasury. Public data",
+    "only; nothing you check is kept.",
+    "",
+    "Built with 50 states + DC · IRS · PBGC · FDIC · NCUA",
+    "",
+    "[Visit](/tools/money-finder)"
+   ]
+  },
+  {
+   "repo": "privacy-check",
+   "url": "/tools/privacy-check",
+   "description": "A 10-minute checklist: who can see your location, devices and app access.",
+   "tag": "Everyday · 5 checks",
+   "stars": null,
+   "language": "location sharing",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "location sharing",
+    "always-on apps",
+    "logged-in devices",
+    "trackers",
+    "photo places"
+   ],
+   "images": [
+    {
+     "file": "shots/privacy-check.webp",
+     "source": "shots/privacy-check.webp",
+     "alt": "Privacy Check screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Privacy Check",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### A 10-minute checklist: who can see your location, devices and app access.",
+    "",
+    "A 10-minute checklist: who can see your location, devices and app access.",
+    "Checks: location sharing, always-on apps, logged-in devices, trackers, photo",
+    "places. Public data only; nothing you check is kept.",
+    "",
+    "Built with location sharing · always-on apps · logged-in devices · trackers · photo places",
+    "",
+    "[Visit](/tools/privacy-check)"
+   ]
+  },
+  {
+   "repo": "rental-check",
+   "url": "/tools/rental-check",
+   "description": "Is this holiday rental real? Registration, price, photos and payment links.",
+   "tag": "Everyday · 4 checks",
+   "stars": null,
+   "language": "register number",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "register number",
+    "area price",
+    "reused photos",
+    "payment links"
+   ],
+   "images": [
+    {
+     "file": "shots/rental-check.webp",
+     "source": "shots/rental-check.webp",
+     "alt": "Rental Check screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Rental Check",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Is this holiday rental real? Registration, price, photos and payment links.",
+    "",
+    "Is this holiday rental real? Registration, price, photos and payment links.",
+    "Checks: register number, area price, reused photos, payment links. Public",
+    "data only; nothing you check is kept.",
+    "",
+    "Built with register number · area price · reused photos · payment links",
+    "",
+    "[Visit](/tools/rental-check)"
+   ]
+  },
+  {
+   "repo": "geo-truth",
+   "url": "/tools/geo-truth",
+   "description": "Was this photo really taken there, then? Sun, shadows, weather, skyline.",
+   "tag": "Watch · 5 checks",
+   "stars": null,
+   "language": "sun position",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "sun position",
+    "shadow length",
+    "weather record",
+    "satellite pass",
+    "skyline"
+   ],
+   "images": [
+    {
+     "file": "shots/geo-truth.webp",
+     "source": "shots/geo-truth.webp",
+     "alt": "Geo-Truth screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Geo-Truth",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Was this photo really taken there, then? Sun, shadows, weather, skyline.",
+    "",
+    "Was this photo really taken there, then? Sun, shadows, weather, skyline.",
+    "Checks: sun position, shadow length, weather record, satellite pass,",
+    "skyline. Public data only; nothing you check is kept.",
+    "",
+    "Built with sun position · shadow length · weather record · satellite pass · skyline",
+    "",
+    "[Visit](/tools/geo-truth)"
+   ]
+  },
+  {
+   "repo": "cam-monitor",
+   "url": "/tools/cams",
+   "description": "Thousands of official public traffic and road-weather cameras on one map.",
+   "tag": "Watch · 4 checks",
+   "stars": null,
+   "language": "traffic cams",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "traffic cams",
+    "road weather",
+    "live status",
+    "map"
+   ],
+   "images": [],
+   "lines": [
+    "# Cam Monitor",
+    "",
+    "",
+    "### Thousands of official public traffic and road-weather cameras on one map.",
+    "",
+    "Thousands of official public traffic and road-weather cameras on one map.",
+    "Checks: traffic cams, road weather, live status, map. Public data only;",
+    "nothing you check is kept.",
+    "",
+    "Built with traffic cams · road weather · live status · map",
+    "",
+    "[Visit](/tools/cams)"
+   ]
+  },
+  {
+   "repo": "fair-price",
+   "url": "/tools/fair-price",
+   "description": "What a road, building or laptop should have cost, from comparable contracts.",
+   "tag": "Watchdog · 5 checks",
+   "stars": null,
+   "language": "TED awards",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "TED awards",
+    "price levels",
+    "terrain",
+    "competition",
+    "fair median"
+   ],
+   "images": [
+    {
+     "file": "shots/fair-price.webp",
+     "source": "shots/fair-price.webp",
+     "alt": "Fair Price screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Fair Price",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### What a road, building or laptop should have cost, from comparable contracts.",
+    "",
+    "What a road, building or laptop should have cost, from comparable contracts.",
+    "Checks: TED awards, price levels, terrain, competition, fair median. Public",
+    "data only; nothing you check is kept.",
+    "",
+    "Built with TED awards · price levels · terrain · competition · fair median",
+    "",
+    "[Visit](/tools/fair-price)"
+   ]
+  },
+  {
+   "repo": "copy-paste",
+   "url": "/tools/copy-paste",
+   "description": "Paid studies checked for copied text and cost per original page.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "report library",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "report library",
+    "wikipedia",
+    "web snippets",
+    "cost per page"
+   ],
+   "images": [
+    {
+     "file": "shots/copy-paste.webp",
+     "source": "shots/copy-paste.webp",
+     "alt": "Copy-Paste screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Copy-Paste",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Paid studies checked for copied text and cost per original page.",
+    "",
+    "Paid studies checked for copied text and cost per original page. Checks:",
+    "report library, wikipedia, web snippets, cost per page. Public data only;",
+    "nothing you check is kept.",
+    "",
+    "Built with report library · wikipedia · web snippets · cost per page",
+    "",
+    "[Visit](/tools/copy-paste)"
+   ]
+  },
+  {
+   "repo": "promise-ledger",
+   "url": "/tools/promises",
+   "description": "Government promises tracked to money and to the ground.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "programmes",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "programmes",
+    "budget lines",
+    "contracts",
+    "site photos"
+   ],
+   "images": [
+    {
+     "file": "shots/promises.webp",
+     "source": "shots/promises.webp",
+     "alt": "Promise Ledger screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Promise Ledger",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Government promises tracked to money and to the ground.",
+    "",
+    "Government promises tracked to money and to the ground. Checks: programmes,",
+    "budget lines, contracts, site photos. Public data only; nothing you check is",
+    "kept.",
+    "",
+    "Built with programmes · budget lines · contracts · site photos",
+    "",
+    "[Visit](/tools/promises)"
+   ]
+  },
+  {
+   "repo": "mirror-gap",
+   "url": "/tools/mirror-gap",
+   "description": "Exports one country reports against imports the other reports.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "comtrade",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "comtrade",
+    "eurostat",
+    "CHP goods",
+    "price per kg"
+   ],
+   "images": [
+    {
+     "file": "shots/mirror-gap.webp",
+     "source": "shots/mirror-gap.webp",
+     "alt": "Mirror Gap screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Mirror Gap",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Exports one country reports against imports the other reports.",
+    "",
+    "Exports one country reports against imports the other reports. Checks:",
+    "comtrade, eurostat, CHP goods, price per kg. Public data only; nothing you",
+    "check is kept.",
+    "",
+    "Built with comtrade · eurostat · CHP goods · price per kg",
+    "",
+    "[Visit](/tools/mirror-gap)"
+   ]
+  },
+  {
+   "repo": "election-fingerprint",
+   "url": "/tools/elections",
+   "description": "Established statistical tests on polling-station results.",
+   "tag": "Watchdog · 5 checks",
+   "stars": null,
+   "language": "turnout",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "turnout",
+    "winner share",
+    "last digits",
+    "100% stations",
+    "timing"
+   ],
+   "images": [
+    {
+     "file": "shots/elections.webp",
+     "source": "shots/elections.webp",
+     "alt": "Election Fingerprint screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Election Fingerprint",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Established statistical tests on polling-station results.",
+    "",
+    "Established statistical tests on polling-station results. Checks: turnout,",
+    "winner share, last digits, 100% stations, timing. Public data only; nothing",
+    "you check is kept.",
+    "",
+    "Built with turnout · winner share · last digits · 100% stations · timing",
+    "",
+    "[Visit](/tools/elections)"
+   ]
+  },
+  {
+   "repo": "profit-shift",
+   "url": "/tools/profit-shift",
+   "description": "Where large groups book profits and pay tax, from their own reports.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "CbCR reports",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "CbCR reports",
+    "tax rates",
+    "staff",
+    "EU list"
+   ],
+   "images": [
+    {
+     "file": "shots/profit-shift.webp",
+     "source": "shots/profit-shift.webp",
+     "alt": "Profit Shift screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Profit Shift",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Where large groups book profits and pay tax, from their own reports.",
+    "",
+    "Where large groups book profits and pay tax, from their own reports. Checks:",
+    "CbCR reports, tax rates, staff, EU list. Public data only; nothing you check",
+    "is kept.",
+    "",
+    "Built with CbCR reports · tax rates · staff · EU list",
+    "",
+    "[Visit](/tools/profit-shift)"
+   ]
+  },
+  {
+   "repo": "double-dip",
+   "url": "/tools/double-dip",
+   "description": "The same project funded by several donors.",
+   "tag": "Watchdog · 4 checks",
+   "stars": null,
+   "language": "IATI",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "IATI",
+    "world bank",
+    "cohesion",
+    "text similarity"
+   ],
+   "images": [
+    {
+     "file": "shots/double-dip.webp",
+     "source": "shots/double-dip.webp",
+     "alt": "Double Dip screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Double Dip",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### The same project funded by several donors.",
+    "",
+    "The same project funded by several donors. Checks: IATI, world bank,",
+    "cohesion, text similarity. Public data only; nothing you check is kept.",
+    "",
+    "Built with IATI · world bank · cohesion · text similarity",
+    "",
+    "[Visit](/tools/double-dip)"
+   ]
+  },
+  {
+   "repo": "infra-x-ray",
+   "url": "/tools/infra",
+   "description": "Which websites are run by the same operator.",
+   "tag": "Investigate · 4 checks",
+   "stars": null,
+   "language": "analytics IDs",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "analytics IDs",
+    "ad accounts",
+    "certificates",
+    "name servers"
+   ],
+   "images": [
+    {
+     "file": "shots/infra.webp",
+     "source": "shots/infra.webp",
+     "alt": "Infra X-ray screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Infra X-ray",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Which websites are run by the same operator.",
+    "",
+    "Which websites are run by the same operator. Checks: analytics IDs, ad",
+    "accounts, certificates, name servers. Public data only; nothing you check is",
+    "kept.",
+    "",
+    "Built with analytics IDs · ad accounts · certificates · name servers",
+    "",
+    "[Visit](/tools/infra)"
+   ]
+  },
+  {
+   "repo": "media-ownership",
+   "url": "/tools/media",
+   "description": "Who owns each outlet, and the public money around it.",
+   "tag": "Investigate · 4 checks",
+   "stars": null,
+   "language": "owners",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "owners",
+    "holdings",
+    "state ads",
+    "contracts"
+   ],
+   "images": [
+    {
+     "file": "shots/media.webp",
+     "source": "shots/media.webp",
+     "alt": "Media Ownership screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Media Ownership",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Who owns each outlet, and the public money around it.",
+    "",
+    "Who owns each outlet, and the public money around it. Checks: owners,",
+    "holdings, state ads, contracts. Public data only; nothing you check is kept.",
+    "",
+    "Built with owners · holdings · state ads · contracts",
+    "",
+    "[Visit](/tools/media)"
+   ]
+  },
+  {
+   "repo": "court-and-gazette",
+   "url": "/tools/courts",
+   "description": "Insolvencies and court decisions about organisations.",
+   "tag": "Investigate · 4 checks",
+   "stars": null,
+   "language": "gazette",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "gazette",
+    "courts",
+    "diavgeia",
+    "watchlists"
+   ],
+   "images": [
+    {
+     "file": "shots/courts.webp",
+     "source": "shots/courts.webp",
+     "alt": "Court & Gazette screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Court & Gazette",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Insolvencies and court decisions about organisations.",
+    "",
+    "Insolvencies and court decisions about organisations. Checks: gazette,",
+    "courts, diavgeia, watchlists. Public data only; nothing you check is kept.",
+    "",
+    "Built with gazette · courts · diavgeia · watchlists",
+    "",
+    "[Visit](/tools/courts)"
+   ]
+  },
+  {
+   "repo": "crypto-trail",
+   "url": "/tools/crypto",
+   "description": "Sanctions exposure of a wallet, a few hops out.",
+   "tag": "Investigate · 4 checks",
+   "stars": null,
+   "language": "OFAC list",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "OFAC list",
+    "scam reports",
+    "hops",
+    "mixers"
+   ],
+   "images": [
+    {
+     "file": "shots/crypto.webp",
+     "source": "shots/crypto.webp",
+     "alt": "Crypto Trail screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Crypto Trail",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Sanctions exposure of a wallet, a few hops out.",
+    "",
+    "Sanctions exposure of a wallet, a few hops out. Checks: OFAC list, scam",
+    "reports, hops, mixers. Public data only; nothing you check is kept.",
+    "",
+    "Built with OFAC list · scam reports · hops · mixers",
+    "",
+    "[Visit](/tools/crypto)"
+   ]
+  },
+  {
+   "repo": "image-lab",
+   "url": "/tools/image-lab",
+   "description": "Editing, AI markers, place and time in a picture or clip.",
+   "tag": "Investigate · 5 checks",
+   "stars": null,
+   "language": "metadata",
+   "pushed": null,
+   "forks": null,
+   "watchers": null,
+   "issues": null,
+   "license": null,
+   "created": null,
+   "branch": "main",
+   "commits": null,
+   "files": null,
+   "counts": {},
+   "github": null,
+   "stack": [
+    "metadata",
+    "error levels",
+    "credentials",
+    "reverse search",
+    "geo-truth"
+   ],
+   "images": [
+    {
+     "file": "shots/image-lab.webp",
+     "source": "shots/image-lab.webp",
+     "alt": "Image Lab screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Image Lab",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Editing, AI markers, place and time in a picture or clip.",
+    "",
+    "Editing, AI markers, place and time in a picture or clip. Checks: metadata,",
+    "error levels, credentials, reverse search, geo-truth. Public data only;",
+    "nothing you check is kept.",
+    "",
+    "Built with metadata · error levels · credentials · reverse search · geo-truth",
+    "",
+    "[Visit](/tools/image-lab)"
+   ]
+  }
+ ],
+ "palettes": [
+  {
+   "name": "Blackmoney",
+   "description": "Warm paper on near-black",
+   "light": false,
+   "bg": "#0b0b0a",
+   "fg": "#ebe6db",
+   "accent": "#e7c58a",
+   "kinds": {
+    "keyword": "#7fd1a0",
+    "string": "#e6c37a",
+    "number": "#f0885b",
+    "function": "#8fd0ee",
+    "type": "#c9a0e8",
+    "comment": "#7a766a",
+    "text": "#ebe6db",
+    "ident": "#cbe0c9",
+    "member": "#8fd0ee",
+    "punct": "#86837d"
+   },
+   "cursorline": "#11110f",
+   "ansi": [
+    "#0b0b0a",
+    "#7fd1a0",
+    "#e6c37a",
+    "#f0885b",
+    "#8fd0ee",
+    "#c9a0e8",
+    "#e7c58a",
+    "#ebe6db",
+    "#7a766a",
+    "#7fd1a0",
+    "#e6c37a",
+    "#f0885b",
+    "#8fd0ee",
+    "#c9a0e8",
+    "#e7c58a",
+    "#ebe6db"
+   ],
+   "color1": "#7fd1a0"
+  },
+  {
+   "name": "Paper",
+   "description": "Light, ink on cream",
+   "light": true,
+   "bg": "#f6f2e9",
+   "fg": "#1d1c1a",
+   "accent": "#b4532a",
+   "kinds": {
+    "keyword": "#2f6f4f",
+    "string": "#8a5a1a",
+    "number": "#b4532a",
+    "function": "#2c5d8a",
+    "type": "#5a4a8a",
+    "comment": "#8c887c",
+    "text": "#1d1c1a",
+    "ident": "#22352a",
+    "member": "#2c5d8a",
+    "punct": "#7f7c77"
+   },
+   "cursorline": "#ece8e0",
+   "ansi": [
+    "#f6f2e9",
+    "#2f6f4f",
+    "#8a5a1a",
+    "#b4532a",
+    "#2c5d8a",
+    "#5a4a8a",
+    "#b4532a",
+    "#1d1c1a",
+    "#8c887c",
+    "#2f6f4f",
+    "#8a5a1a",
+    "#b4532a",
+    "#2c5d8a",
+    "#5a4a8a",
+    "#b4532a",
+    "#1d1c1a"
+   ],
+   "color1": "#2f6f4f"
+  },
+  {
+   "name": "Sora",
+   "description": "Cool steel and teal",
+   "light": false,
+   "bg": "#0b1015",
+   "fg": "#d9e4ee",
+   "accent": "#4cc9f0",
+   "kinds": {
+    "keyword": "#4cc9f0",
+    "string": "#a9d6e5",
+    "number": "#ffa94d",
+    "function": "#9fb4ff",
+    "type": "#6ee7b7",
+    "comment": "#56687a",
+    "text": "#d9e4ee",
+    "ident": "#afdcef",
+    "member": "#9fb4ff",
+    "punct": "#7c858c"
+   },
+   "cursorline": "#111820",
+   "ansi": [
+    "#0b1015",
+    "#4cc9f0",
+    "#a9d6e5",
+    "#ffa94d",
+    "#9fb4ff",
+    "#6ee7b7",
+    "#4cc9f0",
+    "#d9e4ee",
+    "#56687a",
+    "#4cc9f0",
+    "#a9d6e5",
+    "#ffa94d",
+    "#9fb4ff",
+    "#6ee7b7",
+    "#4cc9f0",
+    "#d9e4ee"
+   ],
+   "color1": "#4cc9f0"
+  },
+  {
+   "name": "Circuit",
+   "description": "Board green, phosphor on black",
+   "light": false,
+   "bg": "#07110c",
+   "fg": "#d3f0dd",
+   "accent": "#3ddc84",
+   "kinds": {
+    "keyword": "#3ddc84",
+    "string": "#ffd166",
+    "number": "#ff8f70",
+    "function": "#59c3f0",
+    "type": "#c792ea",
+    "comment": "#4d6b5a",
+    "text": "#d3f0dd",
+    "ident": "#a6eac2",
+    "member": "#59c3f0",
+    "punct": "#778c7f"
+   },
+   "cursorline": "#0b1a12",
+   "ansi": [
+    "#07110c",
+    "#3ddc84",
+    "#ffd166",
+    "#ff8f70",
+    "#59c3f0",
+    "#c792ea",
+    "#3ddc84",
+    "#d3f0dd",
+    "#4d6b5a",
+    "#3ddc84",
+    "#ffd166",
+    "#ff8f70",
+    "#59c3f0",
+    "#c792ea",
+    "#3ddc84",
+    "#d3f0dd"
+   ],
+   "color1": "#3ddc84"
+  },
+  {
+   "name": "Amber",
+   "description": "Warm amber on ink",
+   "light": false,
+   "bg": "#0e0c08",
+   "fg": "#f1e6cc",
+   "accent": "#f7931a",
+   "kinds": {
+    "keyword": "#f7931a",
+    "string": "#e8d9a0",
+    "number": "#ff7a59",
+    "function": "#ffcf6b",
+    "type": "#9ad1d4",
+    "comment": "#7a6a4a",
+    "text": "#f1e6cc",
+    "ident": "#f3cd97",
+    "member": "#ffcf6b",
+    "punct": "#8b8474"
+   },
+   "cursorline": "#15120c",
+   "ansi": [
+    "#0e0c08",
+    "#f7931a",
+    "#e8d9a0",
+    "#ff7a59",
+    "#ffcf6b",
+    "#9ad1d4",
+    "#f7931a",
+    "#f1e6cc",
+    "#7a6a4a",
+    "#f7931a",
+    "#e8d9a0",
+    "#ff7a59",
+    "#ffcf6b",
+    "#9ad1d4",
+    "#f7931a",
+    "#f1e6cc"
+   ],
+   "color1": "#f7931a"
+  },
+  {
+   "name": "Indigo",
+   "description": "Violet on deep indigo",
+   "light": false,
+   "bg": "#0d0b14",
+   "fg": "#e2dcf2",
+   "accent": "#a97bff",
+   "kinds": {
+    "keyword": "#a97bff",
+    "string": "#c7b8f0",
+    "number": "#ff9ecb",
+    "function": "#8fb2ff",
+    "type": "#7ad9d0",
+    "comment": "#665f80",
+    "text": "#e2dcf2",
+    "ident": "#d1bff6",
+    "member": "#8fb2ff",
+    "punct": "#827e8e"
+   },
+   "cursorline": "#14111e",
+   "ansi": [
+    "#0d0b14",
+    "#a97bff",
+    "#c7b8f0",
+    "#ff9ecb",
+    "#8fb2ff",
+    "#7ad9d0",
+    "#a97bff",
+    "#e2dcf2",
+    "#665f80",
+    "#a97bff",
+    "#c7b8f0",
+    "#ff9ecb",
+    "#8fb2ff",
+    "#7ad9d0",
+    "#a97bff",
+    "#e2dcf2"
+   ],
+   "color1": "#a97bff"
+  },
+  {
+   "name": "Crimson",
+   "description": "Warm terracotta and charcoal",
+   "light": false,
+   "bg": "#140a0a",
+   "fg": "#f4e3d0",
+   "accent": "#ff8f1f",
+   "kinds": {
+    "keyword": "#ff8f1f",
+    "string": "#e8c39e",
+    "number": "#ffd27a",
+    "function": "#7fd1c8",
+    "type": "#e08a96",
+    "comment": "#7a5a52",
+    "text": "#f4e3d0",
+    "ident": "#f7ca9b",
+    "member": "#7fd1c8",
+    "punct": "#8f8177"
+   },
+   "cursorline": "#1e0f0f",
+   "ansi": [
+    "#140a0a",
+    "#ff8f1f",
+    "#e8c39e",
+    "#ffd27a",
+    "#7fd1c8",
+    "#e08a96",
+    "#ff8f1f",
+    "#f4e3d0",
+    "#7a5a52",
+    "#ff8f1f",
+    "#e8c39e",
+    "#ffd27a",
+    "#7fd1c8",
+    "#e08a96",
+    "#ff8f1f",
+    "#f4e3d0"
+   ],
+   "color1": "#ff8f1f"
+  },
+  {
+   "name": "Slate",
+   "description": "Neutral graphite",
+   "light": false,
+   "bg": "#111214",
+   "fg": "#d6d8dc",
+   "accent": "#9aa5b1",
+   "kinds": {
+    "keyword": "#9ab0c4",
+    "string": "#b9c4b0",
+    "number": "#d3a37a",
+    "function": "#c4b8d6",
+    "type": "#a3c4c0",
+    "comment": "#666b73",
+    "text": "#d6d8dc",
+    "ident": "#c4ccd5",
+    "member": "#c4b8d6",
+    "punct": "#7d7f82"
+   },
+   "cursorline": "#1a1b1e",
+   "ansi": [
+    "#111214",
+    "#9ab0c4",
+    "#b9c4b0",
+    "#d3a37a",
+    "#c4b8d6",
+    "#a3c4c0",
+    "#9aa5b1",
+    "#d6d8dc",
+    "#666b73",
+    "#9ab0c4",
+    "#b9c4b0",
+    "#d3a37a",
+    "#c4b8d6",
+    "#a3c4c0",
+    "#9aa5b1",
+    "#d6d8dc"
+   ],
+   "color1": "#9ab0c4"
+  }
+ ],
+ "themeStats": {},
+ "themeThumbs": {
+  "blackmoney": "assets/themes/blackmoney.svg",
+  "paper": "assets/themes/paper.svg",
+  "sora": "assets/themes/sora.svg",
+  "circuit": "assets/themes/circuit.svg",
+  "amber": "assets/themes/amber.svg",
+  "indigo": "assets/themes/indigo.svg",
+  "crimson": "assets/themes/crimson.svg",
+  "slate": "assets/themes/slate.svg"
+ },
+ "work": [
+  {
+   "when": "daily",
+   "title": "Contract notices",
+   "org": "TED, Diavgeia",
+   "where": "EU · Greece",
+   "desc": "Public procurement awards read every day.",
+   "url": "/methods"
+  },
+  {
+   "when": "daily",
+   "title": "Sanctions and registers",
+   "org": "OpenSanctions, GLEIF, Companies House",
+   "where": "Worldwide",
+   "desc": "Who owns what, and who is on a list.",
+   "url": "/methods"
+  },
+  {
+   "when": "live",
+   "title": "Alerts and sensors",
+   "org": "Official feeds, ADS-B, Sentinel-2",
+   "where": "Worldwide",
+   "desc": "Disasters, aircraft and satellite passes.",
+   "url": "/tools/watch"
+  }
+ ],
+ "talks": [],
+ "links": [
+  {
+   "label": "How every check works",
+   "url": "/methods"
+  },
+  {
+   "label": "Published cases",
+   "url": "/cases"
+  },
+  {
+   "label": "Corrections and right of reply",
+   "url": "/corrections"
+  },
+  {
+   "label": "Journalists",
+   "url": "/leads"
+  }
+ ],
+ "more": []
+}

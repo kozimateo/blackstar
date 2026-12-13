@@ -1,0 +1,10 @@
+[Unit]
+Description=M2 Copy-Paste Consultants: check new reports (timer)
+
+[Timer]
+OnCalendar=*-*-* 01:40:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target
