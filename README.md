@@ -1,44 +1,78 @@
-<p align="center"><img src="docs/media/intro.gif" alt="Black Star intro: a star falls, hits, and becomes the logo" width="800"></p>
+<p align="center"><img src="docs/media/intro.gif" alt="Black Star" width="800"></p>
 
 <h1 align="center">Black Star</h1>
-<p align="center"><b>Free tools that check public money, public power and the messages people send you.</b><br>
-31 tools · official public data only · nothing you check is stored<br>
-<a href="https://opblackstar.xyz"><b>opblackstar.xyz</b></a></p>
 
-## What it does
+<p align="center"><b>Open-source investigation tools for public accountability.</b><br>
+Follow public money, test official claims and surface signs of fraud, using official public records only.</p>
 
-- **Everyday checks**: Link Check, Scam Radar, Real Company, Money Finder, Privacy Check, Rental Check
-- **Watchdog**: Fair Price, Copy-Paste, Promises, Mirror Gap, Elections, Profit Shift, Double Dip, Courts
-- **Investigations (OSINT)**: one search box for companies, websites, coordinates, ships and wallets, with Infra X-ray, Media, Crypto Trail and Image Lab
-- **Watch and space**: official traffic cameras, Geo-Truth, satellite Plot Watch, Sky Sweep, and live in-browser camera tools (Street HUD, Road Radar)
+<p align="center">
+<a href="https://opblackstar.xyz"><b>Live platform: opblackstar.xyz</b></a> ·
+<a href="#the-toolkit">Toolkit</a> ·
+<a href="#methodology-and-safeguards">Methodology</a> ·
+<a href="#run-locally">Self-host</a><br>
+<sub>31 tools · free to use · AGPL-3.0 · no account required · nothing you check is stored</sub>
+</p>
 
-Every tool opens with its own interactive 3D view: drag to turn, click to switch.
+---
 
-<p align="center"><img src="docs/media/home.jpg" alt="Black Star home page" width="900"></p>
+## Who it is for
 
-## The tools
+| | |
+|---|---|
+| **Journalists and newsrooms** | Check procurement, ownership and spending stories against primary sources before publication. |
+| **Private investigators and due-diligence analysts** | Verify companies, assets and transactions through official registers, filings and public ledgers. |
+| **Researchers, NGOs and watchdogs** | Monitor public contracts, development promises and campaign finance at scale. |
+| **Citizens** | See where public money goes and hold elected officials to what they promised. |
+
+## What it helps you do
+
+- **Follow public money**: benchmark contract prices, detect single-bid awards, spot the same project funded twice, and track promised works on the ground.
+- **Scrutinise those in power**: compare officials' public declarations, lobbying records and political finance with the contracts and companies around them.
+- **Expose hidden networks**: link companies, websites, media outlets and wallets that share owners, infrastructure or funding.
+- **Verify evidence**: test whether a photo was edited, when and where it was taken, and whether a document copies an earlier source.
+- **Detect fraud and scams**: screen companies, links, messages and crypto addresses against official registers, sanctions lists and threat data.
+
+<p align="center"><img src="docs/media/home.jpg" alt="Black Star platform" width="900"></p>
+
+## The toolkit
 
 <table>
-<tr><td width="50%"><img src="docs/media/image-lab.jpg" alt="Image Lab"><br><b>Image Lab</b>: a photo as a 3D particle relief with error levels</td><td width="50%"><img src="docs/media/link-check.jpg" alt="Link Check"><br><b>Link Check</b>: a link traced part by part</td></tr>
-<tr><td width="50%"><img src="docs/media/scam-radar.jpg" alt="Scam Radar"><br><b>Scam Radar</b>: an example scam text breaking apart</td><td width="50%"><img src="docs/media/crypto.jpg" alt="Crypto Trail"><br><b>Crypto Trail</b>: wallet hops on the public ledger</td></tr>
-<tr><td width="50%"><img src="docs/media/company.jpg" alt="Real Company"><br><b>Real Company</b>: what the public registers say</td><td width="50%"><img src="docs/media/infra.jpg" alt="Infra X-ray"><br><b>Infra X-ray</b>: shared IDs and servers between sites</td></tr>
-<tr><td width="50%"><img src="docs/media/media.jpg" alt="Media"><br><b>Media</b>: who owns what, and the public money around it</td><td width="50%"><img src="docs/media/money-finder.jpg" alt="Money Finder"><br><b>Money Finder</b>: one search, every official state site</td></tr>
-<tr><td width="50%"><img src="docs/media/place.jpg" alt="Place"><br><b>Place</b>: real USGS LiDAR laser scan, drone path</td><td width="50%"><img src="docs/media/rental-check.jpg" alt="Rental Check"><br><b>Rental Check</b>: false-colour scan of a listed house</td></tr>
-<tr><td width="50%"><img src="docs/media/geo-truth.jpg" alt="Geo-Truth"><br><b>Geo-Truth</b>: sun, shadow and skyline against a claimed time</td><td width="50%"><img src="docs/media/sky-sweep.jpg" alt="Sky Sweep"><br><b>Sky Sweep</b>: planet transits and live light curves</td></tr>
-<tr><td width="50%"><img src="docs/media/watch.jpg" alt="Watch"><br><b>Watch</b>: 4K Earth with live layers</td><td width="50%"><img src="docs/media/fair-price.jpg" alt="Fair Price"><br><b>Fair Price</b>: one contract against 412 like it</td></tr>
-<tr><td width="50%"><img src="docs/media/promises.jpg" alt="Promises"><br><b>Promises</b>: a promised bridge, built only as far as the money</td><td width="50%"><img src="docs/media/privacy-check.jpg" alt="Privacy Check"><br><b>Privacy Check</b>: what can see your location, switched off one by one</td></tr>
+<tr><td width="50%"><img src="docs/media/fair-price.jpg" alt="Fair Price"><br><b>Fair Price</b><br><sub>Benchmarks a public contract against hundreds of comparable awards and flags statistical outliers.</sub></td><td width="50%"><img src="docs/media/promises.jpg" alt="Promises"><br><b>Promises</b><br><sub>Follows a funded public project from announcement to the ground, using budgets and satellite imagery.</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/company.jpg" alt="Real Company"><br><b>Real Company</b><br><sub>Checks a company against official registers, filings, public contracts and sanctions lists.</sub></td><td width="50%"><img src="docs/media/crypto.jpg" alt="Crypto Trail"><br><b>Crypto Trail</b><br><sub>Traces funds hop by hop on public ledgers to addresses on official sanctions lists.</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/media.jpg" alt="Media"><br><b>Media</b><br><sub>Maps who owns which outlets, and the public advertising and subsidies flowing to them.</sub></td><td width="50%"><img src="docs/media/infra.jpg" alt="Infra X-ray"><br><b>Infra X-ray</b><br><sub>Reveals websites that share analytics IDs, servers or certificates, exposing hidden networks.</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/image-lab.jpg" alt="Image Lab"><br><b>Image Lab</b><br><sub>Error-level analysis, metadata and earlier copies of an image, to test whether it was altered.</sub></td><td width="50%"><img src="docs/media/geo-truth.jpg" alt="Geo-Truth"><br><b>Geo-Truth</b><br><sub>Verifies when and where a photo was taken from sun angle, shadows and skyline.</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/link-check.jpg" alt="Link Check"><br><b>Link Check</b><br><sub>Breaks a link into its parts and checks each against public threat lists and domain age.</sub></td><td width="50%"><img src="docs/media/scam-radar.jpg" alt="Scam Radar"><br><b>Scam Radar</b><br><sub>Reads a suspicious message and shows exactly which signals mark it as a scam.</sub></td></tr>
+<tr><td width="50%"><img src="docs/media/place.jpg" alt="Place"><br><b>Place</b><br><sub>Real USGS LiDAR survey data for site verification, with drone-path and depth views.</sub></td><td width="50%"><img src="docs/media/watch.jpg" alt="Watch"><br><b>Watch</b><br><sub>Official camera feeds, satellites and disruption data on a live 4K globe.</sub></td></tr>
 </table>
 
-<p align="center"><img src="docs/media/hub-tool.jpg" alt="Tool switcher" width="900"><br><i>The tool switcher: a wheel of every tool, with a terminal, status bar and live preview</i></p>
+<p align="center"><sub>Also included: Copy-Paste, Mirror Gap, Elections, Profit Shift, Double Dip, Courts, Property, Plot Watch, Plumes, Risk, Citizen Check, Cam Monitor, Money Finder, Privacy Check, Rental Check, Sky Sweep, Street HUD and Road Radar.</sub></p>
 
-## Rules the tools follow
+<p align="center"><img src="docs/media/hub-tool.jpg" alt="Tool switcher" width="900"></p>
 
-- Public, official data only. No scraping behind logins or captchas, and no private or unsecured cameras.
-- No tracking of private people: no face recognition, no plate reading, no lookups of emails, phones or usernames.
-- Every flag shows its sources and the innocent explanations. A flag is a lead, not an accusation.
-- Named people stay hidden until a legal review. The tools never store what visitors check.
+## Methodology and safeguards
 
-Credits: 3D scans from USGS 3DEP LiDAR (public domain), space imagery from Solar System Scope (CC BY 4.0, NASA data), Image Lab photo from NASA (public domain), tool switcher based on dev-portfolio-template by Pavan Joshi (MIT). Full list: `docs/LICENCES.md`. Licence: AGPL-3.0.
+Black Star is built so that its findings can be checked, cited and defended.
+
+1. **Official public sources only.** Government registers, procurement portals, official gazettes, court records, sanctions lists, public ledgers and public-domain imagery. No scraping behind logins or captchas, and no leaked or breached data.
+2. **Every flag shows its evidence.** Each result links to its sources, shows how it was calculated, and lists the innocent explanations that could account for it.
+3. **A flag is a lead, not an accusation.** Outliers and patterns are starting points for reporting, never conclusions. Confirm with documents and right of reply before publishing.
+4. **Focus on public power, not private lives.** The tools examine public officials, public money and organisations. They do not profile private individuals: no face recognition, no licence-plate reading, no lookups of personal emails, phone numbers, usernames or home addresses.
+5. **Legal review before naming people.** Findings that name individuals stay hidden from the public site until they pass legal review.
+6. **Privacy for users.** Searches are not stored or logged, no account is needed, and the code is open for anyone to audit.
+
+## Data and credits
+
+USGS 3DEP LiDAR (public domain) · NASA imagery (public domain) · Solar System Scope textures (CC BY 4.0, NASA data) · onnxruntime-web (MIT) · three.js (MIT) · YOLO11n (AGPL-3.0) · tool switcher based on dev-portfolio-template by Pavan Joshi (MIT). Full list and licences: `docs/LICENCES.md`.
+
+## Contributing
+
+Issues and pull requests are welcome, especially new official data sources, country coverage, translations and methodology reviews. Report security issues privately through GitHub's security advisories rather than public issues.
+
+## Licence
+
+AGPL-3.0. If you run a modified version as a public service, you must publish your changes.
+
+---
 
 ## Run locally
 ```
