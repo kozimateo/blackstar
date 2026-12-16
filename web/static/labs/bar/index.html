@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Black Star / Bar</title><link rel="stylesheet" href="slim.css"><link rel="stylesheet" href="/static/halo.css"><script defer src="/static/bs.js"></script></head>
+<body><header>
+<a href="/">Black Star</a> / Lab</header>
+<main><small>03 / INTERACTIVE STUDY</small><h1>Bar</h1><div class="board"><div class="controls">
+<p>Move the anchor to position the bar.</p><label for="x">Horizontal</label><input id="x" type="range" min="0" max="100" value="50"><label for="y">Vertical</label><input id="y" type="range" min="0" max="100" value="68"><button id="reset">Reset</button>
+<section id="bar"><div class="row">
+<small>BLACK STAR</small><button id="expand" aria-controls="details" aria-expanded="false">Open</button></div><div id="details" hidden><p>Anchor position and viewport bounds</p><output id="result"></output><p>Press Escape to collapse.</p></div></section></div><aside><small>BAR / VIEWPORT WIDTH</small><div id="meter"><output id="value"></output></div><small id="note"></small></aside></div></main><script type="module" src="slim.mjs"></script></body></html>

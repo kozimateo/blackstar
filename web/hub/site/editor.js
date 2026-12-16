@@ -769,6 +769,7 @@ function commandKey(event) {
 }
 
 document.addEventListener("keydown", (event) => {
+  if(document.querySelector(".bs-pal.open") || event.target.closest?.("#bs-halo"))return;
   if (!event.repeat) watch?.pressKey(event.code, event.shiftKey);
   if (event.ctrlKey || event.metaKey || event.altKey || !booted) return;
   if (command !== null) {

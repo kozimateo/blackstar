@@ -3,7 +3,11 @@
    except when you choose "Search public records", which opens /search?q=... like the home page form. */
 (function () {
   "use strict";
+  if(window.BlackStar)return;
   var TOOLS = [
+    ["Lab","Bar","/static/labs/bar/index.html","Position a floating control and inspect its bounds.","interactive"],
+    ["Lab","Frame Diff","/static/labs/frame-diff/index.html","Compare a pair of sample frames at different thresholds.","interactive"],
+    ["Lab","Review","/static/labs/review/index.html","Practice approving and rejecting proposed actions.","interactive"],
     ["Everyday checks", "Link Check", "/tools/link-check", "Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100.", "url phishing domain"],
     ["Everyday checks", "Scam Radar", "/tools/scam-radar", "Paste a suspicious text, SMS or email. Checks its links, numbers and bank details.", "sms email message fraud"],
     ["Everyday checks", "Real Company", "/tools/company", "Is this company real? Age, owners, directors, sanctions, website and public contracts.", "business registry"],
@@ -98,10 +102,12 @@
   function move(d) { if (!items.length) return; idx = (idx + d + items.length) % items.length; mark(); }
   function go() { if (items[idx]) location.href = items[idx].href; }
   function open() {
+    halo.setAttribute("aria-expanded","true");
     if (!pal) build();
     opener = document.activeElement; input.value = ""; render(); pal.classList.add("open"); document.documentElement.style.overflow = "hidden"; input.focus();
   }
   function close() {
+    halo.setAttribute("aria-expanded","false");
     if (!pal) return; pal.classList.remove("open"); document.documentElement.style.overflow = "";
     if (opener && opener.focus) try { opener.focus(); } catch (e) { }
   }
@@ -134,5 +140,46 @@
     var a = e.target.closest && e.target.closest(".mods a.card"); if (!a) return;
     var r = a.getBoundingClientRect(); a.style.setProperty("--mx", (e.clientX - r.left) + "px"); a.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
+  const halo=document.createElement("button");
+  halo.type="button";halo.id="bs-halo";halo.title="Halo · Find a tool (Ctrl K)";
+  halo.setAttribute("aria-label",halo.title);halo.setAttribute("aria-expanded","false");
+  halo.innerHTML='<svg viewBox="-128 -128 256 256" aria-hidden="true"><circle r="95"/>'+
+    Array.from({length:8},(_,i)=>'<g transform="rotate('+45*i+')"><circle cy="-95" r="28"/></g>').join("")+'</svg>';
+  halo.onclick=()=>pal?.classList.contains("open")?close():open();
+  function install(){
+    document.body.append(halo);
+    const head=document.querySelector("main h1:not(.wordmark):not(.sr-only)");
+    const row=TOOLS.find(t=>t[2]===location.pathname);
+    if(head&&row&&!location.pathname.startsWith("/static/")){
+      const tag=document.createElement("div");tag.className="bs-section";
+      tag.textContent=row[0]+" / "+String(TOOLS.filter(t=>t[0]===row[0]).indexOf(row)+1).padStart(2,"0");
+      head.before(tag);
+    }
+    const sky=document.getElementById("sky-dive");
+    if(!sky)return;
+    sky.hidden=false;
+    const plot=sky.querySelector("svg"),links=sky.querySelector("nav"),detail=sky.querySelector("output");
+    const groups=[...new Set(TOOLS.map(t=>t[0]))];
+    function select(group){
+      const matches=TOOLS.filter(t=>t[0]===group);
+      detail.textContent=matches.length+" destinations";
+      links.replaceChildren(...matches.map(t=>{
+        const link=document.createElement("a");link.href=t[2];link.textContent=t[1];link.title=t[3];return link;
+      }));
+      sky.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.value===group)));
+      plot.setAttribute("data-layer",String(groups.indexOf(group)));
+      for(const path of plot.querySelectorAll("path"))path.setAttribute("opacity",path.dataset.group===group?"1":".17");
+    }
+    groups.forEach((g,i)=>{
+      const b=document.createElement("button");b.type="button";b.value=g;b.textContent=g;b.onclick=()=>select(g);
+      sky.querySelector(".layers").append(b);
+      const path=document.createElementNS(plot.namespaceURI,"path");
+      path.dataset.group=g;
+      path.setAttribute("d","M40 "+(145+i*8)+" Q230 "+(8+i*12)+" 384 "+(110+i*8)+" T740 "+(78+i*17));
+      plot.append(path);
+    });
+    select("Investigate");
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
   window.BlackStar = { open: open, tools: TOOLS };
 })();

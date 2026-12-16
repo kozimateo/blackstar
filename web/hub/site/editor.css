@@ -1944,3 +1944,5 @@ a.md-link:hover {
 .stage .switch {border-radius:30px}
 .bar .label,.frame-top .brand {font-weight:400;letter-spacing:.04em}
 @media(prefers-reduced-motion:no-preference){.wheel-item {transition:border-color .25s,outline-color .25s}}
+
+body{--bg:#090909;--ink:#efefed;--line:#333;--accent:#ff7052;--dim:#aaa}.stage .bar,.stage .pane{background:#19191a}.stage .switch a{font:12px "IBM Plex Mono",monospace}.stage .wheel-item[aria-selected=true]{outline-color:#ff7052}

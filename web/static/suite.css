@@ -386,3 +386,47 @@ main td.bs-numeric {background-image:linear-gradient(to right,#ffffff26 var(--ex
  main .card:not([hidden]) {animation:bs-board-in .35s ease-out}
  @keyframes bs-board-in {from {opacity:.65;translate:0 4px}to{opacity:1;translate:0 0}}
 }
+
+#bs-halo{position:fixed;right:max(15px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));z-index:3010;width:66px;height:66px;padding:3px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;filter:drop-shadow(0 1px 3px #000);touch-action:manipulation}
+#bs-halo svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:4.7}
+#bs-halo g circle{transform-origin:0 -95px;transform:scale(.38)}
+#bs-halo:is(:hover,:focus-visible,[aria-expanded=true]) g circle{transform:scale(1)}
+#bs-halo:focus-visible{outline:2px solid #ff7054}
+.bs-section{font:400 11px/1.5 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin:12px 0;color:#b9b9ba}
+.bs-section:before,.bs-pal .q span:before{content:"";display:inline-block;width:6px;height:6px;background:#ff684d;margin-right:10px}
+body .bs-pal .box{background:#171719;color:#eee;border:1px solid #373739;border-radius:9px;overflow:hidden;font:13px "IBM Plex Mono",monospace}
+body .bs-pal .box a.on{background:#303033;border-left:2px solid #ff7357}
+body .bs-pal .q span{font-size:0}
+@media(max-width:650px){#bs-halo{width:54px;height:54px}body .bs-pal{padding-top:5vh}body .bs-pal .box{max-height:70dvh}}
+@media(prefers-reduced-motion:no-preference){
+#bs-halo g circle{transition:transform .55s cubic-bezier(.19,1,.22,1)}
+#bs-halo svg{transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+#bs-halo[aria-expanded=true] svg{transform:rotate(135deg)}
+.bs-pal.open .box{animation:bs-in .28s ease-out}
+@keyframes bs-in{from{opacity:0;translate:0 10px}}
+}
+body main h1:not(.wordmark),body main .card h1:not(.wordmark){font:400 clamp(36px,4.7vw,72px)/1.01 Inter,Arial,sans-serif;letter-spacing:-.068em;text-wrap:balance;margin:0 0 .45em}
+body main h2:not(.sr-only){font:400 clamp(21px,2.1vw,32px)/1.12 Inter,Arial,sans-serif;letter-spacing:-.048em}
+body main .mods a.card b{font:400 21px/1.2 Inter,Arial,sans-serif;letter-spacing:-.046em}
+body main .mods a.card{border-top:1px solid #343434;border-radius:4px}
+body main .mods a.card:is(:hover,:focus-visible){border-top-color:#ff674d}
+body main .table-wrap{border-radius:5px}
+body main .score{font:400 clamp(38px,5vw,70px)/1 Inter,Arial,sans-serif;letter-spacing:-.07em}
+body main:not(.after){padding-bottom:92px}
+body.home .catalog .hero .wordmark{font:400 clamp(32px,3.8vw,60px)/1 Inter,Arial,sans-serif;letter-spacing:-.07em;text-transform:none;padding:0}
+body.home .catalog .hero{background:radial-gradient(ellipse at 50% 65%,#272729,#0b0b0c 78%)}
+#sky-dive{margin:8px auto;width:min(1356px,calc(100% - 20px));display:grid;grid-template-columns:1.35fr 1fr;gap:6px;background:#090909;color:#f2f2ef}
+#sky-dive>div{background:#171718;border-radius:6px;padding:clamp(20px,3vw,48px);min-width:0}
+#sky-dive .relief{background:radial-gradient(ellipse,#242427,#09090a 72%);display:grid;align-content:center;overflow:hidden}
+#sky-dive svg{width:100%;stroke:#fff;stroke-width:1.6;fill:none;overflow:visible}
+#sky-dive path{stroke-dasharray:6 3}
+#sky-dive h2{font:400 clamp(44px,5vw,82px)/1 Inter,Arial,sans-serif;letter-spacing:-.075em;margin:18px 0}
+#sky-dive .layers{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}
+#sky-dive button{border:none;background:#2c2c2e;color:#ccc;padding:9px 13px;border-radius:32px;font:12px var(--mono);cursor:pointer}
+#sky-dive button[aria-pressed=true]{background:#eee;color:#101010}
+#sky-dive nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0 14px}
+#sky-dive a{color:inherit;font:13px var(--mono);padding:12px 0;border-bottom:1px solid #373737}
+#sky-dive a:hover{color:#ff8268}
+@media(max-width:760px){#sky-dive{grid-template-columns:1fr}#sky-dive .relief{padding:10px}}
+@media(prefers-reduced-motion:no-preference){#sky-dive path{transition:opacity .4s}#sky-dive path[opacity="1"]{animation:bs-route 3s linear infinite}@keyframes bs-route{to{stroke-dashoffset:-90}}main .mods a.card{transition:background .22s,border-color .22s}main .table-wrap{animation:bs-in .3s ease-out}}
+#sky-dive[hidden]{display:none}
