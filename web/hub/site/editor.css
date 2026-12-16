@@ -1926,3 +1926,12 @@ a.md-link:hover {
 .term-shot .frame:focus-within img {
   filter: none;
 }
+
+.bs-mark img { display:block; height:clamp(34px,5.5vh,46px); width:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .bs-mark img { transition:transform .32s cubic-bezier(.2,.8,.2,1); }
+  .bs-mark:is(:hover,:focus-visible) img { transform:perspective(160px) rotateY(28deg) scale(1.09); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bs-mark img, header.top nav a, .mods a.card, .hero .reveal { transition:none; }
+}
