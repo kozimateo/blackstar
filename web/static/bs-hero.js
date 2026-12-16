@@ -49,29 +49,36 @@
   function paint(now) {
     raf = 0;
     ctx.clearRect(0, 0, width, height);
-    const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - pulse) / 650));
-    const wave = Math.sin(Math.PI * t);
+    const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - pulse) / 3200));
+    const wave = Math.sin(Math.PI * t) ** 2;
+    const balance = Math.sin(2 * Math.PI * t) * wave;
     // Detached orbital traces and two opposed nodes.
     ctx.save();
     ctx.translate(x,y);
     ctx.rotate(-0.38 + yaw * .22);
-    const rx = size * (.438 + wave * .034), ry = size * (.228 + pitch * .048);
+    const rx = size * (.372 + wave * .099), ry = size * (.228 + pitch * .048);
     for (const phase of [0, Math.PI]) {
-      const angle = phase + .34 + wave * .26;
+      const angle = phase + .34 + wave * .48;
       ctx.strokeStyle = '#51565d';
       ctx.lineWidth = .85;
       ctx.beginPath();
       ctx.ellipse(0,0,rx,ry,0,angle+.09,angle+2.67);
       ctx.stroke();
-      ctx.fillStyle = '#c9ccd0';
+      const r = Math.max(3, size * (.024 + wave * .022 + (phase ? -1 : 1) * balance * .042));
+      const nx = rx*Math.cos(angle), ny = ry*Math.sin(angle);
+      const light = ctx.createRadialGradient(nx-r*.35,ny-r*.43,0,nx,ny,r);
+      light.addColorStop(0,'#fafaf8');
+      light.addColorStop(.52,'#abb0b5');
+      light.addColorStop(1,'#444a52');
+      ctx.fillStyle = light;
       ctx.beginPath();
-      ctx.arc(rx*Math.cos(angle),ry*Math.sin(angle),2+wave*1.6,0,2*Math.PI);
+      ctx.arc(nx,ny,r,0,2*Math.PI);
       ctx.fill();
     }
     ctx.restore();
-    project(ctx,x,y,size*(.92+.04*wave),yaw,pitch);
+    project(ctx,x,y,size*(.84+.045*wave),yaw+.38*balance,pitch-.15*wave);
     hero.classList.add('js','named','ready');
-    if (t < 1) refresh();
+    if (t < 1 && !document.hidden) refresh();
   }
   function impact() { pulse = performance.now(); refresh(); }
   cv.addEventListener('pointerdown', e => {
@@ -104,6 +111,7 @@
     refresh();
   });
   cv.addEventListener('dblclick', () => { yaw=pitch=0; refresh(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   window.BSHero = { impact };
   window.addEventListener('resize',measure);
   if (window.ResizeObserver) {
