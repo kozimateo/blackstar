@@ -1935,3 +1935,12 @@ a.md-link:hover {
 @media (prefers-reduced-motion:reduce) {
   .bs-mark img, header.top nav a, .mods a.card, .hero .reveal { transition:none; }
 }
+
+/* Match the catalogue while preserving the editor cell grid. */
+.stage .pane,.stage .bar,.stage .desk,.wheel-item {border-radius:7px;border-color:var(--line)}
+.stage .pane,.stage .bar {background:color-mix(in srgb,var(--bg) 93%,var(--ink))}
+.stage .bar {box-shadow:inset 0 1px var(--line)}
+.wheel-item[aria-selected="true"] {outline:1px solid var(--ink);outline-offset:2px}
+.stage .switch {border-radius:30px}
+.bar .label,.frame-top .brand {font-weight:400;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){.wheel-item {transition:border-color .25s,outline-color .25s}}
