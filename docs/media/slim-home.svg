@@ -1,35 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="Black Star homepage design study">
-<rect width="1200" height="850" fill="#070709"/>
-<g font-family="monospace" font-size="13" fill="#a9adb5">
-<path stroke="#313338" d="M0 64H1200"/>
-<text x="30" y="37">Tools　 Link Check　 Scam Radar　 Real Company</text>
-<text x="1045" y="37">Find a tool　 /</text>
-<path transform="translate(600 31) scale(.081)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
-<defs><radialGradient id="sphere" cx=".35" cy=".28" r=".75"><stop stop-color="#fafaf8"/><stop offset=".52" stop-color="#abb0b5"/><stop offset="1" stop-color="#444a52"/></radialGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="755" viewBox="0 0 1360 755" role="img" aria-label="Black Star tool catalogue design preview">
 <style>
-@media (prefers-reduced-motion:no-preference) {
-@keyframes east{0%{transform:translate(113.28px,24.56px) scale(7.75)}6.25%{transform:translate(113.67px,25.82px) scale(8.22)}12.5%{transform:translate(114.48px,29.38px) scale(10.20)}18.75%{transform:translate(114.84px,34.54px) scale(13.81)}25%{transform:translate(113.88px,40.36px) scale(18.09)}31.25%{transform:translate(111.35px,45.84px) scale(21.33)}37.5%{transform:translate(107.92px,50.18px) scale(22.01)}43.75%{transform:translate(104.96px,52.92px) scale(19.58)}50%{transform:translate(103.79px,53.84px) scale(14.86)}56.25%{transform:translate(104.96px,52.92px) scale(9.59)}62.5%{transform:translate(107.92px,50.18px) scale(5.63)}68.75%{transform:translate(111.35px,45.84px) scale(4.00)}75%{transform:translate(113.88px,40.36px) scale(4.52)}81.25%{transform:translate(114.84px,34.54px) scale(6.08)}87.5%{transform:translate(114.48px,29.38px) scale(7.39)}93.75%{transform:translate(113.67px,25.82px) scale(7.82)}100%{transform:translate(113.28px,24.56px) scale(7.75)}}
-@keyframes west{0%{transform:translate(-113.28px,-24.56px) scale(7.75)}6.25%{transform:translate(-113.67px,-25.82px) scale(7.82)}12.5%{transform:translate(-114.48px,-29.38px) scale(7.39)}18.75%{transform:translate(-114.84px,-34.54px) scale(6.08)}25%{transform:translate(-113.88px,-40.36px) scale(4.52)}31.25%{transform:translate(-111.35px,-45.84px) scale(4.00)}37.5%{transform:translate(-107.92px,-50.18px) scale(5.63)}43.75%{transform:translate(-104.96px,-52.92px) scale(9.59)}50%{transform:translate(-103.79px,-53.84px) scale(14.86)}56.25%{transform:translate(-104.96px,-52.92px) scale(19.58)}62.5%{transform:translate(-107.92px,-50.18px) scale(22.01)}68.75%{transform:translate(-111.35px,-45.84px) scale(21.33)}75%{transform:translate(-113.88px,-40.36px) scale(18.09)}81.25%{transform:translate(-114.84px,-34.54px) scale(13.81)}87.5%{transform:translate(-114.48px,-29.38px) scale(10.20)}93.75%{transform:translate(-113.67px,-25.82px) scale(8.22)}100%{transform:translate(-113.28px,-24.56px) scale(7.75)}}
-@keyframes spin{0%{transform:matrix(0.48450,0.00000,0.00000,0.48450,0.00000,0.00000)}6.25%{transform:matrix(0.48548,-0.00002,0.00000,0.48548,0.00000,0.00000)}12.5%{transform:matrix(0.48792,-0.00042,0.00000,0.48818,0.00000,0.00000)}18.75%{transform:matrix(0.48962,-0.00247,0.00000,0.49198,0.00000,0.00000)}25%{transform:matrix(0.48853,-0.00704,0.00000,0.49608,0.00000,0.00000)}31.25%{transform:matrix(0.48772,-0.01250,0.00000,0.49974,0.00000,0.00000)}37.5%{transform:matrix(0.49339,-0.01471,0.00000,0.50251,0.00000,0.00000)}43.75%{transform:matrix(0.50449,-0.01021,0.00000,0.50417,0.00000,0.00000)}50%{transform:matrix(0.51046,-0.00000,0.00000,0.50472,0.00000,0.00000)}56.25%{transform:matrix(0.50449,0.01021,0.00000,0.50417,0.00000,0.00000)}62.5%{transform:matrix(0.49339,0.01471,0.00000,0.50251,0.00000,0.00000)}68.75%{transform:matrix(0.48772,0.01250,0.00000,0.49974,0.00000,0.00000)}75%{transform:matrix(0.48853,0.00704,0.00000,0.49608,0.00000,0.00000)}81.25%{transform:matrix(0.48962,0.00247,0.00000,0.49198,0.00000,0.00000)}87.5%{transform:matrix(0.48792,0.00042,0.00000,0.48818,0.00000,0.00000)}93.75%{transform:matrix(0.48548,0.00002,0.00000,0.48548,0.00000,0.00000)}100%{transform:matrix(0.48450,0.00000,0.00000,0.48450,0.00000,0.00000)}}
-@keyframes orbit{0%{transform:scaleX(1.0013)}6.25%{transform:scaleX(1.0114)}12.5%{transform:scaleX(1.0403)}18.75%{transform:scaleX(1.0835)}25%{transform:scaleX(1.1345)}31.25%{transform:scaleX(1.1855)}37.5%{transform:scaleX(1.2288)}43.75%{transform:scaleX(1.2576)}50%{transform:scaleX(1.2678)}56.25%{transform:scaleX(1.2576)}62.5%{transform:scaleX(1.2288)}68.75%{transform:scaleX(1.1855)}75%{transform:scaleX(1.1345)}81.25%{transform:scaleX(1.0835)}87.5%{transform:scaleX(1.0403)}93.75%{transform:scaleX(1.0114)}100%{transform:scaleX(1.0013)}}
-.east{animation:east 3.2s linear infinite}.west{animation:west 3.2s linear infinite}.star{animation:spin 3.2s linear infinite}.orbit{animation:orbit 3.2s linear infinite}
-@keyframes tab{0%,100%{transform:translateX(0) scaleX(1)}25%,45%{transform:translateX(64px) scaleX(2)}65%,82%{transform:translateX(167px) scaleX(2)}}
-.tab{animation:tab 6.4s cubic-bezier(.22,.74,.12,1) infinite}
+text{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;fill:#d7d7d7;font-weight:400}
+@media(prefers-reduced-motion:no-preference){
+@keyframes grow{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+@keyframes pop{from{transform:scale(.1)}to{transform:scale(1)}}
+@keyframes trace{from{stroke-dashoffset:480}to{stroke-dashoffset:0}}
+@keyframes rise{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(13px,-9px)}}
+.grow,.pop,.rise{animation:grow .9s cubic-bezier(.15,.7,.2,1) both}.pop{animation-name:pop}.rise{animation-name:rise}
+.arc{animation:trace 1.4s ease-out both}.dot{animation:drift 3.2s ease-in-out infinite}
 }
 </style>
-<g transform="translate(30 61)"><rect class="tab" width="38" height="2" fill="#eee"/></g>
-<g transform="translate(600 258)"><g transform="rotate(-21.77)"><g class="orbit"><path fill="none" stroke="#51565d" d="M109.08 30.68 A120 73.6 0 0 1 -118.96 9.66"/><path fill="none" stroke="#51565d" d="M-109.08 -30.68 A120 73.6 0 0 1 118.96 -9.66"/></g>
-<circle fill="url(#sphere)" class="east" transform="translate(113 24.5) scale(7.75)" r="1"/>
-<circle fill="url(#sphere)" class="west" transform="translate(-113 -24.5) scale(7.75)" r="1"/></g>
-<path class="star" transform="scale(.4845)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/></g>
-<g text-anchor="middle">
-<text x="600" y="483" font-family="Inter,Helvetica,Arial,sans-serif" fill="#f3f3ef" font-size="68" font-weight="500" letter-spacing="-3.74">BLACK STAR</text>
-<g font-family="Inter,Arial,sans-serif" font-size="17"><text x="600" y="529">Free tools that check public money, public power and the</text>
-<text x="600" y="555">messages people send you. Official public data only.</text></g>
-<rect x="280" y="601" width="526" height="54" fill="#101114" stroke="#3b3e43" rx="3"/>
-<text x="298" y="633" text-anchor="start">$　 A company, a ministry, a website, a ship, a wallet</text>
-<rect x="812" y="600" width="108" height="56" fill="#f3f3ef"/>
-<text x="866" y="633" fill="#070709">Search</text>
-<g font-size="12" fill="#9499a2"><text x="600" y="686">Type to filter the 31 tools below. Enter searches public records.</text><text x="600" y="706">Press / on any page to jump to a tool.</text></g>
-<text x="600" y="818" font-size="11" letter-spacing="2">OPEN THE TOOLS</text>
-</g></g></svg>
+<rect x="0" y="0" width="1360" height="812" fill="#0d0d0d" rx="0"/>
+<text x="26" y="37" font-size="13" style="fill:#ddd" text-anchor="start">Tools&#160;&#160;&#160;&#160;&#160;Link Check&#160;&#160;&#160;&#160;&#160;Scam Radar&#160;&#160;&#160;&#160;&#160;Real Company</text>
+<path transform="translate(680 32) scale(0.078)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
+<text x="1194" y="37" font-size="12" style="fill:#ddd" text-anchor="start">Find a tool&#160;&#160;&#160;/</text>
+<path d="M0 64 L1360 64" stroke="#414141"/>
+<rect x="12" y="75" width="354" height="405" fill="#1b1b1b" rx="7"/>
+<rect x="12" y="487" width="354" height="202" fill="#1b1b1b" rx="7"/>
+<rect x="373" y="75" width="336" height="614" fill="#1b1b1b" rx="7"/>
+<rect x="716" y="75" width="288" height="407" fill="#1b1b1b" rx="7"/>
+<rect x="716" y="489" width="288" height="200" fill="#1b1b1b" rx="7"/>
+<rect x="1011" y="75" width="337" height="320" fill="#1b1b1b" rx="7"/>
+<rect x="1011" y="402" width="337" height="287" fill="#1b1b1b" rx="7"/>
+<g transform="translate(189 248) rotate(-22)"><ellipse rx="101" ry="62" fill="none" stroke="#626262" stroke-dasharray="219 42"/><g class="dot"><circle cx="95" cy="21" r="7" fill="#ddd"/></g><g transform="rotate(180)"><g class="dot"><circle cx="95" cy="21" r="7" fill="#aaa"/></g></g></g>
+<path transform="translate(189 248) scale(0.404)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
+<text x="189" y="408" font-size="23" style="fill:#ddd" text-anchor="middle">BLACK STAR</text>
+<text x="189" y="431" font-size="11" style="fill:#aaa" text-anchor="middle">Public records and accountability tools</text>
+<text x="33" y="521" font-size="12" style="fill:#ddd" text-anchor="start">RECORDS</text>
+<text x="345" y="521" font-size="12" style="fill:#ccc" text-anchor="end">TOOL HUB ↗</text>
+<text x="32" y="576" font-size="12" style="fill:#b8b8b8" text-anchor="start">$&#160;&#160;Search records or filter</text>
+<path d="M32 592 L250 592" stroke="#414141"/>
+<rect x="259" y="554" width="86" height="33" fill="#eee" rx="18"/>
+<text x="302" y="575" font-size="11" style="fill:#111" text-anchor="middle">SEARCH</text>
+<text x="33" y="630" font-size="12" style="fill:#bcbcbc" text-anchor="start">Type to filter the 31 tools below.</text>
+<text x="33" y="650" font-size="12" style="fill:#bcbcbc" text-anchor="start">Enter searches public records.</text>
+<rect x="393" y="95" width="296" height="36" fill="#303030" rx="20"/>
+<rect x="396" y="98" width="97" height="30" fill="#eee" rx="16"/>
+<text x="444" y="117" font-size="11" style="fill:#111" text-anchor="middle">BARS</text>
+<text x="542" y="117" font-size="11" style="fill:#ddd" text-anchor="middle">DISCS</text>
+<text x="638" y="117" font-size="11" style="fill:#ddd" text-anchor="middle">SHARE</text>
+<text x="430" y="178" font-size="12" style="fill:#ddd" text-anchor="start">MATCHING</text>
+<text x="430" y="206" font-size="24" style="fill:#ddd" text-anchor="start">31</text>
+<text x="575" y="178" font-size="12" style="fill:#ddd" text-anchor="start">CATALOG</text>
+<text x="575" y="206" font-size="24" style="fill:#ddd" text-anchor="start">31</text>
+<path d="M541 229 L541 627" stroke="#545454"/>
+<text x="394" y="666" font-size="12" style="fill:#ddd" text-anchor="start">CHOOSE A GROUP</text>
+<text x="671" y="666" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<text x="737" y="110" font-size="12" style="fill:#ddd" text-anchor="start">GROUP SIZE</text>
+<text x="945" y="110" font-size="12" style="fill:#ddd" text-anchor="start">TOOLS</text>
+<path d="M860 134 L860 458" stroke="#555"/>
+<text x="737" y="523" font-size="12" style="fill:#ddd" text-anchor="start">MATCHING / TOTAL</text>
+<text x="937" y="523" font-size="12" style="fill:#ddd" text-anchor="start">01—05</text>
+<path d="M738 546 L983 546" stroke="#414141"/>
+<path d="M738 546 L738 646" stroke="#414141"/>
+<path d="M738 571 L983 571" stroke="#414141"/>
+<path d="M787 546 L787 646" stroke="#414141"/>
+<path d="M738 596 L983 596" stroke="#414141"/>
+<path d="M836 546 L836 646" stroke="#414141"/>
+<path d="M738 621 L983 621" stroke="#414141"/>
+<path d="M885 546 L885 646" stroke="#414141"/>
+<path d="M738 646 L983 646" stroke="#414141"/>
+<path d="M934 546 L934 646" stroke="#414141"/>
+<text x="394" y="272" font-size="11" style="fill:#fff" text-anchor="start">Everyday checks / 06</text>
+<g transform="translate(541 268)"><g class="grow" style="animation-delay:0s">
+<rect x="0" y="-24" width="10.3" height="48" fill="#f0f0ef" rx="0"/>
+<rect x="11" y="-24" width="10.3" height="48" fill="#f0f0ef" rx="0"/>
+<rect x="22" y="-24" width="10.3" height="48" fill="#f0f0ef" rx="0"/>
+<rect x="33" y="-24" width="10.3" height="48" fill="#f0f0ef" rx="0"/>
+<rect x="44" y="-24" width="10.3" height="48" fill="#f0f0ef" rx="0"/>
+<rect x="55" y="-24" width="10.3" height="48" fill="#f0f0ef" rx="0"/>
+</g></g>
+<text x="739" y="168" font-size="10" style="fill:#aaa" text-anchor="start">01</text>
+<g transform="translate(860 164)"><g class="pop" style="animation-delay:0s">
+<circle cx="0" cy="0" r="23.33452377915607" fill="#f3f3f3"/>
+<path d="M0 -23.33452377915607 L0 23.33452377915607" stroke="#4e4e4e"/>
+<circle cx="0" cy="0" r="8.633773798287745" fill="#1b1b1b"/>
+</g></g>
+<g transform="translate(762 646)"><g class="rise" style="animation-delay:0s">
+<rect x="-2" y="-48" width="4" height="48" fill="#eee" rx="0"/>
+</g></g>
+<text x="762" y="666" font-size="10" style="fill:#aaa" text-anchor="middle">01</text>
+<text x="686" y="351" font-size="11" style="fill:#bababa" text-anchor="end">Watch / 06</text>
+<g transform="translate(541 347)"><g class="grow" style="animation-delay:0.09s">
+<rect x="-11" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-22" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-33" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-44" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-55" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-66" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+</g></g>
+<text x="739" y="233" font-size="10" style="fill:#aaa" text-anchor="start">02</text>
+<g transform="translate(860 229)"><g class="pop" style="animation-delay:0.065s">
+<circle cx="0" cy="0" r="23.33452377915607" fill="#888"/>
+<path d="M0 -23.33452377915607 L0 23.33452377915607" stroke="#4e4e4e"/>
+<circle cx="0" cy="0" r="8.633773798287745" fill="#1b1b1b"/>
+</g></g>
+<g transform="translate(811 646)"><g class="rise" style="animation-delay:0.1s">
+<rect x="-2" y="-48" width="4" height="48" fill="#aaa" rx="0"/>
+</g></g>
+<text x="811" y="666" font-size="10" style="fill:#aaa" text-anchor="middle">02</text>
+<text x="394" y="430" font-size="11" style="fill:#bababa" text-anchor="start">Watchdog / 12</text>
+<g transform="translate(541 426)"><g class="grow" style="animation-delay:0.18s">
+<rect x="0" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="11" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="22" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="33" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="44" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="55" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="66" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="77" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="88" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="99" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="110" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="121" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+</g></g>
+<text x="739" y="298" font-size="10" style="fill:#aaa" text-anchor="start">03</text>
+<g transform="translate(860 294)"><g class="pop" style="animation-delay:0.13s">
+<circle cx="0" cy="0" r="33" fill="#888"/>
+<path d="M0 -33 L0 33" stroke="#4e4e4e"/>
+<circle cx="0" cy="0" r="12.209999999999999" fill="#1b1b1b"/>
+</g></g>
+<g transform="translate(860 646)"><g class="rise" style="animation-delay:0.2s">
+<rect x="-2" y="-96" width="4" height="96" fill="#aaa" rx="0"/>
+</g></g>
+<text x="860" y="666" font-size="10" style="fill:#aaa" text-anchor="middle">03</text>
+<text x="686" y="509" font-size="11" style="fill:#bababa" text-anchor="end">Investigate / 06</text>
+<g transform="translate(541 505)"><g class="grow" style="animation-delay:0.27s">
+<rect x="-11" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-22" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-33" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-44" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-55" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+<rect x="-66" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+</g></g>
+<text x="739" y="363" font-size="10" style="fill:#aaa" text-anchor="start">04</text>
+<g transform="translate(860 359)"><g class="pop" style="animation-delay:0.195s">
+<circle cx="0" cy="0" r="23.33452377915607" fill="#888"/>
+<path d="M0 -23.33452377915607 L0 23.33452377915607" stroke="#4e4e4e"/>
+<circle cx="0" cy="0" r="8.633773798287745" fill="#1b1b1b"/>
+</g></g>
+<g transform="translate(909 646)"><g class="rise" style="animation-delay:0.30000000000000004s">
+<rect x="-2" y="-48" width="4" height="48" fill="#aaa" rx="0"/>
+</g></g>
+<text x="909" y="666" font-size="10" style="fill:#aaa" text-anchor="middle">04</text>
+<text x="394" y="588" font-size="11" style="fill:#bababa" text-anchor="start">Space / 01</text>
+<g transform="translate(541 584)"><g class="grow" style="animation-delay:0.36s">
+<rect x="0" y="-24" width="10.3" height="48" fill="#aaa" rx="0"/>
+</g></g>
+<text x="739" y="428" font-size="10" style="fill:#aaa" text-anchor="start">05</text>
+<g transform="translate(860 424)"><g class="pop" style="animation-delay:0.26s">
+<circle cx="0" cy="0" r="9.526279441628825" fill="#888"/>
+<path d="M0 -9.526279441628825 L0 9.526279441628825" stroke="#4e4e4e"/>
+<circle cx="0" cy="0" r="3.524723393402665" fill="#1b1b1b"/>
+</g></g>
+<g transform="translate(958 646)"><g class="rise" style="animation-delay:0.4s">
+<rect x="-2" y="-8" width="4" height="8" fill="#aaa" rx="0"/>
+</g></g>
+<text x="958" y="666" font-size="10" style="fill:#aaa" text-anchor="middle">05</text>
+<text x="1032" y="110" font-size="12" style="fill:#ddd" text-anchor="start">EVERYDAY CHECKS</text>
+<text x="1282" y="110" font-size="12" style="fill:#ddd" text-anchor="start">6 / 31</text>
+<path d="M1179 129 L1179 342" stroke="#414141"/>
+<g transform="translate(1179 235) rotate(-90)" fill="none" stroke-width="27"><circle r="77" stroke="#555"/><circle class="arc" r="77" stroke="#f4f4f4" stroke-dasharray="94 390"/></g>
+<circle cx="1179" cy="235" r="64" fill="#1b1b1b"/>
+<text x="1179" y="243" font-size="24" style="fill:#ddd" text-anchor="middle">19%</text>
+<text x="1032" y="374" font-size="12" style="fill:#ddd" text-anchor="start">SHARE OF MATCHES</text>
+<text x="1246" y="374" font-size="12" style="fill:#ddd" text-anchor="start">SEE GROUP ↓</text>
+<text x="1032" y="437" font-size="12" style="fill:#ddd" text-anchor="start">OPEN TOOL</text>
+<text x="1311" y="437" font-size="12" style="fill:#ddd" text-anchor="start">6</text>
+<path d="M1032 455 L1327 455" stroke="#414141"/>
+<text x="1037" y="477" font-size="12" style="fill:#ddd" text-anchor="start">Link Check</text>
+<text x="1309" y="477" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<path d="M1032 490 L1327 490" stroke="#414141"/>
+<text x="1037" y="512" font-size="12" style="fill:#ddd" text-anchor="start">Scam Radar</text>
+<text x="1309" y="512" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<path d="M1032 525 L1327 525" stroke="#414141"/>
+<text x="1037" y="547" font-size="12" style="fill:#ddd" text-anchor="start">Real Company</text>
+<text x="1309" y="547" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<path d="M1032 560 L1327 560" stroke="#414141"/>
+<text x="1037" y="582" font-size="12" style="fill:#ddd" text-anchor="start">Money Finder</text>
+<text x="1309" y="582" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<path d="M1032 595 L1327 595" stroke="#414141"/>
+<text x="1037" y="617" font-size="12" style="fill:#ddd" text-anchor="start">Privacy Check</text>
+<text x="1309" y="617" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<path d="M1032 630 L1327 630" stroke="#414141"/>
+<text x="1037" y="652" font-size="12" style="fill:#ddd" text-anchor="start">Rental Check</text>
+<text x="1309" y="652" font-size="12" style="fill:#ddd" text-anchor="start">↗</text>
+<text x="15" y="735" font-size="13" style="fill:#ddd" text-anchor="start">EVERY TOOL</text>
+<path d="M113 731 L1347 731" stroke="#414141"/>
+</svg>
