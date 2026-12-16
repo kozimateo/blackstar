@@ -115,6 +115,13 @@ function applyTheme(name, remember = false) {
   });
   const links = LINK_SLOTS.map((n) => theme.ansi?.[n]).filter((value) => value && contrast(value, theme.bg) >= 3 && distance(value, fg) >= 15);
   vars["--link"] = links.sort((a, b) => chroma(b) - chroma(a))[0] || fg;
+  // Keep alternative, explicitly selected themes intact.
+  if (key(name) === DEFAULT_THEME) Object.assign(vars, {
+    "--bg": "#070709", "--ink": "#f3f3ef", "--line": "#313338",
+    "--dim": "#a9adb5", "--chrome": "#c5c7ca", "--accent": "#f3f3ef",
+    "--kw": "#c2ccd8", "--str": "#e0e1dc", "--fn": "#f3f3ef",
+    "--ty": "#bcc7cb", "--num": "#c3ced7", "--link": "#d2dfeb"
+  });
   for (const [name, value] of Object.entries(vars)) if (value) document.body.style.setProperty(name, value);
   document.documentElement.style.colorScheme = theme.light ? "light" : "dark";
   currentTheme = key(name);
