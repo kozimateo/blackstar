@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="Black Star homepage design study">
+<rect width="1200" height="850" fill="#070709"/>
+<g font-family="monospace" font-size="13" fill="#a9adb5">
+<path stroke="#313338" d="M0 64H1200"/>
+<text x="30" y="37">Tools　 Link Check　 Scam Radar　 Real Company</text>
+<text x="1045" y="37">Find a tool　 /</text>
+<path transform="translate(600 31) scale(.081)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
+<g transform="translate(600 286) rotate(-21.77)">
+<path fill="none" stroke="#51565d" d="M149.07 35.43 A164 85 0 0 1 -162.58 11.15"/><circle fill="#ccd0d4" cx="154.61" cy="28.35" r="2"/>
+<path fill="none" stroke="#51565d" d="M-149.07 -35.43 A164 85 0 0 1 162.58 -11.15"/><circle fill="#ccd0d4" cx="-154.61" cy="-28.35" r="2"/>
+</g>
+<path transform="translate(600 286) scale(.615)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
+<g text-anchor="middle">
+<text x="609" y="513" fill="#f3f3ef" font-size="39" letter-spacing="16">BLACK STAR</text>
+<g font-family="Inter,Arial,sans-serif" font-size="16"><text x="600" y="548">Free tools that check public money, public power and the</text>
+<text x="600" y="573">messages people send you. Official public data only.</text></g>
+<rect x="280" y="601" width="526" height="54" fill="#101114" stroke="#3b3e43" rx="3"/>
+<text x="298" y="633" text-anchor="start">$　 A company, a ministry, a website, a ship, a wallet</text>
+<rect x="812" y="600" width="108" height="56" fill="#f3f3ef"/>
+<text x="866" y="633" fill="#070709">Search</text>
+<g font-size="12" fill="#9499a2"><text x="600" y="686">Type to filter the 31 tools below. Enter searches public records.</text><text x="600" y="706">Press / on any page to jump to a tool.</text></g>
+<text x="600" y="818" font-size="11" letter-spacing="2">OPEN THE TOOLS</text>
+</g></g></svg>
