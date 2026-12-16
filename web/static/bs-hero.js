@@ -24,34 +24,6 @@
     ctx.restore();
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  // Keep the nodes on the ellipse. Rotate a single composited layer.
-  const orbitLayer = document.createElement('canvas');
-  orbitLayer.width = orbitLayer.height = 1024;
-  orbitLayer.setAttribute('aria-hidden','true');
-  Object.assign(orbitLayer.style,{position:'absolute',inset:'auto',pointerEvents:'none',transform:'rotate(-21.77deg)'});
-  cv.before(orbitLayer);
-  const orbitCtx = orbitLayer.getContext('2d');
-  orbitCtx.translate(512,512);
-  orbitCtx.scale(1024/323,1024/323);
-  orbitCtx.strokeStyle='#76787c';
-  orbitCtx.beginPath();
-  orbitCtx.ellipse(0,0,120,73.6,0,0,2*Math.PI);
-  orbitCtx.stroke();
-  orbitCtx.fillStyle='#fafafa';
-  for (const x of [-120,120]) {
-    orbitCtx.beginPath();
-    orbitCtx.arc(x,0,2.55,0,2*Math.PI);
-    orbitCtx.fill();
-  }
-  const spin = orbitLayer.animate([{transform:'rotate(-21.77deg)'},{transform:'rotate(338.23deg)'}],
-    {duration:12000,iterations:Infinity,easing:'linear'});
-  function syncMotion() {
-    if (reduced.matches || document.hidden) spin.pause();
-    else spin.play();
-  }
-  syncMotion();
-  reduced.addEventListener('change',syncMotion);
-  document.addEventListener('visibilitychange',syncMotion);
   let yaw = 0, pitch = 0, pointer = null, pulse = -Infinity, raf = 0;
   let x, y, size, width, height;
   const clamp = n => Math.max(-1.32, Math.min(1.32, n));
@@ -66,7 +38,6 @@
     x = r.left - box.left + r.width / 2;
     y = r.top - box.top + r.height / 2;
     size = Math.min(r.width, r.height);
-    Object.assign(orbitLayer.style,{left:(x-size/2)+'px',top:(y-size/2)+'px',width:size+'px',height:size+'px'});
     const dpr = Math.min(devicePixelRatio || 1, 2, 4096 / Math.max(width,height));
     cv.style.width = width + 'px';
     cv.style.height = height + 'px';
@@ -81,6 +52,26 @@
     const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - pulse) / 3200));
     const wave = Math.sin(Math.PI * t) ** 2;
     const balance = Math.sin(2 * Math.PI * t) * wave;
+    // Detached orbital traces and two opposed nodes.
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(-0.38 + yaw * .22);
+    const rx = size * (.372 + wave * .099), ry = size * (.228 + pitch * .048);
+    for (const phase of [0, Math.PI]) {
+      const angle = phase + .34 + wave * .48;
+      ctx.strokeStyle = '#51565d';
+      ctx.lineWidth = .85;
+      ctx.beginPath();
+      ctx.ellipse(0,0,rx,ry,0,angle+.09,angle+2.67);
+      ctx.stroke();
+      const r = 2.1;
+      const nx = rx*Math.cos(angle), ny = ry*Math.sin(angle);
+      ctx.fillStyle = '#fafafa';
+      ctx.beginPath();
+      ctx.arc(nx,ny,r,0,2*Math.PI);
+      ctx.fill();
+    }
+    ctx.restore();
     project(ctx,x,y,size*(.84+.045*wave),yaw+.38*balance,pitch-.15*wave);
     hero.classList.add('js','named','ready');
     if (t < 1 && !document.hidden) refresh();
