@@ -19,7 +19,7 @@
 <script src="/static/wd.js"></script>
 <script>
 getJSON("/api/mirrorgap").then(d => {
-  $("#age").textContent = "Monthly data up to " + (d.data_to || "–") + ".";
+  $("#age").textContent = d.data_to ? "Monthly data up to " + d.data_to + "." : "Monthly trade records are unavailable.";
   const cols = [["partner_name", "Partner"], ["product", "HS6"], ["tier", "Tier"], ["label", "Item", v => esc(String(v).slice(0, 70))], ["baseline_2021_month", "€/month 2021", eur], ["recent_month", "€/month now", eur], ["ratio", "×", (v, r) => `<b class="${r.flag ? "hi" : ""}">${v == null ? "new" : num(v, 1)}</b>`]];
   table($("#spikes"), d.spikes.filter(r => r.flag).slice(0, 40), cols, show);
   table($("#ref"), d.reference.slice(0, 15), cols, show);

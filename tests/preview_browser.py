@@ -9,7 +9,8 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width": width, "height": 850})
         page.set_default_timeout(10000)
         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
-        page.on("pageerror", lambda e: print("Page error", str(e)[:200]))
+        errors = []
+        page.on("pageerror", lambda e: errors.append((page.url, str(e)[:200])))
         assert page.goto(base).ok
         page.locator("#bs-halo").click()
         page.locator(".bs-pal input").fill("privacy check")
@@ -38,5 +39,6 @@ with sync_playwright() as pw:
                 before = page.locator("#result").inner_text()
                 page.locator("#advance").click()
                 assert page.locator("#result").inner_text() != before
+        assert not errors, errors
         page.close()
     browser.close()
