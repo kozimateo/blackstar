@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/media/intro.gif" alt="Black Star" width="800"></p>
+<p align="center"><img src="web/static/favicon.svg" alt="Black Star" width="160"></p>
 
 <h1 align="center">Black Star</h1>
 
