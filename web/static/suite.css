@@ -305,3 +305,34 @@ h2 { letter-spacing:.09em; }
 @media (prefers-reduced-motion:reduce) {
   .bs-mark img, header.top nav a, .mods a.card, .hero .reveal { transition:none; }
 }
+
+/* Type roles: editorial headings, readable copy, compact numeric labels. */
+:root { --bs-display:clamp(36px,4.2vw,60px); --bs-label:12px; }
+body .hero .wordmark {
+  font:500 clamp(38px,min(6vw,8vh),76px)/1 var(--font);
+  letter-spacing:-.055em; padding:0; text-transform:none;
+}
+body .hero .tag { font:400 clamp(15px,1.3vw,18px)/1.4 var(--font); max-width:48ch; }
+body .hero .stage { width:min(38vh,76vw,420px); }
+body .hero #hint { font:400 var(--bs-label)/1.5 var(--mono); letter-spacing:0; }
+main h1:not(.wordmark) { font:500 var(--bs-display)/1.03 var(--font); letter-spacing:-.05em; overflow-wrap:anywhere; }
+main h2,header.top nav a { font:400 var(--bs-label)/1.4 var(--mono); }
+main h2 { letter-spacing:.06em; text-transform:uppercase; }
+.mods a.card b { font:500 20px/1.2 var(--font); letter-spacing:-.035em; }
+.mods a.card span { font:400 15px/1.45 var(--font); }
+header.top nav a { position:relative; }
+header.top nav a:is(:hover,[aria-current="page"]) { box-shadow:none; }
+header.top nav a::after {
+  content:""; position:absolute; bottom:0; left:8%; width:84%; height:2px;
+  background:currentColor; transform:scaleX(0); transform-origin:left;
+}
+header.top nav a:is(:hover,:focus-visible,[aria-current="page"])::after { transform:scaleX(1); }
+@media (prefers-reduced-motion:no-preference) {
+  header.top nav a::after { transition:transform .32s cubic-bezier(.22,.74,.12,1); }
+  .mods a.card b { transition:transform .28s cubic-bezier(.22,.74,.12,1); }
+  .mods a.card:is(:hover,:focus-visible) b { transform:translateX(4px); }
+}
+@media (max-width:480px) {
+  body .hero .stage { width:min(32vh,70vw); }
+  body .hero .tag { margin:12px 0 16px; }
+}
