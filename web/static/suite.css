@@ -336,3 +336,53 @@ header.top nav a:is(:hover,:focus-visible,[aria-current="page"])::after { transf
   body .hero .stage { width:min(32vh,70vw); }
   body .hero .tag { margin:12px 0 16px; }
 }
+
+/* Instrument boards. Keep alerts and evidence colours semantic. */
+:root {
+ --bg:#0d0d0d;--surface:#1b1b1b;--surface-2:#292929;--line:#393939;
+ --text:#e2e2e2;--hi:#f6f6f6;--muted:#bcbcbc;--faint:#a5a5a5;
+ --accent:#f4f4f4;--prompt:#ddd;--radius:6px;--dim:#717171;
+}
+body {font:400 14px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+main:not(.after) {max-width:1270px}
+main h1:not(.wordmark),main .card h1:not(.wordmark) {font:400 clamp(22px,2.1vw,32px)/1.2 var(--mono);letter-spacing:-.055em}
+main h2,main h3 {font:400 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.025em}
+main p,main .muted {font-size:13px;line-height:1.55}
+main .card,main .mods a.card,main .table-wrap,main>figure.th,main>form:not(.big-search) {
+ border:0;border-radius:7px;background:#1b1b1b;box-shadow:none;
+}
+main .card,main>form:not(.big-search) {padding:clamp(15px,2vw,25px)}
+main .card .card {background:#232323}
+main .card:empty {padding:0}
+main .mods,.stack {gap:7px}
+main .mods a.card b {font:400 16px/1.25 var(--mono);letter-spacing:-.04em}
+main .mods a.card span {font:400 12px/1.55 var(--mono)}
+main .mods a.card:is(:hover,:focus-visible) {background:#292929}
+main .mods a.card::after {display:none}
+main .score {font:400 34px/1 var(--mono);letter-spacing:-.06em}
+main :is(.pill,.chip),main button:not(.wheel-item,.deck *),main select,header .bs-launch {border-radius:100px;font:400 12px/1.35 var(--mono)}
+main input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),main textarea {background:#121212;color:#eee;border:1px solid #444;border-radius:5px;font:400 14px/1.4 var(--mono)}
+main button.primary {padding-inline:19px}
+main table {font:400 12px/1.5 var(--mono);background:#1b1b1b}
+main th {background:#242424;color:#d0d0d0;font:400 11px/1.45 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+main :is(th,td) {border-color:#383838;padding:11px 12px}
+main tr:hover td {background-color:#ffffff09}
+main>figure.th {overflow:hidden;margin:0 0 14px}
+main>figure.th figcaption {background:#1b1b1b;padding:12px 16px}
+main .table-wrap {overflow:auto}
+main .metric-tabs {display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:#303030;border-radius:18px;margin:12px 0;width:fit-content;max-width:100%}
+main .metric-tabs button {background:none;border:none;color:#ccc;padding:6px 12px;font-size:11px}
+main .metric-tabs button[aria-pressed=true] {background:#eee;color:#101010}
+main td.bs-numeric {background-image:linear-gradient(to right,#ffffff26 var(--extent),transparent var(--extent));background-size:100% 3px;background-repeat:no-repeat;background-position:bottom}
+@media(min-width:960px){
+ main:not(.after)>figure.th:first-child {float:right;width:46%;margin:0 0 16px 22px}
+ main:not(.after)>figure.th:first-child~:is(section,.stack,.card,.table-wrap,footer,h2) {clear:both}
+ main:not(.after)>figure.th:first-child~form {overflow:auto}
+ main:not(.after)::after {content:"";display:block;clear:both}
+}
+@media(max-width:660px){main input,main select,main textarea{font-size:16px!important}main:not(.after){padding:12px}}
+@media(prefers-reduced-motion:no-preference){
+ main .metric-tabs button {transition:color .25s,background-color .25s}
+ main .card:not([hidden]) {animation:bs-board-in .35s ease-out}
+ @keyframes bs-board-in {from {opacity:.65;translate:0 4px}to{opacity:1;translate:0 0}}
+}
