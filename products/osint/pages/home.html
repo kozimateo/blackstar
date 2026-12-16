@@ -41,20 +41,149 @@
  .links { max-width: none; margin-top: 26px; font: 400 13px/1.7 var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 22px; }
  @media (max-width: 700px) { .hero { min-height: 600px; } .stage { width: min(40vh, 84vw); margin-top: 0; } .tag { font-size: 15px; margin: 12px 0 18px; } .bs-q input { font-size: 16px; } .stats b { font-size: 22px; } .after { padding: 4px 12px 8px; } }
  @media (prefers-reduced-motion: reduce) { .hero.js .reveal { transition: none; } }
+
+/* Catalogue instruments */
+body.home { --bg:#0d0d0d; --surface:#1a1a1a; --surface-2:#242424; --line:#393939; background:#0d0d0d; }
+.catalog,.home .after { max-width:1376px; margin:auto; padding:10px; }
+.catalog,.intro-stack,.detail-stack { display:grid; gap:7px; }
+.catalog { grid-template-columns:repeat(3,minmax(0,1fr)); font:400 12px/1.35 var(--mono); color:#eee; }
+.catalog [hidden] {display:none}
+.intro-stack { grid-template-rows:1fr auto; }
+.detail-stack { grid-template-rows:340px minmax(270px,1fr); }
+.catalog .instrument { min-width:0; border-radius:7px; background:#1b1b1b; padding:clamp(16px,2.1vw,32px); }
+body.home .catalog .hero { height:100%; min-height:365px; padding:0; }
+.catalog .hero-in { padding:0 12px 20px; }
+body .catalog .hero .stage { width:min(80%,275px); margin:0; }
+body .catalog .hero .wordmark { font:400 23px/1.15 var(--mono); letter-spacing:-.05em; text-transform:uppercase; }
+body .catalog .hero .tag { margin:8px 0 0; color:#aaa; font:11px/1.4 var(--mono); }
+.readout,.totals,.catalog .big-search {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.readout,.totals { text-transform:uppercase; color:#bdbdbd; letter-spacing:.015em; }
+.readout a,.results a { color:#eee;text-decoration:none; }
+.readout a:hover {text-decoration:underline}
+.catalog .big-search {width:100%;margin-top:22px}
+.catalog .bs-q { min-width:0; padding:0; background:none; border:none; border-bottom:1px solid #565656; gap:6px; }
+.catalog .bs-q input {font:12px var(--mono);padding:11px 0;color:#fff}
+.catalog .big-search button,.catalog .modes button {font:11px var(--mono);text-transform:uppercase;border:0;border-radius:20px;min-height:32px;padding:0 12px;}
+.catalog #hint {color:#b4b4b4;font:11px/1.5 var(--mono);text-align:left;margin:16px 0 0}
+.distribution,.breakdown,.results { display:flex; flex-direction:column; }
+.modes { display:flex;padding:3px;background:#303030;border-radius:32px; }
+.catalog .modes button { flex:1;background:none;color:#ccc;padding:0 5px; }
+.catalog .modes button[aria-pressed=true] { background:#eee;color:#101010; }
+.totals { margin:34px 0 24px; justify-content:space-around; }
+.totals strong {display:block;font:400 24px/1.25 var(--mono);color:#fafafa;letter-spacing:-.06em}
+#matrix {flex:1;display:grid;grid-template-rows:repeat(5,1fr);position:relative;margin:0 0 22px}
+#matrix::before,.radial::before { content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:#505050; }
+.catalog .datum { position:relative;display:grid;grid-template-columns:1fr 1fr; align-items:center; background:none; border:0;border-radius:0;color:#b1b1b1;min-height:78px;padding:0;font:11px/1.2 var(--mono);text-align:left; }
+.datum .caption { grid-column:1;grid-row:1;padding-right:10px; }
+.datum:nth-child(even) .caption { grid-column:2;padding-left:10px;text-align:right;padding-right:0; }
+.datum .shape {position:absolute;left:50%;width:var(--bar);height:60%;background:repeating-linear-gradient(90deg,#aaa 0 calc(var(--unit) - 1px),#232323 calc(var(--unit) - 1px) var(--unit));}
+.datum:nth-child(even) .shape {left:auto;right:50%}
+.datum[aria-pressed=true] .shape,.datum:hover .shape {filter:brightness(1.42)}
+.datum[aria-pressed=true] .caption {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.datum:disabled {opacity:.45}
+#matrix[data-mode=discs] .shape,#matrix[data-mode=share] .shape {left:50%;right:auto;transform:translateX(-50%);border-radius:50%;height:auto;width:var(--disc);aspect-ratio:1;background:#999}
+#matrix[data-mode=share] .shape {width:55px;background:conic-gradient(#eee var(--portion),#414141 0)}
+#matrix:not([data-mode=bars]) .shape::after {content:"";position:absolute;inset:32%;background:#1b1b1b;border-radius:50%}
+#matrix:not([data-mode=bars]) .caption {max-width:calc(100% - 38px);overflow-wrap:anywhere}
+#matrix:not([data-mode=bars]) .datum:nth-child(even) .caption {justify-self:end}
+.radial {position:relative;display:grid;place-items:center;flex:1;margin:15px 0}
+.gauge {width:min(185px,80%);aspect-ratio:1;border-radius:50%;background:conic-gradient(#fafafa var(--share),#565656 0);display:grid;place-items:center;position:relative}
+.gauge strong {display:grid;place-items:center;width:70%;height:70%;border-radius:50%;background:#1b1b1b;font:400 23px var(--mono);letter-spacing:-.05em}
+#shortcuts {margin-top:14px;max-height:202px;overflow:auto;scrollbar-width:thin}
+#shortcuts a {display:flex;justify-content:space-between;gap:10px;border-top:1px solid #373737;padding:9px 5px;font:12px/1.35 var(--mono)}
+#shortcuts a:is(:hover,:focus-visible) {background:#eee;color:#111}
+.home .mods {gap:7px}
+.home .mods a.card {border:0;border-radius:7px;background:#1b1b1b}
+.home .mods a.card b {font:400 15px var(--mono);letter-spacing:-.03em}
+@media(prefers-reduced-motion:no-preference){
+ .datum .shape {transition:width .48s cubic-bezier(.22,.74,.12,1),filter .3s,border-radius .35s}
+ .catalog .modes button {transition:background .25s,color .25s}
+ .gauge strong {transition:transform .32s}
+ .gauge:hover strong {transform:scale(.91)}
+}
+@media(max-width:940px){
+ .catalog {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail-stack {grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:320px}
+}
+@media(max-width:660px){
+ .catalog,.detail-stack {grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+ .catalog .breakdown {min-height:300px}
+ .catalog .hero .stage {max-width:214px}
+ body.home .catalog .hero {min-height:296px}
+ .catalog .bs-q input {font-size:16px}
+}
+
+.catalog .orbit-stack {display:grid;grid-template-rows:1fr 208px;gap:7px;min-width:0}
+.catalog .orbit-stack[hidden] {display:none}
+.catalog .disc-panel,.catalog .plot-panel {display:flex;flex-direction:column;gap:18px}
+#bubbles,#plot {display:flex;flex:1;position:relative}
+#bubbles {flex-direction:column;background:linear-gradient(90deg,transparent calc(50% - .5px),#666 50%,transparent calc(50% + .5px))}
+#plot {background:repeating-linear-gradient(#404040 0 1px,transparent 1px 25%),repeating-linear-gradient(90deg,#383838 0 1px,transparent 1px 10%);border-bottom:1px solid #494949;margin-bottom:16px}
+.catalog button.point {position:relative;flex:1;background:none;color:#b9b9b9;border:none;font:10px var(--mono);text-align:left;padding:0;min-width:0}
+#bubbles .point {min-height:72px}
+.point::before,.point::after {content:"";position:absolute;left:50%;transform:translateX(-50%)}
+#bubbles .point::before {top:50%;transform:translate(-50%,-50%);background:conic-gradient(#888 0 49.8%,#303030 50%,#888 50.2% 99.8%,#303030 100%);width:var(--diameter);aspect-ratio:1;border-radius:50%}
+#bubbles .point::after {top:50%;transform:translate(-50%,-50%);width:calc(var(--diameter)*.37);aspect-ratio:1;border-radius:50%;background:#1b1b1b}
+#plot .point {display:flex;justify-content:center;align-items:end;line-height:1;bottom:-17px}
+#plot .point::before,#plot .point::after {bottom:17px;width:5px;height:var(--all);background:#555}
+#plot .point::after {height:var(--hit);background:#aaa;width:3px}
+#plot .point[aria-pressed=true]::after,#bubbles .point[aria-pressed=true]::before {background:#f7f7f7}
+.catalog .point:hover {color:#fff;filter:brightness(1.3)}
+@media(prefers-reduced-motion:no-preference){.point::before,.point::after {transition:width .52s,height .52s,background-color .3s}}
+@media(min-width:1100px){.catalog {grid-template-columns:1.16fr 1.06fr .87fr 1fr}.catalog .instrument:not(.hero){padding:20px}}
+@media(min-width:941px) and (max-width:1099px){.catalog {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:661px) and (max-width:940px){.catalog .detail-stack{grid-column:auto;grid-template-columns:1fr;grid-template-rows:340px minmax(270px,1fr)}}
+@media(min-width:661px){.catalog .intro-stack,.catalog .detail-stack {min-width:0}}
+.catalog .datum,.catalog .point {overflow:visible}
+#tools .grp {scroll-margin-top:90px}
 </style></head>
 <body class="home">
 {{nav}}
-<section class="hero" id="hero" data-tools="31">
-  <canvas id="sky" tabindex="0" role="img" aria-label="The Black Star logo in 3D. Drag to turn it. Click the star, or press Enter, to fire it again."></canvas>
+<div class="catalog">
+ <div class="intro-stack">
+<section class="hero instrument" id="hero" data-tools="31">
+  <canvas id="sky" tabindex="0" role="img" aria-label="The Black Star logo in 3D. Drag to turn it. Click the star, or press Enter, to replay the motion."></canvas>
   <div class="hero-in">
     <div class="stage" id="stage" aria-hidden="true"><img src="/static/blackstar-mark.svg" alt="" width="800" height="800"></div>
-    <h1 class="wordmark" id="wordmark" data-text="BLACK STAR">BLACK STAR</h1>
-    <p class="tag reveal">Free tools that check public money, public power and the messages people send you. Official public data only.</p>
-    <form class="big-search reveal d2" action="/search" role="search"><label class="bs-q"><span>$</span><input name="q" id="q" autocomplete="off" spellcheck="false" aria-label="Search public records or filter the tools" placeholder="A company, a ministry, a website, a ship, a wallet"></label><button class="primary">Search</button></form>
-    <p id="hint" class="reveal d3" aria-live="polite">Type to filter the 31 tools below. Enter searches public records. Press / on any page to jump to a tool.</p>
+    <h1 class="wordmark" id="wordmark" data-text="BLACK STAR">Black Star</h1>
+    <p class="tag reveal">Public records and accountability tools</p>
   </div>
-  <a class="cue reveal d4" href="/hub/">Open the tools</a>
 </section>
+ <section class="instrument lookup" aria-label="Public record search">
+ <div class="readout"><span>Records</span><a href="/hub/">Tool hub ↗</a></div>
+    <form class="big-search" action="/search" role="search"><label class="bs-q"><span>$</span><input name="q" id="q" autocomplete="off" spellcheck="false" aria-label="Search public records or filter the tools" placeholder="Search records or filter tools"></label><button class="primary">Search</button></form>
+    <p id="hint" class="search-count" aria-live="polite">Type to filter the 31 tools below. Enter searches public records. Press / on any page to jump to a tool.</p>
+ </section>
+ </div>
+ <section class="instrument distribution" aria-label="Tool distribution" hidden>
+   <div class="modes" aria-label="Chart display" role="group">
+     <button type="button" aria-pressed="true" data-view="bars">Bars</button>
+     <button type="button" aria-pressed="false" data-view="discs">Discs</button>
+     <button type="button" aria-pressed="false" data-view="share">Share</button>
+   </div>
+   <div class="totals"><span>Matching<strong id="matches">31</strong></span><span>Catalog<strong id="total">31</strong></span></div>
+   <div id="matrix" data-mode="bars"></div>
+   <div class="readout"><span>Choose a group</span><span>↗</span></div>
+ </section>
+ <div class="orbit-stack" hidden>
+ <section class="instrument disc-panel">
+  <div class="readout"><span>Group size</span><span>Tools</span></div>
+  <div id="bubbles"></div>
+ </section>
+ <section class="instrument plot-panel">
+  <div class="readout"><span>Matching / total</span><span>01—05</span></div>
+  <div id="plot"></div>
+ </section>
+ </div>
+ <div class="detail-stack" hidden>
+   <section class="instrument breakdown" aria-live="polite" aria-label="Group share">
+    <div class="readout"><span id="groupName"></span><span id="fraction"></span></div>
+    <div class="radial"><div class="gauge"><strong id="percent"></strong></div></div>
+    <div class="readout"><span>Share of matches</span><a id="jump" href="#tools">See group ↓</a></div>
+   </section>
+   <section class="instrument results"><div class="readout"><span>Open tool</span><span id="resultCount"></span></div><div id="shortcuts"></div></section>
+ </div>
+</div>
 <main class="after">
   <h2>Every tool</h2>
   <section class="deck" data-set="all" aria-label="Tool switcher"></section>
@@ -145,5 +274,113 @@ getJSON("/api/public/cases").then(d => {
     if (!t.length) { hint.textContent = base; return; }
     hint.innerHTML = shown ? `<b>${shown}</b> of ${tiles.length} tools match below. Enter searches public records for \u201c${esc(q.value.trim())}\u201d.` : `No tool matches. Enter searches public records for \u201c${esc(q.value.trim())}\u201d.`;
   });
+})();
+// Derived only from the same visible cards as the text filter.
+(() => {
+  const panel = document.querySelector('.distribution');
+  const matrix = document.getElementById('matrix');
+  const groups = Array.from(document.querySelectorAll('#tools .grp'));
+  if (!panel || !matrix || !groups.length) return;
+  const byId = id => document.getElementById(id);
+  const links = groups.map(group => Array.from(group.querySelectorAll('a.card')));
+  const total = links.flat().length;
+  const largest = Math.max(1, ...links.map(a => a.length));
+  let chosen = 0;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const rows = groups.map((group,i) => {
+    group.id ||= 'catalog-group-' + i;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'datum';
+    for (const name of ['caption','shape']) {
+      const part = document.createElement('span');
+      part.className = name;
+      button.append(part);
+    }
+    button.addEventListener('click', () => { chosen=i; render(); });
+    matrix.append(button);
+    return button;
+  });
+  const minis = groups.map((group,i) => {
+    const pair = ['bubbles','plot'].map(id => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'point';
+      button.addEventListener('click', () => rows[i].click());
+      byId(id).append(button);
+      return button;
+    });
+    return pair;
+  });
+  const modes = Array.from(panel.querySelectorAll('[data-view]'));
+  function reveal(el) {
+    if (!motion.matches && el.animate) el.animate(
+      [{opacity:.4,translate:'0 5px'},{opacity:1,translate:'0 0'}],
+      {duration:360,easing:'cubic-bezier(.18,.72,.28,1)'});
+  }
+  for (const mode of modes) mode.addEventListener('click', () => {
+    matrix.dataset.mode = mode.dataset.view;
+    modes.forEach(b => b.setAttribute('aria-pressed',String(b===mode)));
+    reveal(matrix);
+    render();
+  });
+  function render() {
+    const visible = links.map(items => items.filter(a => !a.hidden));
+    const count = visible.flat().length;
+    if (!visible[chosen]?.length) chosen = Math.max(0,visible.findIndex(items => items.length));
+    byId('matches').textContent = String(count);
+    byId('total').textContent = String(total);
+    rows.forEach((row,i) => {
+      const n = visible[i].length;
+      const ratio = count ? n/count : 0;
+      for (const point of minis[i]) {
+        point.disabled = !n;
+        point.textContent = '0'+(i+1);
+        point.title = groups[i].dataset.g+' / '+n+' of '+links[i].length;
+        point.setAttribute('aria-label',point.title);
+        point.setAttribute('aria-pressed',String(!!n && i===chosen));
+        point.style.setProperty('--diameter',(70*Math.sqrt(n/largest))+'px');
+        point.style.setProperty('--all',(links[i].length/largest*85)+'%');
+        point.style.setProperty('--hit',(n/largest*85)+'%');
+      }
+      row.disabled = !n;
+      row.setAttribute('aria-pressed',String(!!n && i===chosen));
+      row.firstElementChild.textContent = groups[i].dataset.g + ' / ' +
+        (matrix.dataset.mode === 'share' ? Math.round(100*ratio)+'%' : String(n).padStart(2,'0'));
+      row.style.setProperty('--bar', (46*n/largest)+'%');
+      row.style.setProperty('--unit', (100/Math.max(n,1))+'%');
+      row.style.setProperty('--disc', (65*Math.sqrt(n/largest))+'px');
+      row.style.setProperty('--portion', (100*ratio)+'%');
+    });
+    const selection = visible[chosen];
+    const share = count ? selection.length/count*100 : 0;
+    byId('groupName').textContent = count ? groups[chosen].dataset.g : 'No matches';
+    byId('fraction').textContent = selection.length+' / '+count;
+    byId('percent').textContent = Math.round(share)+'%';
+    byId('percent').parentElement.style.setProperty('--share', share+'%');
+    byId('jump').hidden = !count;
+    byId('jump').href = '#'+groups[chosen].id;
+    byId('resultCount').textContent = String(selection.length);
+    const list = byId('shortcuts');
+    list.replaceChildren();
+    for (const card of selection) {
+      const a = document.createElement('a');
+      a.href = card.href;
+      a.textContent = card.querySelector('b').textContent;
+      const arrow = document.createElement('span');
+      arrow.textContent = '↗';
+      arrow.setAttribute('aria-hidden','true');
+      a.append(arrow);
+      list.append(a);
+    }
+    list.scrollTop = 0;
+    reveal(list);
+    reveal(byId('percent').parentElement);
+  }
+  byId('q').addEventListener('input',render);
+  render();
+  panel.hidden = false;
+  document.querySelector('.orbit-stack').hidden = false;
+  document.querySelector('.detail-stack').hidden = false;
 })();
 </script></body></html>
