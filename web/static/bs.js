@@ -146,8 +146,13 @@
   halo.innerHTML='<svg viewBox="-128 -128 256 256" aria-hidden="true"><circle r="95"/>'+
     Array.from({length:8},(_,i)=>'<g transform="rotate('+45*i+')"><circle cy="-95" r="28"/></g>').join("")+'</svg>';
   halo.onclick=()=>pal?.classList.contains("open")?close():open();
+  halo.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
   function install(){
     document.body.append(halo);
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      halo.querySelector("svg").animate([{transform:"scale(.3)"},{transform:"scale(1)"}],{duration:540,easing:"ease-out"});
+      halo.querySelectorAll("g circle").forEach((node,i)=>node.animate([{transform:"scale(0)"},{transform:"scale(1)"},{transform:"scale(.38)"}],{duration:900,delay:260+i*58,fill:"backwards"}));
+    }
     const head=document.querySelector("main h1:not(.wordmark):not(.sr-only)");
     const row=TOOLS.find(t=>t[2]===location.pathname);
     if(head&&row&&!location.pathname.startsWith("/static/")){

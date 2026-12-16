@@ -430,3 +430,21 @@ body.home .catalog .hero{background:radial-gradient(ellipse at 50% 65%,#272729,#
 @media(max-width:760px){#sky-dive{grid-template-columns:1fr}#sky-dive .relief{padding:10px}}
 @media(prefers-reduced-motion:no-preference){#sky-dive path{transition:opacity .4s}#sky-dive path[opacity="1"]{animation:bs-route 3s linear infinite}@keyframes bs-route{to{stroke-dashoffset:-90}}main .mods a.card{transition:background .22s,border-color .22s}main .table-wrap{animation:bs-in .3s ease-out}}
 #sky-dive[hidden]{display:none}
+
+main[data-board]{--point:#ff6c51;--paper:#efefec;--panel:#19191a}
+main[data-board] .hero:not(#hero){border:0;background:transparent;padding-inline:0}
+main[data-board] .hero p{font:400 clamp(15px,1.3vw,19px)/1.44 Inter,Arial,sans-serif;letter-spacing:-.02em;max-width:54ch}
+main[data-board] figure.th{background:#09090a;border:1px solid #282829;border-radius:4px}
+main[data-board] figure.th canvas{filter:grayscale(1) contrast(1.13)}
+main[data-board] figure.th figcaption{font:11px/1.45 var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+main[data-board] figure.th figcaption span:first-child:before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--point)}
+main[data-board=atlas] .leaflet-control-zoom a{background:#151516;color:white;border:1px solid #404040}
+main[data-board=atlas] .leaflet-popup-content-wrapper,main[data-board=atlas] .leaflet-popup-tip{background:#19191a;color:#ededed}
+main[data-board=ledger] table{font-variant-numeric:tabular-nums}
+main[data-board=ledger] td.bs-numeric{background-image:linear-gradient(90deg,#ababab var(--extent),#333 var(--extent))}
+main[data-board=ledger] tr:hover td:first-child{box-shadow:inset 2px 0 var(--point)}
+main[data-board=trace] .card{border-top:1px solid #363638}
+main[data-board=check] form:not(.big-search){border-top:1px solid #363638}
+main[data-board] button.primary{background:var(--paper);color:#101010;border:1px solid transparent}
+main[data-board] :focus-visible{outline:2px solid var(--point);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){main[data-board] figure.th{animation:bs-in .55s ease-out}main[data-board] button.primary{transition:background .22s}main[data-board] button.primary:hover{background:#ff8268}}
