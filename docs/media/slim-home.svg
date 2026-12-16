@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1360" height="755" viewBox="0 0 1360 755" role="img" aria-label="Black Star tool catalogue design preview">
+
 <style>
 text{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;fill:#d7d7d7;font-weight:400}
 @media(prefers-reduced-motion:no-preference){
@@ -6,15 +7,16 @@ text{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;fill:#d7d7d
 @keyframes pop{from{transform:scale(.1)}to{transform:scale(1)}}
 @keyframes trace{from{stroke-dashoffset:480}to{stroke-dashoffset:0}}
 @keyframes rise{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+@keyframes east{0%{transform:translate(113.28px,24.56px)}6.25%{transform:translate(113.67px,25.82px)}12.5%{transform:translate(114.48px,29.38px)}18.75%{transform:translate(114.84px,34.54px)}25%{transform:translate(113.88px,40.36px)}31.25%{transform:translate(111.35px,45.84px)}37.5%{transform:translate(107.92px,50.18px)}43.75%{transform:translate(104.96px,52.92px)}50%{transform:translate(103.79px,53.84px)}56.25%{transform:translate(104.96px,52.92px)}62.5%{transform:translate(107.92px,50.18px)}68.75%{transform:translate(111.35px,45.84px)}75%{transform:translate(113.88px,40.36px)}81.25%{transform:translate(114.84px,34.54px)}87.5%{transform:translate(114.48px,29.38px)}93.75%{transform:translate(113.67px,25.82px)}100%{transform:translate(113.28px,24.56px)}}
+@keyframes west{0%{transform:translate(-113.28px,-24.56px)}6.25%{transform:translate(-113.67px,-25.82px)}12.5%{transform:translate(-114.48px,-29.38px)}18.75%{transform:translate(-114.84px,-34.54px)}25%{transform:translate(-113.88px,-40.36px)}31.25%{transform:translate(-111.35px,-45.84px)}37.5%{transform:translate(-107.92px,-50.18px)}43.75%{transform:translate(-104.96px,-52.92px)}50%{transform:translate(-103.79px,-53.84px)}56.25%{transform:translate(-104.96px,-52.92px)}62.5%{transform:translate(-107.92px,-50.18px)}68.75%{transform:translate(-111.35px,-45.84px)}75%{transform:translate(-113.88px,-40.36px)}81.25%{transform:translate(-114.84px,-34.54px)}87.5%{transform:translate(-114.48px,-29.38px)}93.75%{transform:translate(-113.67px,-25.82px)}100%{transform:translate(-113.28px,-24.56px)}}
+@keyframes orbit{0%{transform:scaleX(1.0013)}6.25%{transform:scaleX(1.0114)}12.5%{transform:scaleX(1.0403)}18.75%{transform:scaleX(1.0835)}25%{transform:scaleX(1.1345)}31.25%{transform:scaleX(1.1855)}37.5%{transform:scaleX(1.2288)}43.75%{transform:scaleX(1.2576)}50%{transform:scaleX(1.2678)}56.25%{transform:scaleX(1.2576)}62.5%{transform:scaleX(1.2288)}68.75%{transform:scaleX(1.1855)}75%{transform:scaleX(1.1345)}81.25%{transform:scaleX(1.0835)}87.5%{transform:scaleX(1.0403)}93.75%{transform:scaleX(1.0114)}100%{transform:scaleX(1.0013)}}
+.east{animation:east 3.2s linear infinite}.west{animation:west 3.2s linear infinite}.orbit{animation:orbit 3.2s linear infinite}
 .grow,.pop,.rise{animation:grow .9s cubic-bezier(.15,.7,.2,1) both}.pop{animation-name:pop}.rise{animation-name:rise}
 .arc{animation:trace 1.4s ease-out both}
 }
-@media (prefers-reduced-motion:no-preference){@keyframes bs-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.bs-orbit{transform-origin:0 0;animation:bs-spin 12s linear infinite}}
 </style>
 <rect x="0" y="0" width="1360" height="812" fill="#0d0d0d" rx="0"/>
 <text x="26" y="37" font-size="13" style="fill:#ddd" text-anchor="start">Tools&#160;&#160;&#160;&#160;&#160;Link Check&#160;&#160;&#160;&#160;&#160;Scam Radar&#160;&#160;&#160;&#160;&#160;Real Company</text>
-<g transform="translate(680 32) scale(.162)"><g transform="rotate(-21.77)"><g class="bs-orbit"><ellipse rx="120" ry="73.6" fill="none" stroke="#a2a3a5" stroke-width="4"/><g fill="#fafafa"><circle cx="120" cy="0" r="7"/><circle cx="-120" cy="0" r="7"/></g></g></g>
-<path transform="scale(.4845)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/></g>
 <text x="1194" y="37" font-size="12" style="fill:#ddd" text-anchor="start">Find a tool&#160;&#160;&#160;/</text>
 <path d="M0 64 L1360 64" stroke="#414141"/>
 <rect x="12" y="75" width="354" height="405" fill="#1b1b1b" rx="7"/>
@@ -24,7 +26,9 @@ text{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;fill:#d7d7d
 <rect x="716" y="489" width="288" height="200" fill="#1b1b1b" rx="7"/>
 <rect x="1011" y="75" width="337" height="320" fill="#1b1b1b" rx="7"/>
 <rect x="1011" y="402" width="337" height="287" fill="#1b1b1b" rx="7"/>
-<g transform="translate(189 248) scale(.834)"><g transform="rotate(-21.77)"><g class="bs-orbit"><ellipse rx="120" ry="73.6" fill="none" stroke="#76787c" stroke-width="1"/><g fill="#fafafa"><circle cx="120" cy="0" r="2.55"/><circle cx="-120" cy="0" r="2.55"/></g></g></g></g>
+<g transform="translate(189 248) scale(.834)"><g transform="rotate(-21.77)"><g class="orbit"><path fill="none" stroke="#51565d" d="M109.08 30.68 A120 73.6 0 0 1 -118.96 9.66"/><path fill="none" stroke="#51565d" d="M-109.08 -30.68 A120 73.6 0 0 1 118.96 -9.66"/></g>
+<circle fill="#fafafa" class="east" transform="translate(113 24.5)" r="2.55"/>
+<circle fill="#fafafa" class="west" transform="translate(-113 -24.5)" r="2.55"/></g></g>
 <path transform="translate(189 248) scale(0.404)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
 <text x="189" y="408" font-size="23" style="fill:#ddd" text-anchor="middle">BLACK STAR</text>
 <text x="189" y="431" font-size="11" style="fill:#aaa" text-anchor="middle">Public records and accountability tools</text>
