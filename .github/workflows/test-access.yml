@@ -1,0 +1,26 @@
+name: Test request page
+on:
+  push:
+    branches: [codex/access-page]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test software and email forms
+        env:
+          SITE: https://blackstar-access.mateokozi144.workers.dev
+        run: |
+          set -eu
+          curl -fsS "$SITE/" | grep -q 'Get the Windows download'
+          post(){ curl -fsS -H "Origin: $SITE" -d "email=blackstar-smoke%40example.invalid&$1" "$SITE/blackstar-access/$2"; }
+          post request=yes submit > download
+          grep -q 'BlackStar-Windows-x64.zip' download
+          ! grep -q 'You signed up' download
+          post updates=yes submit > updates
+          grep -q 'You signed up' updates
+          ! grep -q 'BlackStar-Windows-x64.zip' updates
+          post updates=yes submit > repeat
+          grep -q 'You signed up' repeat
+          test "$(curl -s -o /dev/null -w '%{http_code}' -d 'email=invalid' -H "Origin: $SITE" "$SITE/blackstar-access/submit")" = 400
+          test "$(curl -s -o /dev/null -w '%{http_code}' -d 'email=invalid' -H 'Origin: https://example.org' "$SITE/blackstar-access/submit")" = 403
