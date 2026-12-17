@@ -61,7 +61,20 @@ log "user and folders"
 id suite >/dev/null 2>&1 || useradd --system --home "$BASE" --shell /usr/sbin/nologin suite
 install -d -o suite -g suite -m 750 "$BASE" "$BASE/data" "$BASE/data/archive"
 install -d -m 755 "$APP"
+# Keep private data excluded. Check every required table before changing the app.
+public_tables=(
+  engines/mirrorgap/data/chp.json
+  engines/profitshift/data/cit_rates.json
+  engines/profitshift/data/lists.json
+)
+for table in "${public_tables[@]}"; do
+  [ -s "$SRC/$table" ] && [ ! -L "$SRC/$table" ] || { echo "Missing public table: $table" >&2; exit 1; }
+  "$PY" -m json.tool "$SRC/$table" >/dev/null || exit 1
+done
 rsync -a --delete --exclude '.git' --exclude 'data/' --exclude '__pycache__' --exclude '.env' --exclude '.pytest_cache' "$SRC/" "$APP/"
+for table in "${public_tables[@]}"; do
+  install -D -m 0640 -o root -g suite "$SRC/$table" "$APP/$table"
+done
 chown -R root:suite "$APP" && chmod -R g+rX,o-rwx "$APP"
 
 # ---------- .env (created once; never printed) ----------

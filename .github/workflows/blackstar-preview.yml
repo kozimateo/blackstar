@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install -r requirements-dev.txt playwright
-      - run: python -m pytest -q --continue-on-collection-errors
+      - run: python -m pytest -q -rs --continue-on-collection-errors
       - if: always()
         run: |
           python -m playwright install chromium
