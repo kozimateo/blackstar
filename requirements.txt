@@ -29,3 +29,4 @@ opencv-python-headless>=4.10
 onnxruntime>=1.18
 sgp4>=2.23
 shap>=0.46
+Pillow>=11.3
