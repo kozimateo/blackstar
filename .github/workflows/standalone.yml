@@ -1,0 +1,16 @@
+name: Check individual tools
+on:
+  push:
+    branches: [codex/standalone-tools]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          git ls-files | grep -E '^(.github/workflows|products/shield|products/property|engines/(linkcheck|scamradar|moneyfinder|company|plot|rental|property)|core/|tests/test_(rental|plot|money|company|link|scam))' | sed 's/^/LEAF /'
+          git grep -nE 'api/(rental|plots)' -- '*.py' | head -20
