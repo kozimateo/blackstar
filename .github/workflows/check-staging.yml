@@ -1,0 +1,16 @@
+name: Check encrypted staging pages
+on:
+  push:
+    branches: [codex/slim-star-1009a66]
+    paths: ['tests/verify_staging.py']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python tests/verify_staging.py
