@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/media/black-star-cover.svg" width="100%" alt="Black Star — 31 open-source investigation tools"></p>
+<p align="center"><img src="docs/media/start-page.webp" width="100%" alt="Black Star start page with the animated star, catalogue charts and Halo"></p>
 
 <p align="center"><a href="https://opblackstar.xyz">Open Black Star ↗</a> · <a href="#the-toolkit">Tool gallery</a> · <a href="#individual-projects">Individual projects</a> · <a href="#methodology-and-safeguards">Methods</a> · <a href="#run-locally">Self-host</a></p>
 
