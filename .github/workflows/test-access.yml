@@ -1,4 +1,4 @@
-name: Check live Black Star logo
+name: Check README and Windows release
 on:
   push:
     branches: [codex/access-page]
@@ -12,30 +12,16 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          curl -fsS https://opblackstar.xyz/blackstar-access/hero.js | cmp - web/static/bs-hero.js
-          pip install playwright -q
-          python -m playwright install chromium
           python - <<'PY'
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as pw:
-              browser=pw.chromium.launch()
-              for host,width in [('opblackstar.xyz',1280),('www.opblackstar.xyz',390)]:
-                  page=browser.new_page(viewport=dict(width=width,height=850))
-                  page.goto('https://'+host)
-                  el=page.locator('#hero.ready #sky')
-                  el.wait_for(timeout=10000)
-                  assert page.locator('form input[type=email]').is_visible()
-                  assert not page.locator('svg.mesh').count()
-                  a=el.evaluate('e=>e.toDataURL()')
-                  el.click()
-                  page.wait_for_timeout(650)
-                  assert el.evaluate('e=>e.toDataURL()')!=a
-                  box=el.bounding_box()
-                  page.mouse.move(box['x']+60,box['y']+70)
-                  page.mouse.down()
-                  page.mouse.move(box['x']+100,box['y']+100)
-                  assert el.evaluate("e=>e.classList.contains('grab')")
-                  page.mouse.up()
-                  page.close()
-              browser.close()
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          import re
+          ET.parse('docs/media/windows-preview.svg')
+          for p in re.findall(r'\]\(([^)]+)\)',Path('README.md').read_text()):
+              if not p.startswith(('http','#')):
+                  assert Path(p.split('#')[0]).exists(),p
           PY
+          curl -fsSL https://github.com/kozimateo/blackstar/releases/download/windows-preview-2/SHA256SUMS.txt -o /tmp/checksum
+          grep -q BlackStar-Windows-x64.zip /tmp/checksum
+          curl -fsIL https://github.com/kozimateo/blackstar/releases/download/windows-preview-2/BlackStar-Windows-x64.zip > /dev/null
+          curl -fsS https://opblackstar.xyz/ | grep -q 'Get the Windows download'
