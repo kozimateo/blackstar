@@ -1,0 +1,18 @@
+BLACK STAR   /   Windows x64
+
+Extract the entire ZIP to a short path such as C:\BlackStar. Open BlackStar.exe.
+Keep the runtime and application directories together. Windows 10 or 11 x64
+with Microsoft Edge WebView2 Runtime is required. No system Python is needed.
+
+Click Halo at the bottom right or press Ctrl K to choose a tool. Select Sky Dive
+to browse categories. Voice depends on browser support and may use online services.
+
+The desktop window runs the bundled website on a random loopback port.
+Closing it stops the local service. Data lives under %LOCALAPPDATA%\Black Star.
+Public data lookups and map tiles need internet access. No private API keys,
+production database, background workers or scheduled feed imports are included.
+Some features require configured providers, data imports or additional models.
+The software is unsigned. Verify the SHA256 checksum before use.
+
+Black Star source and AGPL license are included. Third-party components
+retain their respective licenses in runtime and package metadata.

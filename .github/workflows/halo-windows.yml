@@ -1,0 +1,74 @@
+name: Black Star Windows
+on:
+  push:
+    branches: [codex/halo-windows]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble portable runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          git archive --format=zip -o app.zip HEAD core web products engines desktop cli.py requirements.txt LICENSE
+          if ($LASTEXITCODE) {throw 'archive failed'}
+          Expand-Archive app.zip BlackStar
+          Copy-Item desktop/START-HERE.txt BlackStar
+          $py = python -c "import sys;print(sys.base_prefix)"
+          $rt = 'BlackStar/runtime'
+          New-Item -ItemType Directory $rt
+          Copy-Item "$py/python.exe","$py/*.dll","$py/LICENSE.txt" $rt
+          Copy-Item "$py/DLLs" $rt -Recurse
+          robocopy "$py/Lib" "$rt/Lib" /E /XD site-packages __pycache__ test idlelib ensurepip /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) {throw 'runtime copy failed'}
+          python -m pip install --no-compile --prefer-binary --target "$rt/Lib/site-packages" -r requirements.txt "pywebview>=5,<7" "setuptools<81"
+          if ($LASTEXITCODE) {throw 'dependency install failed'}
+          python -m pip freeze --path "$rt/Lib/site-packages" > BlackStar/versions.txt
+          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /target:winexe /platform:x64 /out:BlackStar/BlackStar.exe /reference:System.Windows.Forms.dll desktop/Launcher.cs
+          if ($LASTEXITCODE) {throw 'launcher failed'}
+      - name: Test full Windows desktop and 31 tools
+        shell: pwsh
+        working-directory: BlackStar
+        run: |
+          ./runtime/python.exe -I -B -X utf8 desktop/start.py --test
+          if ($LASTEXITCODE) {throw 'desktop failed'}
+          $app=Start-Process ./BlackStar.exe -ArgumentList '--test' -PassThru -Wait
+          if ($app.ExitCode) {throw 'launcher failed'}
+      - name: Compress verified application
+        run: |
+          7z a -tzip -mx=3 BlackStar-Windows-x64.zip BlackStar
+          if ($LASTEXITCODE) {throw 'zip failed'}
+          7z t BlackStar-Windows-x64.zip
+          if ($LASTEXITCODE) {throw 'checksum failed'}
+          ((Get-FileHash BlackStar-Windows-x64.zip).Hash.ToLower() + '  BlackStar-Windows-x64.zip') | Set-Content -Encoding ascii SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlackStar-Windows
+          path: |
+            BlackStar-Windows-x64.zip
+            SHA256SUMS.txt
+          compression-level: 0
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BlackStar-Windows
+      - name: Publish Windows preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create windows-preview-1 BlackStar-Windows-x64.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Black Star for Windows · Preview 1" --notes "Portable Windows x64 suite with 31 tool interfaces, Sky Dive and Halo 11. Extract the full ZIP and launch BlackStar.exe. Requires Edge WebView2. Unsigned preview. Live lookups need internet and some tools require external data, services or models."
