@@ -11,7 +11,15 @@ with sync_playwright() as pw:
         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
         errors = []
         page.on("pageerror", lambda e: errors.append((page.url, str(e)[:200])))
+        page.add_init_script("""window.SpeechRecognition = class {
+            start(){setTimeout(()=>{this.onresult({results:[[{transcript:'Sky Dive'}]]});this.onend()},25)}
+            abort(){}
+        }""")
         assert page.goto(base).ok
+        page.locator("#bs-halo").click()
+        page.locator(".halo-actions button").first.click()
+        page.locator(".bs-pal").wait_for(state="hidden")
+        assert page.locator("#sky-dive button").first.evaluate("b=>b===document.activeElement")
         page.locator("#bs-halo").click()
         page.locator(".halo-actions a").click()
         assert not page.locator(".bs-pal").is_visible()

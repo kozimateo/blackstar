@@ -208,6 +208,19 @@
   body .leaflet-tooltip{background:#0d0e10eb;color:white;border:1px solid #ffffff36;border-left:3px solid #ff7046;font:11px monospace}
   @media(max-width:680px){body.home .catalog{padding:8px}body #bs-halo{right:10px;bottom:12px}}
   `;
+  if(location.pathname==="/tools/road-radar"){
+    skin.textContent+=`
+      body{background:#071510}
+      main[data-board]{--point:#c8ff90;--paper:#c8ff90}
+      main[data-board] h1{color:#e4faea}
+      main[data-board] .bs-section:before{content:"";display:inline-block;width:38px;height:12px;transform:skewX(-28deg);margin-right:12px;background:repeating-linear-gradient(90deg,#c8ff90 0 3px,transparent 3px 6px)}
+      main[data-board] .live-wrap{border:1px solid #42725f;border-radius:12px;background:radial-gradient(ellipse,#163a30,#06120d)}
+      main[data-board]>.ctl{background:#112a21;border:1px solid #244c3c;border-radius:10px;padding:16px;gap:12px}
+      main[data-board] #status{font:12px/1.6 "IBM Plex Mono",monospace;color:#c3e6cf;border-left:2px solid #a8e984;padding:6px 12px}
+      main[data-board] .ctl input{background:#091c15;border-color:#487861;color:#e3fae9}
+      main[data-board] button.primary:hover{background:#eaffcf}
+    `;
+  }
   document.head.append(skin);
   halo.title="Halo · Drag to move, press to explore";
   halo.setAttribute("aria-label",halo.title);
