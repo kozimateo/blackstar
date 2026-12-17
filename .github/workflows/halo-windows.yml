@@ -21,7 +21,7 @@ jobs:
           $ErrorActionPreference='Stop'
           git archive --format=zip -o app.zip HEAD core web products engines detectors ingest migrations alembic.ini desktop cli.py requirements.txt LICENSE
           if ($LASTEXITCODE) {throw 'archive failed'}
-          Expand-Archive app.zip BlackStar
+          7z x app.zip -oBlackStar -bso0
           Copy-Item desktop/START-HERE.txt BlackStar
           $py = python -c "import sys;print(sys.base_prefix)"
           $rt = 'BlackStar/runtime'
@@ -33,7 +33,7 @@ jobs:
           python -m pip install --no-compile --prefer-binary --target "$rt/Lib/site-packages" -r requirements.txt "pywebview>=5,<7" "setuptools<81"
           if ($LASTEXITCODE) {throw 'dependency install failed'}
           python -m pip freeze --path "$rt/Lib/site-packages" > BlackStar/versions.txt
-          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /target:winexe /platform:x64 /out:BlackStar/BlackStar.exe /reference:System.Windows.Forms.dll desktop/Launcher.cs
+          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /target:winexe /platform:x64 /out:BlackStar\BlackStar.exe /reference:System.Windows.Forms.dll desktop\Launcher.cs
           if ($LASTEXITCODE) {throw 'launcher failed'}
       - name: Test full Windows desktop and 31 tools
         shell: pwsh
