@@ -45,15 +45,23 @@ PAGES = {
 }
 
 
-def verify(route):
-    with urlopen(ORIGIN + route, timeout=30) as response:
-        data = response.read()
-        if response.status != 200 or sha256(data).hexdigest()[:32] != PAGES[route]:
-            raise RuntimeError(f"Unexpected preview content for {route}")
-        assert b"AES-GCM" in data and b"bs-preview" in data
-        assert "noindex" in response.headers.get("X-Robots-Tag", "")
-        print("Verified", route)
+from playwright.sync_api import sync_playwright
 
-
-with ThreadPoolExecutor(max_workers=4) as pool:
-    list(pool.map(verify, PAGES))
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    page = browser.new_page()
+    response = page.goto(ORIGIN + "/", wait_until="domcontentloaded")
+    print(response.status, page.title(), page.locator("body").inner_text()[:250])
+    print("Server", response.headers.get("server"), response.headers.get("cf-mitigated"))
+    assert response.status == 200
+    assert "original private preview link" in page.locator("body").inner_text()
+    for route, expected in PAGES.items():
+        result = page.evaluate("""async path=>{
+          const res=await fetch(path);
+          const data=await res.arrayBuffer();
+          const hash=await crypto.subtle.digest("SHA-256",data);
+          return [res.status, Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("").slice(0,32),res.headers.get("x-robots-tag")];
+        }""", route)
+        print(route, result)
+        assert result[0]==200 and result[1]==expected and "noindex" in (result[2] or "")
+    browser.close()
