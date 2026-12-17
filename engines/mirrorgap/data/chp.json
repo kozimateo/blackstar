@@ -1,0 +1,256 @@
+{
+  "source": "https://www.gov.uk/government/publications/russia-sanctions-common-high-priority-items-list/russia-sanctions-common-high-priority-items-list",
+  "attribution": "UK Crown copyright, Open Government Licence v3.0. Short labels by Black Star.",
+  "items": [
+    {
+      "tier": "1",
+      "hs6": "854231",
+      "label": "Processor IC"
+    },
+    {
+      "tier": "1",
+      "hs6": "854232",
+      "label": "Memory IC"
+    },
+    {
+      "tier": "1",
+      "hs6": "854233",
+      "label": "Amplifier IC"
+    },
+    {
+      "tier": "1",
+      "hs6": "854239",
+      "label": "Other IC"
+    },
+    {
+      "tier": "2",
+      "hs6": "851762",
+      "label": "Data networking equipment"
+    },
+    {
+      "tier": "2",
+      "hs6": "852691",
+      "label": "Radio navigation"
+    },
+    {
+      "tier": "2",
+      "hs6": "853221",
+      "label": "Tantalum capacitors"
+    },
+    {
+      "tier": "2",
+      "hs6": "853224",
+      "label": "Multilayer ceramic capacitors"
+    },
+    {
+      "tier": "2",
+      "hs6": "854800",
+      "label": "Electrical component parts"
+    },
+    {
+      "tier": "3A",
+      "hs6": "847150",
+      "label": "Processing units"
+    },
+    {
+      "tier": "3A",
+      "hs6": "850440",
+      "label": "Power converters"
+    },
+    {
+      "tier": "3A",
+      "hs6": "851769",
+      "label": "Telecom apparatus"
+    },
+    {
+      "tier": "3A",
+      "hs6": "852589",
+      "label": "Digital cameras"
+    },
+    {
+      "tier": "3A",
+      "hs6": "852910",
+      "label": "Antennas"
+    },
+    {
+      "tier": "3A",
+      "hs6": "852990",
+      "label": "Communication equipment parts"
+    },
+    {
+      "tier": "3A",
+      "hs6": "853669",
+      "label": "Plugs and sockets"
+    },
+    {
+      "tier": "3A",
+      "hs6": "853690",
+      "label": "Circuit connectors"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854110",
+      "label": "Diodes"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854121",
+      "label": "Low-power transistors"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854129",
+      "label": "Other transistors"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854130",
+      "label": "Thyristors"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854149",
+      "label": "Photosensitive components"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854151",
+      "label": "Semiconductor transducers"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854159",
+      "label": "Other semiconductors"
+    },
+    {
+      "tier": "3A",
+      "hs6": "854160",
+      "label": "Piezoelectric crystals"
+    },
+    {
+      "tier": "3B",
+      "hs6": "848210",
+      "label": "Ball bearings"
+    },
+    {
+      "tier": "3B",
+      "hs6": "848220",
+      "label": "Taper roller bearings"
+    },
+    {
+      "tier": "3B",
+      "hs6": "848230",
+      "label": "Spherical bearings"
+    },
+    {
+      "tier": "3B",
+      "hs6": "848250",
+      "label": "Cylindrical bearings"
+    },
+    {
+      "tier": "3B",
+      "hs6": "880730",
+      "label": "Aircraft parts"
+    },
+    {
+      "tier": "3B",
+      "hs6": "901310",
+      "label": "Optical sights"
+    },
+    {
+      "tier": "3B",
+      "hs6": "901380",
+      "label": "Optical devices"
+    },
+    {
+      "tier": "3B",
+      "hs6": "901420",
+      "label": "Flight navigation instruments"
+    },
+    {
+      "tier": "3B",
+      "hs6": "901480",
+      "label": "Navigation equipment"
+    },
+    {
+      "tier": "4A",
+      "hs6": "847180",
+      "label": "Computer peripherals"
+    },
+    {
+      "tier": "4A",
+      "hs6": "848610",
+      "label": "Wafer processing machines"
+    },
+    {
+      "tier": "4A",
+      "hs6": "848620",
+      "label": "Semiconductor fabrication equipment"
+    },
+    {
+      "tier": "4A",
+      "hs6": "848640",
+      "label": "Chip assembly equipment"
+    },
+    {
+      "tier": "4A",
+      "hs6": "853400",
+      "label": "Circuit boards"
+    },
+    {
+      "tier": "4A",
+      "hs6": "854320",
+      "label": "Signal generators"
+    },
+    {
+      "tier": "4A",
+      "hs6": "902750",
+      "label": "Optical analysis instruments"
+    },
+    {
+      "tier": "4A",
+      "hs6": "903020",
+      "label": "Oscilloscopes"
+    },
+    {
+      "tier": "4A",
+      "hs6": "903032",
+      "label": "Recording multimeters"
+    },
+    {
+      "tier": "4A",
+      "hs6": "903039",
+      "label": "Electrical measurement devices"
+    },
+    {
+      "tier": "4A",
+      "hs6": "903082",
+      "label": "Semiconductor test instruments"
+    },
+    {
+      "tier": "4B",
+      "hs6": "845710",
+      "label": "Machining centres"
+    },
+    {
+      "tier": "4B",
+      "hs6": "845811",
+      "label": "CNC horizontal lathes"
+    },
+    {
+      "tier": "4B",
+      "hs6": "845891",
+      "label": "Other CNC lathes"
+    },
+    {
+      "tier": "4B",
+      "hs6": "845961",
+      "label": "CNC milling machines"
+    },
+    {
+      "tier": "4B",
+      "hs6": "846693",
+      "label": "Machine tool parts"
+    }
+  ]
+}

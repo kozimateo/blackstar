@@ -1,0 +1,40 @@
+{
+  "zero_or_near_zero_cit": {
+    "source": "https://taxfoundation.org/data/all/global/corporate-tax-rates-by-country-2025/",
+    "iso3": [
+      "AIA",
+      "BHS",
+      "BHR",
+      "BLZ",
+      "BMU",
+      "VGB",
+      "CYM",
+      "GGY",
+      "IMN",
+      "JEY",
+      "BLM",
+      "TKL",
+      "TCA",
+      "VUT",
+      "WLF"
+    ]
+  },
+  "eu_non_cooperative": {
+    "source": "https://www.consilium.europa.eu/en/policies/eu-list-of-non-cooperative-jurisdictions/",
+    "as_of": "2026-10-09",
+    "iso3": [
+      "ASM",
+      "AIA",
+      "GUM",
+      "PLW",
+      "RUS",
+      "TCA",
+      "VIR",
+      "VUT"
+    ]
+  },
+  "conduit_low_effective": {
+    "iso3": [],
+    "coverage": "Unverified historical list unavailable. No additional classifications."
+  }
+}

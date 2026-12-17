@@ -13,3 +13,18 @@ __pycache__/
 .pytest_cache/
 *.pyc
 node_modules/
+
+# Version only curated public reference tables and synthetic regression inputs.
+!engines/mirrorgap/data/
+engines/mirrorgap/data/*
+!engines/mirrorgap/data/chp.json
+!engines/profitshift/data/
+engines/profitshift/data/*
+!engines/profitshift/data/lists.json
+!engines/profitshift/data/cit_rates.json
+!tests/data/
+tests/data/*
+!tests/data/scam_samples.json
+!tests/data/companies/
+tests/data/companies/*
+!tests/data/companies/synthetic.json

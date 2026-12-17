@@ -1,0 +1,152 @@
+[
+  {
+    "text": "DHL delivery attempt failed. Parcel held for customs fee.",
+    "lang": "EN",
+    "type": "parcel"
+  },
+  {
+    "text": "Bank warning. Your card has been blocked after suspicious activity.",
+    "lang": "EN",
+    "type": "bank"
+  },
+  {
+    "text": "IRS penalty notice for an unpaid toll.",
+    "lang": "EN",
+    "type": "government"
+  },
+  {
+    "text": "Congratulations, you won a gift card in the lottery.",
+    "lang": "EN",
+    "type": "prize"
+  },
+  {
+    "text": "Guaranteed returns on a crypto investment, 40% per week.",
+    "lang": "EN",
+    "type": "investment"
+  },
+  {
+    "text": "Recruiter job offer for part-time work from home.",
+    "lang": "EN",
+    "type": "job"
+  },
+  {
+    "text": "Το δέμα σας χρειάζεται τελωνειακή πληρωμή. Κουριερ DHL.",
+    "lang": "EL",
+    "type": "parcel"
+  },
+  {
+    "text": "Η κάρτα της τράπεζας κλειδώθηκε λόγω ύποπτης συναλλαγής.",
+    "lang": "EL",
+    "type": "bank"
+  },
+  {
+    "text": "ΑΑΔΕ πρόστιμο για απλήρωτα διόδια.",
+    "lang": "EL",
+    "type": "government"
+  },
+  {
+    "text": "Συγχαρητήρια, κερδίσατε δωροκάρτα στην κλήρωση.",
+    "lang": "EL",
+    "type": "prize"
+  },
+  {
+    "text": "Επένδυση με εγγυημένη απόδοση σε κρυπτονομίσματα.",
+    "lang": "EL",
+    "type": "investment"
+  },
+  {
+    "text": "Θέση εργασίας για μερική απασχόληση. Εργασία από το σπίτι.",
+    "lang": "EL",
+    "type": "job"
+  },
+  {
+    "text": "Correos retiene un paquete en aduana.",
+    "lang": "ES",
+    "type": "parcel"
+  },
+  {
+    "text": "Banco. Su cuenta ha sido bloqueada por un movimiento sospechoso.",
+    "lang": "ES",
+    "type": "bank"
+  },
+  {
+    "text": "Hacienda notifica una multa de la agencia tributaria.",
+    "lang": "ES",
+    "type": "government"
+  },
+  {
+    "text": "Felicidades, has ganado un premio en el sorteo.",
+    "lang": "ES",
+    "type": "prize"
+  },
+  {
+    "text": "Inversión con rentabilidad garantizada de 50% al mes.",
+    "lang": "ES",
+    "type": "investment"
+  },
+  {
+    "text": "Oferta de trabajo de media jornada, trabajo desde casa.",
+    "lang": "ES",
+    "type": "job"
+  },
+  {
+    "text": "La Poste bloque un colis en douane avant livraison.",
+    "lang": "FR",
+    "type": "parcel"
+  },
+  {
+    "text": "Banque. Votre compte a été suspendu pour une opération suspecte.",
+    "lang": "FR",
+    "type": "bank"
+  },
+  {
+    "text": "Amende ANTAI, remboursement des impôts suspendu.",
+    "lang": "FR",
+    "type": "government"
+  },
+  {
+    "text": "Félicitations, vous avez gagné un cadeau au tirage.",
+    "lang": "FR",
+    "type": "prize"
+  },
+  {
+    "text": "Investissement crypto avec rendement garanti de 30% par mois.",
+    "lang": "FR",
+    "type": "investment"
+  },
+  {
+    "text": "Offre d’emploi à temps partiel, travail à domicile.",
+    "lang": "FR",
+    "type": "job"
+  },
+  {
+    "text": "DHL: Ihr Paket wartet auf Zustellung. Zoll sofort bezahlen: https://parcel-demo.invalid/gebuehr",
+    "lang": "DE",
+    "type": "parcel"
+  },
+  {
+    "text": "Sparkasse: Ihr Konto wurde gesperrt. Verdächtige Überweisung.",
+    "lang": "DE",
+    "type": "bank"
+  },
+  {
+    "text": "Finanzamt meldet eine Steuererstattung.",
+    "lang": "DE",
+    "type": "government"
+  },
+  {
+    "text": "Herzlichen Glückwunsch, Sie haben gewonnen. Gutschein im Gewinnspiel.",
+    "lang": "DE",
+    "type": "prize"
+  },
+  {
+    "text": "Investieren in Krypto mit garantierter Rendite pro Monat.",
+    "lang": "DE",
+    "type": "investment"
+  },
+  {
+    "text": "Jobangebot für einen Nebenjob in Teilzeit von zu Hause.",
+    "lang": "DE",
+    "type": "job"
+  }
+]

@@ -1,5 +1,5 @@
-"""Phase 2 'done when': 20 known companies are resolved correctly (≤1 wrong merge). Offline, using SEC and GLEIF
-responses recorded by tests/live/record_companies.py on 2026-12-12."""
+"""Run the original matching thresholds on synthetic records and any available live capture."""
+import pytest
 import json
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from core.models import Entity, MatchCandidate
 from core.resolve import resolve
 from ingest import gleif, sec_edgar
 
-FX = json.loads((Path(__file__).parent / "data" / "companies" / "fixtures.json").read_text())
+DATA = Path(__file__).parent / "data" / "companies"
 # SEC name -> GLEIF fixture key that is the SAME company (truth). Others are decoys and must not merge.
 SAME = {"Apple Inc.", "MICROSOFT CORP", "Alphabet Inc.", "AMAZON COM INC", "Meta Platforms, Inc.", "Tesla, Inc.",
         "NVIDIA CORP", "JPMORGAN CHASE & CO", "JOHNSON & JOHNSON", "Walmart Inc.", "PROCTER & GAMBLE Co", "PEPSICO INC",
@@ -18,7 +18,7 @@ SAME = {"Apple Inc.", "MICROSOFT CORP", "Alphabet Inc.", "AMAZON COM INC", "Meta
 DIFFERENT = {"COCA COLA CO"}  # GLEIF fixture is The Coca-Cola Company (Australia), not the US parent
 
 
-def _load(session):
+def _load(session, FX):
     sec_t = httpx.MockTransport(lambda req: httpx.Response(200, json=FX[str(req.url).split("?")[0]]))
     sec, gl = {}, {}
     for url, j in FX.items():
@@ -32,8 +32,12 @@ def _load(session):
     return sec, gl
 
 
-def test_twenty_known_companies(session):
-    sec, gl = _load(session)
+@pytest.mark.parametrize("filename", ["synthetic.json", "fixtures.json"])
+def test_twenty_known_companies(session, filename):
+    source = DATA / filename
+    if filename == "fixtures.json" and not source.is_file():
+        pytest.skip("Original recorded SEC/GLEIF dataset unavailable")
+    sec, gl = _load(session, json.loads(source.read_text()))
     stats = resolve(session)
     cl = dict(session.query(Entity.id, Entity.cluster_id).all())
     pending = {frozenset((c.a_id, c.b_id)) for c in session.query(MatchCandidate).filter_by(status="pending")}
