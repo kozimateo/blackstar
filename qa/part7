@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Check: who can see your location?</title>
+<meta name="description" content="A 10-minute checklist for iPhone and Android: location sharing, trackers, logged-in devices and app access.">
+<link rel="stylesheet" href="suite.css"><meta name="theme-color" content="#070709">
+<style>
+  .tabs { display: flex; gap: 8px; margin: 12px 0; } .tabs button[aria-selected=true] { border-color: var(--accent); color: var(--accent); }
+  .path { font-family: var(--mono); font-size: 13px; background: var(--surface-2); padding: 2px 6px; border-radius: 0; }
+  ol.steps li { padding: 4px 0; } .item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .item input { min-height: 0; width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--accent); }
+  .item.done b { color: var(--muted); text-decoration: line-through; } .how { color: var(--muted); font-size: 13px; }
+  #count { font: 700 18px var(--mono); color: var(--accent); }
+</style></head>
+<body>
+<header class="bs-head"><a href="https://github.com/kozimateo/blackstar">Black Star</a><span>Everyday checks / 02</span></header>
+<main data-board="check"><div class="bs-code">Device settings</div><h1>Privacy Check</h1>
+  <p class="muted">Ten minutes to see who can find your location, which apps track you, and which devices are logged in to your accounts.</p>
+  <div class="card" style="border-color:var(--warn)"><b style="color:var(--warn)">If you're in danger:</b> call your local emergency number (112 in Europe, 911 in the US). Someone who shares your phone or account may notice when you stop sharing; if that could put you at risk, talk to a support service first.</div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-os="ios">iPhone</button><button role="tab" aria-selected="false" data-os="android">Android</button></div>
+  <section data-panel="ios">
+    <h2>Step 1: Safety Check (iOS 16 or newer)</h2>
+    <div class="card"><ol class="steps">
+      <li>Open <span class="path">Settings › Privacy &amp; Security › Safety Check</span>.</li>
+      <li><b>Manage Sharing &amp; Access</b>: see who you share your location, photos, notes and calendars with, and which apps have access to your location, camera, microphone and contacts. Stop anything you don't want.</li>
+      <li><b>Emergency Reset</b>: stops all sharing with people and apps at once and lets you change your Apple Account password.</li>
+    </ol><p class="faint" style="font-size:12px">Source: <a href="https://support.apple.com/guide/iphone/manage-information-sharing-with-safety-check-iph42f0b2d53/ios" rel="noopener" target="_blank">Apple iPhone User Guide</a></p></div>
+  </section>
+  <section data-panel="android" hidden>
+    <h2>Step 1: Location and account access</h2>
+    <div class="card"><ol class="steps">
+      <li>Open <span class="path">Settings › Location › App location permissions</span>. Check the apps under <i>Allowed all the time</i> and change any you don't need to <i>Only while in use</i> or <i>Not allowed</i>.</li>
+      <li>Open your Google Account <a href="https://myaccount.google.com/security-checkup" rel="noopener" target="_blank">Security Checkup</a> and review <i>Third-party access</i> and <i>Your devices</i>.</li>
+      <li>Scan for trackers: <span class="path">Settings › Safety &amp; emergency › Unknown tracker alerts › Scan now</span>.</li>
+    </ol><p class="faint" style="font-size:12px">Sources: <a href="https://support.google.com/accounts/answer/6179507" rel="noopener" target="_blank">Google Account Help</a>, <a href="https://support.google.com/android/answer/13658562" rel="noopener" target="_blank">Android Help</a>. Menu names can differ slightly by phone maker.</p></div>
+  </section>
+  <h2>Step 2: The 10-point checklist <span id="count"></span></h2>
+  <div class="card" id="list"></div>
+  <p><button id="reset" type="button">Clear my ticks</button> <span class="faint" style="font-size:12px">Ticks are saved in this browser only.</span></p>
+</main>
+<footer>Menu paths checked against Apple and Google help pages in December 2026. This page doesn't collect anything.</footer>
+<script>
+const ITEMS = [
+  ["find", "Location sharing with people", "iPhone: Find My app › People. Android: Google Maps › your picture › Location sharing. Stop sharing with anyone you don't want."],
+  ["always", "Apps allowed 'Always' location", "iPhone: Settings › Privacy & Security › Location Services. Android: Settings › Location › App location permissions."],
+  ["trackers", "Unknown AirTags and trackers", "iPhone alerts you automatically if an unknown AirTag moves with you. Android: Settings › Safety & emergency › Unknown tracker alerts › Scan now."],
+  ["devices", "Devices logged in to your account", "iPhone: Settings › your name, scroll to the device list. Google: myaccount.google.com › Security › Your devices. Remove any you don't recognise."],
+  ["2fa", "Two-factor sign-in turned on", "Apple Account and Google Account both support it. Use it on your email first: whoever controls your email can reset everything else."],
+  ["password", "Your phone passcode is private", "If someone else knows it, change it. Turn off Face/Touch ID for faces or fingers that aren't yours."],
+  ["apps", "Apps with access to camera, mic and contacts", "iPhone: Safety Check › Manage Sharing & Access. Android: Settings › Security & privacy › Privacy › Permission manager."],
+  ["exif", "Photo location data when sharing", "iPhone: when sharing, tap Options and turn off Location. Android: in the Camera app settings, turn off saving location."],
+  ["social", "Location tags on social media", "Turn off automatic location on posts and check old posts and stories that show where you live or work."],
+  ["shared", "Shared albums, calendars and notes", "Check who can see each one. Remove people you no longer want to share with."],
+];
+const $ = s => document.querySelector(s);
+const store = { get() { try { return JSON.parse(localStorage.getItem("pc_done") || "{}"); } catch (_) { return {}; } },
+                set(v) { try { localStorage.setItem("pc_done", JSON.stringify(v)); } catch (_) {} } };
+let done = store.get();
+function draw() {
+  $("#list").innerHTML = ITEMS.map(([id, t, how]) => `<label class="item ${done[id] ? "done" : ""}"><input type="checkbox" data-id="${id}" ${done[id] ? "checked" : ""}><span><b>${t}</b><br><span class="how">${how}</span></span></label>`).join("");
+  $("#count").textContent = `${Object.keys(done).length}/10`;
+}
+$("#list").addEventListener("change", e => { const id = e.target.dataset.id; if (e.target.checked) done[id] = 1; else delete done[id]; store.set(done); draw(); });
+$("#reset").addEventListener("click", () => { done = {}; store.set(done); draw(); });
+document.querySelectorAll("[role=tab]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[role=tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== b.dataset.os);
+}));
+if (/android/i.test(navigator.userAgent)) document.querySelector("[data-os=android]").click();
+draw();
+</script>
+</body></html>

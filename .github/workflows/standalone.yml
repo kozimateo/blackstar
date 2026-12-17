@@ -11,6 +11,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: |
-          git ls-files | grep -E '^(.github/workflows|products/shield|products/property|engines/(linkcheck|scamradar|moneyfinder|company|plot|rental|property)|core/|tests/test_(rental|plot|money|company|link|scam))' | sed 's/^/LEAF /'
-          git grep -nE 'api/(rental|plots)' -- '*.py' | head -20
+          python -m pip install -q playwright pillow "fastapi>=0.115,<1" "uvicorn>=0.30,<1" "httpx>=0.27,<1" "sqlalchemy>=2,<3" "dnspython>=2.6" "tldextract>=5" "rapidfuzz>=3.9" "numpy>=1.26" "scikit-learn>=1.5" "phonenumbers>=8.13" "pillow>=10" "rasterio>=1.4" "shapely>=2" "pyproj>=3.6"
+          python -m playwright install chromium
+          python -u qa/check.py

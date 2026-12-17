@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Black Star / Frame Diff</title><link rel="stylesheet" href="slim.css"></head>
+<body><header class="bs-head"><a href="https://github.com/kozimateo/blackstar">Black Star</a><span>Interaction lab / 06</span></header>
+<main><div class="bs-code">Pixel comparison</div><h1>Frame Diff</h1><div class="board"><div class="controls">
+<section><small>INPUT A / INPUT B / CHANGES</small><canvas id="grid" width="196" height="48" aria-label="Two sample frames and their difference"></canvas>
+<label for="threshold">Threshold</label><output id="level"></output><input id="threshold" type="range" min="0" max="255" value="16"></section>
+<footer><output id="result"></output><button id="advance">Next sample</button></footer></div><aside><small>CHANGED AREA</small><div id="meter"><output id="value"></output></div><small id="note"></small></aside></div></main><script type="module" src="slim.mjs"></script></body></html>

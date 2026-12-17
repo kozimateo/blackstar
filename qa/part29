@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money Finder: unclaimed money in your name (US)</title>
+<meta name="description" content="Search every official US site for unclaimed money, free. No fees, no sign-up.">
+<link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709">
+<style>
+  .big { display: block; text-align: center; font-size: 18px; padding: 16px; margin: 12px 0; background: var(--accent); color: #111 !important; font-weight: 700; border-radius: var(--radius); }
+  .src { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .src input[type=checkbox] { min-height: 0; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+  .src.done a { color: var(--muted); text-decoration: line-through; }
+  .warn { border-color: var(--warn); } .warn b { color: var(--warn); }
+  #copied { color: var(--good); font-size: 13px; min-height: 1.2em; }
+</style></head>
+<body>
+<header class="bs-head"><a href="https://github.com/kozimateo/blackstar">Black Star</a><span>Everyday checks / 10</span></header>
+<main data-board="check"><div class="bs-code">US public directories</div><h1>Money Finder</h1>
+  <p class="muted">US states hold billions in forgotten money: old bank accounts, refunds, uncashed paychecks, insurance and deposits. Searching is free on the official sites below.</p>
+  <div class="row">
+    <label class="grow"><span class="muted">Your name (last name works best)</span><br><input id="name" style="width:100%" autocomplete="name" placeholder="e.g. Smith"></label>
+    <label><span class="muted">State</span><br><select id="state"><option value="">Choose…</option></select></label>
+  </div>
+  <p class="faint" style="font-size:12px">Your name stays on your device. Clicking a link copies it so you can paste it into that site's search box.</p>
+  <p id="copied"></p>
+  <a class="big" id="mm" target="_blank" rel="noopener noreferrer" href="https://www.missingmoney.com/">Search MissingMoney.com (most states at once)</a>
+  <div id="mystate"></div>
+  <div class="card warn"><b>Scam warning.</b> Official sites never charge a fee to search or claim. Ignore anyone who calls or writes offering to "recover" your money for a percentage. You can claim it yourself for free.</div>
+  <h2>Also check (federal)</h2>
+  <div class="card" id="federal"></div>
+  <h2>Every state's official site</h2>
+  <p class="muted" style="font-size:13px">Search every state you have lived or worked in. Tick each one when you're done (saved in this browser only).</p>
+  <div class="card" id="states"></div>
+  <p><button id="reset" type="button">Clear my ticks</button></p>
+</main>
+<footer>Links to official state and federal programs, from the NAUPA directory (unclaimed.org). We don't search these sites for you and we don't store your name.</footer>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get() { try { return JSON.parse(localStorage.getItem("mf_done") || "{}"); } catch (_) { return {}; } },
+                set(v) { try { localStorage.setItem("mf_done", JSON.stringify(v)); } catch (_) {} } };
+let done = store.get(), data = null;
+function row(id, name, url, what) {
+  return `<div class="src ${done[id] ? "done" : ""}" data-id="${esc(id)}"><input type="checkbox" aria-label="Searched ${esc(name)}" ${done[id] ? "checked" : ""}>
+    <div><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>${what ? `<br><span class="muted" style="font-size:13px">${esc(what)}</span>` : ""}</div></div>`;
+}
+function draw() {
+  $("#federal").innerHTML = data.federal.filter(f => !f.main).map(f => row(f.id, f.name, f.url, f.what)).join("");
+  $("#states").innerHTML = data.states.map(s => row(s.code, s.name, s.url, "")).join("");
+  const st = data.states.find(s => s.code === $("#state").value);
+  $("#mystate").innerHTML = st ? `<div class="card">${row(st.code, "Your state: " + st.name, st.url, "The official unclaimed property program for " + st.name)}</div>` : "";
+}
+document.addEventListener("change", e => {
+  const box = e.target.closest(".src"); if (!box || e.target.type !== "checkbox") return;
+  const id = box.dataset.id; if (e.target.checked) done[id] = 1; else delete done[id];
+  store.set(done); draw();
+});
+document.addEventListener("click", async e => {
+  const a = e.target.closest("a[target=_blank]"); const n = $("#name").value.trim();
+  if (!a || !n) return;
+  try { await navigator.clipboard.writeText(n); $("#copied").textContent = `"${n}" copied — paste it into the search box.`; } catch (_) {}
+});
+$("#state").addEventListener("change", draw);
+$("#reset").addEventListener("click", () => { done = {}; store.set(done); draw(); });
+fetch("/api/money/sources").then(r => r.json()).then(j => {
+  data = j;
+  $("#state").innerHTML += j.states.map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join("");
+  draw();
+});
+</script>
+</body></html>

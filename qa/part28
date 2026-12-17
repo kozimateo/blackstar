@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Black Star / Review</title><link rel="stylesheet" href="slim.css"></head>
+<body><header class="bs-head"><a href="https://github.com/kozimateo/blackstar">Black Star</a><span>Interaction lab / 09</span></header>
+<main><div class="bs-code">Action approval</div><h1>Review</h1><div class="board"><div class="controls">
+<section><label>Action<br><select id="action"><option>highlight</option><option>preview</option><option>scroll</option></select></label>
+<label>Target ID<br><input id="target" maxlength="64" value="record_01"></label>
+<button id="new">Propose</button></section>
+<footer><output id="result">No pending proposal</output><div class="row"><button id="no" disabled>Reject</button><button id="yes" disabled>Accept</button></div></footer><p>Decision preview only. Nothing is executed.</p></div><aside><small>ACCEPTED / DECIDED</small><div id="meter"><output id="value"></output></div><small id="note"></small></aside></div></main><script type="module" src="slim.mjs"></script></body></html>
