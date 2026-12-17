@@ -19,12 +19,16 @@ jobs:
               def redirect_request(self, *args):
                   return None
           client = urllib.request.build_opener(Direct)
+          def token_safe(msg):
+              return os.environ['GH_TOKEN'] not in msg and 'github_pat_' not in msg
           def api(path, change=False):
               req=urllib.request.Request('https://api.github.com'+path,method='PATCH' if change else 'GET',data=b'{"private":false}' if change else None,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','Accept':'application/vnd.github+json'})
               try:
                   with client.open(req,timeout=20) as res:
                       return json.load(res)
               except urllib.error.HTTPError as ex:
+                  msg=json.load(ex).get("message","")
+                  print("GitHub reason:",msg[:180] if token_safe(msg) else "unavailable")
                   sys.exit(f"HTTP {ex.code} for {req.method} {path}, required permission: "+ex.headers.get("X-Accepted-GitHub-Permissions","unspecified"))
           if api('/user')['login']!='kozimateo':
               sys.exit('Wrong owner')
