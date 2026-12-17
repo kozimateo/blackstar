@@ -16,6 +16,15 @@ with sync_playwright() as pw:
             abort(){}
         }""")
         assert page.goto(base).ok
+        page.wait_for_function("document.querySelector('#bs-halo img')?.naturalWidth === 4096")
+        if width == 1280:
+            page.locator("#bs-halo").click()
+            page.locator("#bs-halo canvas").wait_for(state="visible")
+            page.wait_for_function("document.querySelector('#bs-halo canvas').getContext('2d').getImageData(0,0,320,320).data.some((v,i)=>i%4===3 && v>0)")
+            page.locator("#bs-halo img").wait_for(state="visible")
+            page.keyboard.press("Escape")
+            page.locator("#bs-halo canvas").wait_for(state="visible")
+            page.locator("#bs-halo img").wait_for(state="visible")
         page.locator("#bs-halo").click()
         page.locator(".halo-actions button").first.click()
         page.locator(".bs-pal").wait_for(state="hidden")

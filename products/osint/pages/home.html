@@ -219,7 +219,7 @@ body .catalog .hero .tag { margin:8px 0 0; color:#aaa; font:11px/1.4 var(--mono)
 </section>
 <main class="after">
   <h2>Every tool</h2>
-  <section class="deck" data-set="all" aria-label="Tool switcher"></section>
+  
   <div id="tools">
   <section class="grp" data-g="Everyday checks">
     <h2>Everyday checks</h2>
@@ -285,7 +285,7 @@ body .catalog .hero .tag { margin:8px 0 0; color:#aaa; font:11px/1.4 var(--mono)
 </main>
 <footer>We cover organisations, public officials in their public role, places, infrastructure, documents and assets. We don't look up private people.</footer>
 <script src="/static/wd.js"></script>
-<script src="/static/bs-hero.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script><script type="module" src="/static/bs-deck.js"></script>
+<script src="/static/bs-hero.js" defer></script><script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js"}}</script>
 <script>
 getJSON("/api/public/stats").then(s => {
   $("#stats").innerHTML = [["Contracts read", s.contracts_read], ["Organisations", s.organisations], ["Source documents", s.source_documents], ["Signals found", s.flags], ["Cases reviewed", s.cases_reviewed], ["Cases published", s.cases_published]]
