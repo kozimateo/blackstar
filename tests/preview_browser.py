@@ -47,6 +47,8 @@ with sync_playwright() as pw:
             print(width, path, flush=True)
             assert page.goto(base + path, wait_until="domcontentloaded").ok
             page.locator("#bs-halo").wait_for()
+            if path in ["/tools/company","/tools/privacy-check","/tools/elections","/tools/rental-check"]:
+                assert page.locator("main > figure.th").count() == 0
             if path.startswith("/tools/") and path not in ["/tools/sky-sweep","/tools/watch","/tools/place"]:
                 assert page.locator(".bs-diagram").count() == 0
             if path in ["/tools/sky-sweep","/tools/watch","/tools/place"]:

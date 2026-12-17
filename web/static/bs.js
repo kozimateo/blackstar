@@ -324,6 +324,9 @@
   const tool = window.BlackStar?.tools.find(t => t[2] === location.pathname);
   if (!page || !tool || !location.pathname.startsWith("/tools/")) return;
   const slug = tool[2].split("/").pop();
+  // Keep the native, task-specific viewers. Omit generic demo scenes on forms.
+  const viewers=["sky-sweep","watch","place","scam-radar","image-lab","geo-truth","infra","crypto","link-check"];
+  if(!viewers.includes(slug))page.querySelector(":scope > figure.th")?.remove();
   if(!["sky-sweep","watch","place"].includes(slug))return;
   const original = page.querySelector(":scope > figure.th");
   const panel = document.createElement("section");
