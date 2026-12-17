@@ -140,6 +140,8 @@ def mirrorgap_data(s=Depends(get_session)):
     from engines import mirrorgap as mg
     latest = s.query(func.max(TradeFlow.period)).filter(TradeFlow.freq == "M", TradeFlow.value_eur.isnot(None)).scalar()
     key = (latest, s.query(func.count(TradeFlow.id)).scalar())
+    if key[1] == 0:
+        return {"data_to": None, "spikes": [], "reference": [], "unit_prices": [], "mirror": [], "mirror_year": None}
     hit = _MG_CACHE.get("summary")
     if hit and hit[0] == key and time.monotonic() - hit[1] < 3600:
         return hit[2]

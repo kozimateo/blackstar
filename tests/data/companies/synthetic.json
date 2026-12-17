@@ -1,0 +1,806 @@
+{
+  "_source": "Synthetic regression data only. Test-only identifiers and addresses. Not SEC or GLEIF records.",
+  "https://data.sec.gov/submissions/CIK0009900000.json": {
+    "cik": "9900000",
+    "name": "Apple Inc.",
+    "addresses": {
+      "business": {
+        "street1": "101 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12000"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:Apple Inc.": {
+    "id": "SYNTHETIC-LEI-0",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-0",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Apple Incorporated"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "101 Example Avenue"
+          ],
+          "postalCode": "12000",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900001.json": {
+    "cik": "9900001",
+    "name": "MICROSOFT CORP",
+    "addresses": {
+      "business": {
+        "street1": "102 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12001"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:MICROSOFT CORP": {
+    "id": "SYNTHETIC-LEI-1",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-1",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "MICROSOFT Corporation"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "102 Example Avenue"
+          ],
+          "postalCode": "12001",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900002.json": {
+    "cik": "9900002",
+    "name": "Alphabet Inc.",
+    "addresses": {
+      "business": {
+        "street1": "103 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12002"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:Alphabet Inc.": {
+    "id": "SYNTHETIC-LEI-2",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-2",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Alphabet Incorporated"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "103 Example Avenue"
+          ],
+          "postalCode": "12002",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900003.json": {
+    "cik": "9900003",
+    "name": "AMAZON COM INC",
+    "addresses": {
+      "business": {
+        "street1": "104 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12003"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:AMAZON COM INC": {
+    "id": "SYNTHETIC-LEI-3",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-3",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "AMAZON COM INC"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "104 Example Avenue"
+          ],
+          "postalCode": "12003",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900004.json": {
+    "cik": "9900004",
+    "name": "Meta Platforms, Inc.",
+    "addresses": {
+      "business": {
+        "street1": "105 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12004"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:Meta Platforms, Inc.": {
+    "id": "SYNTHETIC-LEI-4",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-4",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Meta Platforms, Incorporated"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "105 Example Avenue"
+          ],
+          "postalCode": "12004",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900005.json": {
+    "cik": "9900005",
+    "name": "Tesla, Inc.",
+    "addresses": {
+      "business": {
+        "street1": "106 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12005"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:Tesla, Inc.": {
+    "id": "SYNTHETIC-LEI-5",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-5",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Tesla, Incorporated"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "106 Example Avenue"
+          ],
+          "postalCode": "12005",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900006.json": {
+    "cik": "9900006",
+    "name": "NVIDIA CORP",
+    "addresses": {
+      "business": {
+        "street1": "107 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12006"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:NVIDIA CORP": {
+    "id": "SYNTHETIC-LEI-6",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-6",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "NVIDIA Corporation"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "107 Example Avenue"
+          ],
+          "postalCode": "12006",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900007.json": {
+    "cik": "9900007",
+    "name": "JPMORGAN CHASE & CO",
+    "addresses": {
+      "business": {
+        "street1": "108 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12007"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:JPMORGAN CHASE & CO": {
+    "id": "SYNTHETIC-LEI-7",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-7",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "JPMORGAN CHASE & CO"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "108 Example Avenue"
+          ],
+          "postalCode": "12007",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900008.json": {
+    "cik": "9900008",
+    "name": "JOHNSON & JOHNSON",
+    "addresses": {
+      "business": {
+        "street1": "109 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12008"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:JOHNSON & JOHNSON": {
+    "id": "SYNTHETIC-LEI-8",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-8",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "JOHNSON & JOHNSON"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "109 Example Avenue"
+          ],
+          "postalCode": "12008",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900009.json": {
+    "cik": "9900009",
+    "name": "Walmart Inc.",
+    "addresses": {
+      "business": {
+        "street1": "110 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12009"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:Walmart Inc.": {
+    "id": "SYNTHETIC-LEI-9",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-9",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Walmart Incorporated"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "110 Example Avenue"
+          ],
+          "postalCode": "12009",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900010.json": {
+    "cik": "9900010",
+    "name": "PROCTER & GAMBLE Co",
+    "addresses": {
+      "business": {
+        "street1": "111 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12010"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:PROCTER & GAMBLE Co": {
+    "id": "SYNTHETIC-LEI-10",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-10",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "PROCTER & GAMBLE Co"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "111 Example Avenue"
+          ],
+          "postalCode": "12010",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900011.json": {
+    "cik": "9900011",
+    "name": "PEPSICO INC",
+    "addresses": {
+      "business": {
+        "street1": "112 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12011"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:PEPSICO INC": {
+    "id": "SYNTHETIC-LEI-11",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-11",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "PEPSICO INC"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "112 Example Avenue"
+          ],
+          "postalCode": "12011",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900012.json": {
+    "cik": "9900012",
+    "name": "FORD MOTOR CO",
+    "addresses": {
+      "business": {
+        "street1": "113 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12012"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:FORD MOTOR CO": {
+    "id": "SYNTHETIC-LEI-12",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-12",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "FORD MOTOR CO"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "113 Example Avenue"
+          ],
+          "postalCode": "12012",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900013.json": {
+    "cik": "9900013",
+    "name": "General Motors Co",
+    "addresses": {
+      "business": {
+        "street1": "114 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12013"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:General Motors Co": {
+    "id": "SYNTHETIC-LEI-13",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-13",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "General Motors Co"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "114 Example Avenue"
+          ],
+          "postalCode": "12013",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900014.json": {
+    "cik": "9900014",
+    "name": "GENERAL MILLS INC",
+    "addresses": {
+      "business": {
+        "street1": "115 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12014"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:GENERAL MILLS INC": {
+    "id": "SYNTHETIC-LEI-14",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-14",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "GENERAL MILLS INC"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "115 Example Avenue"
+          ],
+          "postalCode": "12014",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900015.json": {
+    "cik": "9900015",
+    "name": "DELTA AIR LINES, INC.",
+    "addresses": {
+      "business": {
+        "street1": "116 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12015"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:DELTA AIR LINES, INC.": {
+    "id": "SYNTHETIC-LEI-15",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-15",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "DELTA AIR LINES, INC."
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "116 Example Avenue"
+          ],
+          "postalCode": "12015",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900016.json": {
+    "cik": "9900016",
+    "name": "INTEL CORP",
+    "addresses": {
+      "business": {
+        "street1": "117 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12016"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:INTEL CORP": {
+    "id": "SYNTHETIC-LEI-16",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-16",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "INTEL Corporation"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "117 Example Avenue"
+          ],
+          "postalCode": "12016",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900017.json": {
+    "cik": "9900017",
+    "name": "CISCO SYSTEMS, INC.",
+    "addresses": {
+      "business": {
+        "street1": "118 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12017"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:CISCO SYSTEMS, INC.": {
+    "id": "SYNTHETIC-LEI-17",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-17",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "CISCO SYSTEMS, INC."
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "118 Example Avenue"
+          ],
+          "postalCode": "12017",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900018.json": {
+    "cik": "9900018",
+    "name": "ORACLE CORP",
+    "addresses": {
+      "business": {
+        "street1": "119 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12018"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:ORACLE CORP": {
+    "id": "SYNTHETIC-LEI-18",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-18",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "ORACLE Corporation"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "119 Example Avenue"
+          ],
+          "postalCode": "12018",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900019.json": {
+    "cik": "9900019",
+    "name": "Apple Hospitality REIT, Inc.",
+    "addresses": {
+      "business": {
+        "street1": "120 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12019"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:Apple Hospitality REIT, Inc.": {
+    "id": "SYNTHETIC-LEI-19",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-19",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Apple Hospitality REIT, Incorporated"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "US-DE",
+        "headquartersAddress": {
+          "addressLines": [
+            "120 Example Avenue"
+          ],
+          "postalCode": "12019",
+          "city": "Testville",
+          "country": "US"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900020.json": {
+    "cik": "9900020",
+    "name": "COCA COLA CO",
+    "addresses": {
+      "business": {
+        "street1": "121 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12020"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "gleif:COCA COLA CO": {
+    "id": "SYNTHETIC-LEI-20",
+    "attributes": {
+      "lei": "SYNTHETIC-LEI-20",
+      "registration": {
+        "status": "ISSUED"
+      },
+      "entity": {
+        "legalName": {
+          "name": "Coca-Cola Australia Holdings Pty Ltd"
+        },
+        "status": "ACTIVE",
+        "jurisdiction": "AU",
+        "headquartersAddress": {
+          "addressLines": [
+            "24 Sample Road"
+          ],
+          "postalCode": "2000",
+          "city": "Sydney",
+          "country": "AU"
+        }
+      }
+    }
+  },
+  "https://data.sec.gov/submissions/CIK0009900021.json": {
+    "cik": "9900021",
+    "name": "Johnson Controls International",
+    "addresses": {
+      "business": {
+        "street1": "122 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12021"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  },
+  "https://data.sec.gov/submissions/CIK0009900022.json": {
+    "cik": "9900022",
+    "name": "Delta Apparel Inc.",
+    "addresses": {
+      "business": {
+        "street1": "123 Example Avenue",
+        "city": "Testville",
+        "stateOrCountry": "NY",
+        "zipCode": "12022"
+      }
+    },
+    "stateOfIncorporation": "DE"
+  }
+}
