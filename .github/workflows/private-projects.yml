@@ -1,0 +1,42 @@
+name: Publish ten Black Star project pages
+on:
+  push:
+    branches: [codex/publish-ten-projects]
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'kozimateo/blackstar' && github.actor == 'kozimateo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Change only the ten requested repositories to public
+        env:
+          GH_TOKEN: ${{ secrets.BLACKSTAR_REPO_TOKEN }}
+        run: |
+          python3 -I - <<'PY'
+          import os, sys, json, time, urllib.request, urllib.error
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def api(path, change=False):
+              req=urllib.request.Request('https://api.github.com'+path,method='PATCH' if change else 'GET',data=b'{"private":false}' if change else None,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','Accept':'application/vnd.github+json'})
+              try:
+                  with client.open(req,timeout=20) as res:
+                      return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  sys.exit(f"HTTP {ex.code} for {req.method} {path}, required permission: "+ex.headers.get("X-Accepted-GitHub-Permissions","unspecified"))
+          if api('/user')['login']!='kozimateo':
+              sys.exit('Wrong owner')
+          for name in ["blackstar-bar","blackstar-frame-diff","blackstar-review","blackstar-link-check","blackstar-scam-radar","blackstar-company","blackstar-money-finder","blackstar-privacy-check","blackstar-rental-check","blackstar-plot-watch"]:
+              path='/repos/kozimateo/'+name
+              info=api(path)
+              if info['full_name']!='kozimateo/'+name or info['fork']:
+                  sys.exit('Unexpected repository')
+              if info['private']:
+                  info=api(path,True)
+              if info['private']:
+                  sys.exit('Visibility unchanged')
+              print('Public',name,flush=True)
+              time.sleep(2)
+          PY
