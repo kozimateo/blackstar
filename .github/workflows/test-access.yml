@@ -9,9 +9,10 @@ jobs:
     steps:
       - name: Test software and email forms
         env:
-          SITE: https://blackstar-access.mateokozi144.workers.dev
+          SITE: https://opblackstar.xyz
         run: |
           set -eu
+          curl -fsS https://www.opblackstar.xyz/ | grep -q "Get the Windows download"
           curl -fsS "$SITE/" | grep -q 'Get the Windows download'
           post(){ curl -fsS -H "Origin: $SITE" -d "email=blackstar-smoke%40example.invalid&$1" "$SITE/blackstar-access/$2"; }
           post request=yes submit > download
@@ -24,3 +25,5 @@ jobs:
           grep -q 'You signed up' repeat
           test "$(curl -s -o /dev/null -w '%{http_code}' -d 'email=invalid' -H "Origin: $SITE" "$SITE/blackstar-access/submit")" = 400
           test "$(curl -s -o /dev/null -w '%{http_code}' -d 'email=invalid' -H 'Origin: https://example.org' "$SITE/blackstar-access/submit")" = 403
+          post '' remove | grep -q 'has been removed'
+          curl -fsS "$SITE/blackstar-access/manage" | grep -q 'Remove my email'
