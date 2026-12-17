@@ -207,7 +207,7 @@
   panel.append(control, image);
   const css = document.createElement("style");
   css.textContent = `
-  main .bs-diagram { position:relative;display:grid;grid-template-columns:1fr;margin:4px 0 20px;max-width:720px;overflow:hidden;border:1px solid #313233;background:#101112;border-radius:6px; }
+  main .bs-diagram { position:relative;scroll-margin-top:90px;display:grid;grid-template-columns:1fr;margin:4px 0 20px;max-width:720px;overflow:hidden;border:1px solid #313233;background:#101112;border-radius:6px; }
   main .bs-diagram img{display:block;width:100%;height:auto;grid-row:1}
   main .bs-diagram button {display:block;justify-self:start;margin:8px 12px;padding:8px 14px;border:1px solid #474747;border-radius:40px;color:#eee;background:#212224;font:12px "IBM Plex Mono",monospace;cursor:pointer}
   main .bs-diagram button:hover{background:#eee;color:#101010}
@@ -215,9 +215,10 @@
   main .bs-diagram.compact{width:fit-content;background:transparent;border:0;margin:0 0 8px;float:none}
   main .bs-diagram.compact button{margin:0}
   main .bs-diagram.on-map{position:fixed;bottom:32px;left:12px;max-width:min(410px,75vw);z-index:1100;float:none}
-  @media(min-width:960px){main>.bs-diagram:not(.compact,.on-map){float:right;width:46%;margin:0 0 20px 24px}main>.bs-diagram~:is(section,.stack,.card,.table-wrap,footer,h2){clear:both}}
+  @media(min-width:960px){main>.bs-diagram.paired:not(.compact,.on-map){float:right;width:46%;margin:0 0 20px 24px}main>.bs-diagram~:is(section,.stack,.card,.table-wrap,footer,h2){clear:both}}
   `;
   document.head.append(css);
+  if(original)panel.classList.add("paired");
   if(slug==="cams")panel.classList.add("on-map");
   function expand(on) {
     image.hidden = !on;
