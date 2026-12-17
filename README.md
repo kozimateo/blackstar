@@ -1,10 +1,27 @@
-<p align="center"><img src="docs/media/start-page.webp" width="100%" alt="Black Star start page with the animated star, catalogue charts and Halo"></p>
+[![Black Star — 31 tools for investigating public records](docs/media/windows-preview.svg)](https://opblackstar.xyz/)
 
-<p align="center"><a href="https://opblackstar.xyz">Open Black Star ↗</a> · <a href="#individual-projects">Individual projects</a> · <a href="#methodology-and-safeguards">Methods</a> · <a href="#run-locally">Self-host</a></p>
+**[Download for Windows ↗](https://github.com/kozimateo/blackstar/releases/download/windows-preview-2/BlackStar-Windows-x64.zip)** · [Release notes and checksum](https://github.com/kozimateo/blackstar/releases/tag/windows-preview-2) · [Request software or get email updates](https://opblackstar.xyz/) · [Self-host](#run-locally)
 
-Press **Ctrl K** or select **Halo** to find a tool. Drag Halo to move it. Choose **Sky Dive** to explore by subject. Optional voice commands use your browser’s speech service, which may process audio online.
+Use Black Star to follow a public contract, trace company ownership, or check a suspicious message. The Windows app brings 31 tools together with their source links and comparisons.
 
-Follow a contract from award to delivery, trace who owns a company, or check a suspicious message. Black Star brings the records, comparisons and source links together so you can verify each finding.
+## Start on Windows
+
+1. Download the **264 MB ZIP** for Windows 10 or 11 x64. This preview is unsigned. Compare the ZIP’s SHA-256 hash with [SHA256SUMS.txt](https://github.com/kozimateo/blackstar/releases/download/windows-preview-2/SHA256SUMS.txt).
+2. Extract the entire folder and open **BlackStar.exe**. Keep the runtime and application folders together. The app requires Microsoft Edge WebView2 and includes its own Python runtime.
+3. Click **Halo** in the bottom right or press **Ctrl K** to find a tool. Drag Halo to reposition it. Select **Sky Dive** to browse by subject.
+
+Live lookups need internet access. Some tools require separate datasets, configured services, or models. Voice commands depend on browser support and may use online speech processing.
+
+<details>
+<summary>Desktop preview</summary>
+
+![Desktop dashboard with the interactive Black Star logo and tool catalogue](docs/media/start-page.webp)
+
+</details>
+
+## Source code
+
+[Windows launcher](desktop/) · [Desktop interface](web/) · [Tools](products/) · [Landing page](website/index.js) · [Methods](#methodology-and-safeguards)
 
 ## Who it is for
 
@@ -43,7 +60,7 @@ Black Star is built so that its findings can be checked, cited and defended.
 3. **A flag is a lead, not an accusation.** Outliers and patterns are starting points for reporting, never conclusions. Confirm with documents and right of reply before publishing.
 4. **Focus on public power, not private lives.** The tools examine public officials, public money and organisations. They do not profile private individuals: no face recognition, no licence-plate reading, no lookups of personal emails, phone numbers, usernames or home addresses.
 5. **Legal review before naming people.** Findings that name individuals stay hidden from the public site until they pass legal review.
-6. **Privacy for users.** Searches are not stored or logged, no account is needed, and the code is open for anyone to audit.
+6. **Email preferences.** Direct downloads require no account. The optional website form stores your email and choices separately from the desktop app. [Remove your email](https://opblackstar.xyz/blackstar-access/manage) at any time.
 
 ## Data and credits
 
