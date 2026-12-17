@@ -183,7 +183,7 @@
   halo.setAttribute("aria-label",halo.title);halo.setAttribute("aria-expanded","false");
   const skin=document.createElement("style");
   skin.textContent=`
-  body #bs-halo{position:fixed;right:18px;bottom:18px;width:clamp(58px,6vw,78px);height:auto;aspect-ratio:1;padding:0;border:none;background:transparent;touch-action:none;cursor:grab;z-index:3010;filter:drop-shadow(0 5px 8px #0009)}
+  body #bs-halo{position:fixed;right:18px;bottom:18px;width:clamp(64px,6vw,78px);height:auto;aspect-ratio:1;padding:0;border:none;background:transparent;touch-action:none;cursor:grab;z-index:3010;filter:drop-shadow(0 5px 8px #0009)}
   body #bs-halo:active{cursor:grabbing}
   .halo-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #363638}
   body .bs-pal .halo-actions :is(a,button){display:block;background:#242427;color:#fafafa;font:12px Inter,Arial,sans-serif;border:1px solid #424247;border-radius:20px;padding:8px 12px;cursor:pointer;text-decoration:none}
@@ -224,11 +224,59 @@
   document.head.append(skin);
   halo.title="Halo · Drag to move, press to explore";
   halo.setAttribute("aria-label",halo.title);
-  const c=document.createElement("canvas");
-  c.width=c.height=216;c.style.cssText="width:100%;height:100%;display:block";
-  halo.replaceChildren(c);
-  const ctx=c.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  let start,dragged=false,look=0,tilt=0,phase=0,last=-100;
+  const icon=new Image(), canvas=document.createElement("canvas");
+  icon.src="/static/halo11.png";icon.alt="";icon.draggable=false;
+  canvas.width=canvas.height=320;canvas.hidden=true;
+  for(const node of [icon,canvas])node.style.cssText="width:100%;height:100%;object-fit:contain;pointer-events:none";
+  halo.replaceChildren(icon,canvas);
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const masks=[],ctx=canvas.getContext("2d"),pixels=ctx.createImageData(320,320);
+  pixels.data.fill(252);
+  let frame=0,last=0,raf=0,start,dragged=false,ready=false;
+  const expanded=()=>halo.getAttribute("aria-expanded")==="true";
+  function still(){
+    icon.hidden=false;canvas.hidden=true;last=0;
+  }
+  function tick(now){
+    raf=0;
+    if(reduce.matches){still();return}
+    const dt=last?Math.min(3,(now-last)*.03):0;
+    last=now;
+    frame=Math.max(0,Math.min(110,frame+(expanded()?dt:-dt)));
+    const m=masks[Math.round(frame)];
+    for(let k=0;k<m.length;k++){
+      pixels.data[k*8+3]=(m[k]&15)*36;
+      pixels.data[k*8+7]=(m[k]>>4)*36;
+    }
+    ctx.putImageData(pixels,0,0);
+    canvas.hidden=false;icon.hidden=true;
+    if(expanded()?frame===110:frame===0){still();return}
+    raf=requestAnimationFrame(tick);
+  }
+  function play(){
+    if(!ready||reduce.matches){still();return}
+    if(!raf)raf=requestAnimationFrame(tick);
+  }
+  new MutationObserver(play).observe(halo,{attributes:true,attributeFilter:["aria-expanded"]});
+  reduce.addEventListener("change",play);
+  async function prepare(){
+    if(!window.DecompressionStream||reduce.matches)return;
+    const response=await fetch("/static/halo11.json");
+    const deltas=await response.json();
+    if(deltas.length!==111)return;
+    const bits=new Uint8Array(51200);
+    for(const encoded of deltas){
+      const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+      const delta=new Uint8Array(await new Response(stream).arrayBuffer());
+      if(delta.length!==bits.length)return;
+      for(let k=0;k<bits.length;k++)bits[k]^=delta[k];
+      masks.push(bits.slice());
+    }
+    ready=true;
+    if(expanded())play();
+  }
+  prepare().catch(still);
   const place=(x,y)=>{
     halo.style.left=Math.max(0,Math.min(innerWidth-halo.offsetWidth,x))+"px";
     halo.style.top=Math.max(0,Math.min(innerHeight-halo.offsetHeight,y))+"px";
@@ -247,37 +295,6 @@
   halo.onlostpointercapture=()=>{start=null};
   halo.addEventListener("click",e=>{if(dragged&&e.detail){e.stopImmediatePropagation();dragged=false}},true);
   addEventListener("resize",()=>{if(halo.style.left)place(halo.offsetLeft,halo.offsetTop)});
-  addEventListener("pointermove",e=>{
-    const r=halo.getBoundingClientRect();
-    look=Math.tanh((e.clientX-r.x-r.width/2)/180);tilt=Math.tanh((e.clientY-r.y-r.height/2)/180)
-  },{passive:true});
-  function draw(now){
-    if(!reduce.matches)requestAnimationFrame(draw);
-    if(now-last<30&&!reduce.matches)return;
-    last=now;
-    const t=reduce.matches?0:now/1000,on=halo.getAttribute("aria-expanded")==="true";
-    phase+=((on?1:0)-phase)*(reduce.matches?1:.13);
-    ctx.setTransform(3,0,0,3,108,108+5*Math.sin(2*t));ctx.clearRect(-40,-40,80,80);
-    function ball(x,y,r,hot){
-      const g=ctx.createRadialGradient(x-r*.36,y-r*.55,0,x,y,r);
-      ["#fff",hot?"#ff9861":"#dce4ec",hot?"#e64114":"#60636b","#101116","#ccc"].forEach((v,i)=>g.addColorStop([0,.25,.49,.87,1][i],v));
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()
-    }
-    const parts=[{z:0,paint:()=>{
-      ball(0,0,14-phase*2,false);
-      ctx.fillStyle="#090a0d";ctx.beginPath();ctx.ellipse(look*3,tilt*3,9,6,0,0,7);ctx.fill();
-      for(const x of [-3,3]){ctx.fillStyle=on?"#ff7950":"white";ctx.beginPath();ctx.ellipse(look*4+x,tilt*4,1.3,Math.sin(t*1.7)>.993?.45:2.7,0,0,7);ctx.fill()}
-    }}];
-    for(let i=0;i<96;i++){
-      const a=i*Math.PI/48+t*.44+phase*1.2,d=23+phase*4,b=.86+.32*Math.sin(t*.8)+tilt*.23;
-      const u=d*Math.cos(a),v=d*Math.sin(a)*Math.cos(b),z=d*Math.sin(a)*Math.sin(b),k=106/(106-z),w=-.57+.32*look;
-      const x=k*(u*Math.cos(w)-v*Math.sin(w)),y=k*(v*Math.cos(w)+u*Math.sin(w));
-      parts.push({z,paint:()=>{if(i%12===0)ball(x,y,k*(3.25+phase),i===0);else{ctx.fillStyle="#e4ebff99";ctx.fillRect(x,y,.9,.9)}}})
-    }
-    parts.sort((a,b)=>a.z-b.z).forEach(p=>p.paint())
-  }
-  draw(0);reduce.addEventListener("change",()=>draw(performance.now()));
-  new MutationObserver(()=>{if(reduce.matches)draw(0)}).observe(halo,{attributes:true,attributeFilter:["aria-expanded"]});
   halo.onclick=()=>pal?.classList.contains("open")?close():open();
   halo.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
   function install(){
