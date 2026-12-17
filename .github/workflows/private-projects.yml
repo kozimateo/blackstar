@@ -1,0 +1,48 @@
+name: Create private Black Star projects
+on:
+  push:
+    branches: [codex/private-projects-17]
+permissions: {}
+concurrency: blackstar-private-projects
+jobs:
+  provision:
+    if: github.repository == 'kozimateo/blackstar' && github.actor == 'kozimateo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Create only missing private projects for kozimateo
+        env:
+          GH_TOKEN: ${{ secrets.BLACKSTAR_REPO_TOKEN }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, sys, time, urllib.request, urllib.error
+          token = os.environ.get("GH_TOKEN")
+          if not token:
+              sys.exit("Missing BLACKSTAR_REPO_TOKEN")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def api(path, body=None):
+              req = urllib.request.Request("https://api.github.com"+path,
+                  data=json.dumps(body).encode() if body else None,
+                  headers={"Authorization":"Bearer "+token, "Accept":"application/vnd.github+json","Content-Type":"application/json"})
+              with client.open(req,timeout=20) as res:
+                  return json.load(res)
+          if api("/user")["login"].lower() != "kozimateo":
+              sys.exit("Unexpected account")
+          projects = [["bar","Bar","Position a floating control and inspect its bounds."],["frame-diff","Frame Diff","Compare a pair of sample frames at different thresholds."],["review","Review","Practice approving and rejecting proposed actions."],["link-check","Link Check","Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100."],["scam-radar","Scam Radar","Paste a suspicious text, SMS or email. Checks its links, numbers and bank details."],["company","Real Company","Is this company real? Age, owners, directors, sanctions, website and public contracts."],["money-finder","Money Finder","Search official US sites for unclaimed money in your name."],["privacy-check","Privacy Check","A 10-minute checklist: who can see your location, devices and app access."],["rental-check","Rental Check","Is this holiday rental real? Registration number, price, photos and payment links."],["plot-watch","Plot Watch","Changes to land and building plots over time."],["cams","Cam Monitor","Thousands of official public traffic and road-weather cameras on one map."],["street-hud","Street HUD","Point your camera at the street: vehicles detected and labelled live, on your device."],["road-radar","Road Radar","Live vehicle speed estimates from your camera; the screen flashes red over the limit."],["watch","Watch","Disruptions, aircraft and satellite passes."],["geo-truth","Geo-Truth","Was this photo really taken there, then?"],["watchdog","Watchdog modules","How public money and public power are used. Every result is a signal, with sources."],["fair-price","Fair Price","What a road, building or laptop should have cost, from comparable contracts."],["copy-paste","Copy-Paste Consultants","Paid studies checked for copied text and cost per original page."],["promises","Promise Ledger","Government promises tracked to money and to the ground."],["mirror-gap","Mirror Gap","Exports one country reports against imports the other reports."],["elections","Election Fingerprint","Established statistical tests on polling-station results."],["profit-shift","Profit Shift Radar","Where large groups book profits and pay tax."],["property","Offshore Property","Property held through overseas companies, checked against sanctions and public office."],["plumes","Claim vs Plume","Company climate claims next to measured emissions and methane plumes."],["double-dip","Double Dip","The same project funded by several donors."],["risk","Risk Forecast","Where to watch in the next 90 days: regions and buyers, never people."],["citizen-check","Citizen Check","Photograph a public works site from the street."],["place","Places","Everything public about a point on the map."],["infra","Infra X-ray","Which websites share an operator."],["media","Media Ownership","Who owns each outlet."],["courts","Court & Gazette Watch","Insolvencies and court decisions about organisations."],["crypto","Crypto Trail","Sanctions exposure of a wallet."],["image-lab","Image Lab","Editing, AI markers, place and time in a picture or clip."],["sky-sweep","Sky Sweep","Look up a star in NASA's archive, or check whether a dip you found is a known planet."],["halo","Halo","An animated desktop companion and navigation control."],["assistant","Assistant","A workspace assistant with approval controls for proposed actions."]]
+          for slug,title,desc in projects:
+              name = "blackstar-"+slug
+              try:
+                  result=api("/user/repos",dict(name=name,description=("Black Star · "+title+" — "+desc)[:340],private=True,auto_init=True,has_wiki=False))
+              except urllib.error.HTTPError as ex:
+                  if ex.code == 422 and any("already exists" in str(err.get("message","")) for err in json.load(ex).get("errors",[]) if isinstance(err,dict)):
+                      print("Unchanged",name,flush=True)
+                      continue
+                  sys.exit(f"Creation stopped on {name} with HTTP {ex.code}")
+              if not result["private"] or result["full_name"].lower()!="kozimateo/"+name:
+                  sys.exit("Unexpected repository metadata")
+              print("Created private",name,flush=True)
+              time.sleep(4)
+          PY
