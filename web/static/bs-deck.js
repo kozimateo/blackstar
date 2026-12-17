@@ -2,14 +2,6 @@
    and a terminal on the right that opens the chosen tool with a real render of its visual.
    Mount: <section class="deck" data-set="tools|watchdog|all"></section>. Scroll, drag, arrow keys or click. */
 import { createWheel } from "/static/vendor/wheel/wheel.js";
-const LIVE = { "place": ["lidar", "/static/scans/sf-fidi.bin", "place"], "property": ["lidar", "/static/scans/sf-fidi.bin", "property"], "risk": ["lidar", "/static/scans/sf-fidi.bin", "risk"],
-  "plot-watch": ["lidar", "/static/scans/il-farm.bin", "plot"], "citizen-check": ["lidar", "/static/scans/il-town.bin", "site"], "plumes": ["lidar", "/static/scans/il-farm.bin", "plume"],
-  "sky-sweep": ["space", "sky"], "watch": ["space", "earth"],
-  "rental-check": ["lidar", "/static/scans/il-town.bin", "rental"], "geo-truth": ["lidar", "/static/scans/il-town.bin", "geo"],
-  "image-lab": ["fx", "lens"], "link-check": ["fx", "beam"], "scam-radar": ["fx", "glitch"], "crypto": ["fx", "filaments"], "company": ["fx", "geoui"], "infra": ["fx", "xray"], "media": ["fx", "galaxy"],
-  "money-finder": ["fx", "pulse"], "privacy-check": ["fx", "signal"], "fair-price": ["fx", "blueprint", "fair"], "copy-paste": ["fx", "blueprint", "copy"], "promises": ["fx", "blueprint", "promise"],
-  "double-dip": ["fx", "blueprint", "dip"], "mirror-gap": ["fx", "blueprint", "mirror"], "elections": ["fx", "blueprint", "elections"], "profit-shift": ["fx", "blueprint", "profit"], "courts": ["fx", "blueprint", "courts"] };
-let lidarMod = null, spaceMod = null, fxMod = null;
 const T = {
     "link-check": ["Link Check", "/tools/link-check", "Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100.", ["domain age", "lookalike brands", "redirect chain", "phishing lists", "certificate", "hosting"], 6],
     "scam-radar": ["Scam Radar", "/tools/scam-radar", "Paste a suspicious text, SMS or email. Its links, numbers and bank details are checked.", ["links", "phone numbers", "bank accounts", "scam waves", "brand copies"], 5],
@@ -65,7 +57,7 @@ function mount(el) {
           <figure class="loupe"><img alt="" decoding="async"><figcaption></figcaption></figure><svg class="tie" aria-hidden="true"><path/></svg>
           <table class="stats"></table></div>
         <div class="foot"><p class="desc"></p><a class="open"></a></div></div></div>`;
-  const items = ids.map((id) => ({ id, label: id + "/", src: `/static/thumbs/${id}-s.webp` }));
+  const items = ids.map((id) => ({ id, label: id + "/", src: `/static/instruments/${id}.svg` }));
   const $ = (s) => el.querySelector(s), cmd = $(".cmd"), shot = $(".shot img"), loupe = $(".loupe img"), cap = $(".loupe figcaption");
   let typing = 0, text = "", shown = 0;
   function type() { shown = Math.min(text.length, shown + 3); cmd.textContent = text.slice(0, shown) + (shown < text.length ? "\u2588" : ""); if (shown < text.length) typing = requestAnimationFrame(type); }
@@ -74,22 +66,8 @@ function mount(el) {
     $(".path").textContent = "~/tools/" + item.id; $(".desc").textContent = t[2]; const a = $(".open"); a.href = t[1]; a.textContent = "Open " + t[0];
     text = `kozi@blackstar ~/tools\n\u203a open ${item.id}/\n\u203a checks ${t[3].length} \u00b7 sources ${t[4]} \u00b7 kept 0`; shown = 0; cancelAnimationFrame(typing); reduce ? (cmd.textContent = text) : type();
     el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
-    shot.src = `/static/thumbs/${item.id}.webp`; goLive(item.id); loupe.src = shot.src; cap.textContent = "[" + JSON.stringify(t[3][0]) + "] " + (0.62 + (item.id.length % 7) / 20).toFixed(4);
-    $(".stats").innerHTML = [["checks", t[3].length], ["sources", t[4]], ...t[3].slice(0, 4).map((c, i) => [c, (0.98 - i * 0.07).toFixed(2)]), ["kept", "nothing"]].map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
-  }
-  let host = null, mod = null, liveFor = null, seq = 0;
-  async function goLive(id) {
-    const mySeq = ++seq, box = $(".live"); if (host && mod) { mod.unmount(host); host = null; } box.innerHTML = ""; el.classList.remove("is-live");
-    const L = LIVE[id]; if (!L || !window.WebGLRenderingContext) return;
-    await new Promise((r) => setTimeout(r, 260)); if (mySeq !== seq) return;
-    try {
-      if (!document.querySelector('script[type="importmap"]')) return;
-      const fig = document.createElement("figure"); fig.className = "th tall deckfig"; fig.innerHTML = '<canvas aria-label="Live 3D view. Drag to orbit, click to switch."></canvas>'; box.append(fig);
-      if (L[0] === "lidar") { lidarMod = lidarMod || await import("/static/bs-lidar.js"); fig.dataset.lidar = L[1]; fig.dataset.v = L[2]; mod = lidarMod; host = lidarMod.mountLidar(fig); }
-      else if (L[0] === "fx") { fxMod = fxMod || await import("/static/bs-fx.js"); fig.dataset.fx = L[1]; if (L[2]) fig.dataset.v = L[2]; mod = fxMod; host = fxMod.mountFx(fig); }
-      else { spaceMod = spaceMod || await import("/static/bs-space.js"); fig.dataset.space = L[1]; mod = spaceMod; host = spaceMod.mountSpace(fig); }
-      if (mySeq !== seq) { mod.unmount(host); host = null; return; } el.classList.add("is-live");
-    } catch (e) { console.warn("live", e); }
+    shot.src = `/static/instruments/${item.id}.svg`; shot.alt = t[0] + " illustration"; loupe.src = shot.src; cap.textContent = t[3][0];
+    $(".stats").innerHTML = [["checks", t[3].length], ["sources", t[4]], ...t[3].slice(0, 4).map((c, i) => ["0" + (i + 1), c])].map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
   }
   const wheel = createWheel($(".wheel"), { items, days: days(), palettes: [], initial: 0, onCommit: show, onPick: (item) => show(item) });
   requestAnimationFrame(() => $(".wheel").classList.add("is-in")); wheel.form(); wheel.commitNow(); show(items[0]);

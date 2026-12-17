@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/media/black-star-cover.svg" width="100%" alt="Black Star — 31 open-source investigation tools"></p>
+<p align="center"><img src="docs/media/start-page.webp" width="100%" alt="Black Star start page with the animated star, catalogue charts and Halo"></p>
 
 <p align="center"><a href="https://opblackstar.xyz">Open Black Star ↗</a> · <a href="#the-toolkit">Tool gallery</a> · <a href="#individual-projects">Individual projects</a> · <a href="#methodology-and-safeguards">Methods</a> · <a href="#run-locally">Self-host</a></p>
 
@@ -23,18 +23,49 @@ Follow a contract from award to delivery, trace who owns a company, or check a s
 
 ## The toolkit
 
+Select a diagram to see it full size. The animations illustrate each tool’s method. They contain no live readings.
+
+### Everyday checks
+
 <table>
-<tr><td width="50%"><img src="docs/media/fair-price.jpg" alt="Fair Price"><br><b>Fair Price</b><br><sub>Benchmarks a public contract against hundreds of comparable awards and flags statistical outliers.</sub></td><td width="50%"><img src="docs/media/promises.jpg" alt="Promises"><br><b>Promises</b><br><sub>Follows a funded public project from announcement to the ground, using budgets and satellite imagery.</sub></td></tr>
-<tr><td width="50%"><img src="docs/media/company.jpg" alt="Real Company"><br><b>Real Company</b><br><sub>Checks a company against official registers, filings, public contracts and sanctions lists.</sub></td><td width="50%"><img src="docs/media/crypto.jpg" alt="Crypto Trail"><br><b>Crypto Trail</b><br><sub>Traces funds hop by hop on public ledgers to addresses on official sanctions lists.</sub></td></tr>
-<tr><td width="50%"><img src="docs/media/media.jpg" alt="Media"><br><b>Media</b><br><sub>Maps who owns which outlets, and the public advertising and subsidies flowing to them.</sub></td><td width="50%"><img src="docs/media/infra.jpg" alt="Infra X-ray"><br><b>Infra X-ray</b><br><sub>Reveals websites that share analytics IDs, servers or certificates, exposing hidden networks.</sub></td></tr>
-<tr><td width="50%"><img src="docs/media/image-lab.jpg" alt="Image Lab"><br><b>Image Lab</b><br><sub>Error-level analysis, metadata and earlier copies of an image, to test whether it was altered.</sub></td><td width="50%"><img src="docs/media/geo-truth.jpg" alt="Geo-Truth"><br><b>Geo-Truth</b><br><sub>Verifies when and where a photo was taken from sun angle, shadows and skyline.</sub></td></tr>
-<tr><td width="50%"><img src="docs/media/link-check.jpg" alt="Link Check"><br><b>Link Check</b><br><sub>Breaks a link into its parts and checks each against public threat lists and domain age.</sub></td><td width="50%"><img src="docs/media/scam-radar.jpg" alt="Scam Radar"><br><b>Scam Radar</b><br><sub>Reads a suspicious message and shows exactly which signals mark it as a scam.</sub></td></tr>
-<tr><td width="50%"><img src="docs/media/place.jpg" alt="Place"><br><b>Place</b><br><sub>Real USGS LiDAR survey data for site verification, with drone-path and depth views.</sub></td><td width="50%"><img src="docs/media/watch.jpg" alt="Watch"><br><b>Watch</b><br><sub>Official camera feeds, satellites and disruption data on a live 4K globe.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/link-check.svg"><img width="100%" src="web/static/instruments/link-check.svg" alt="Link Check diagram"></a><br><b>Link Check</b><br><sub>Is this link safe? Age, lookalikes, redirects and phishing lists, scored 0 to 100.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/scam-radar.svg"><img width="100%" src="web/static/instruments/scam-radar.svg" alt="Scam Radar diagram"></a><br><b>Scam Radar</b><br><sub>Paste a suspicious text, SMS or email. Checks its links, numbers and bank details.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/company.svg"><img width="100%" src="web/static/instruments/company.svg" alt="Real Company diagram"></a><br><b>Real Company</b><br><sub>Is this company real? Age, owners, directors, sanctions, website and public contracts.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/money-finder.svg"><img width="100%" src="web/static/instruments/money-finder.svg" alt="Money Finder diagram"></a><br><b>Money Finder</b><br><sub>Search official US sites for unclaimed money in your name.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/privacy-check.svg"><img width="100%" src="web/static/instruments/privacy-check.svg" alt="Privacy Check diagram"></a><br><b>Privacy Check</b><br><sub>A 10-minute checklist: who can see your location, devices and app access.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/rental-check.svg"><img width="100%" src="web/static/instruments/rental-check.svg" alt="Rental Check diagram"></a><br><b>Rental Check</b><br><sub>Is this holiday rental real? Registration number, price, photos and payment links.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/plot-watch.svg"><img width="100%" src="web/static/instruments/plot-watch.svg" alt="Plot Watch diagram"></a><br><b>Plot Watch</b><br><sub>Changes to land and building plots over time.</sub></td><td width="50%"></td></tr>
 </table>
 
-<p align="center"><sub>Also included: Copy-Paste, Mirror Gap, Elections, Profit Shift, Double Dip, Courts, Property, Plot Watch, Plumes, Risk, Citizen Check, Cam Monitor, Money Finder, Privacy Check, Rental Check, Sky Sweep, Street HUD and Road Radar.</sub></p>
+### Watch
 
-<p align="center"><img src="docs/media/hub-tool.jpg" alt="Tool switcher" width="900"></p>
+<table>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/cams.svg"><img width="100%" src="web/static/instruments/cams.svg" alt="Cam Monitor diagram"></a><br><b>Cam Monitor</b><br><sub>Thousands of official public traffic and road-weather cameras on one map.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/street-hud.svg"><img width="100%" src="web/static/instruments/street-hud.svg" alt="Street HUD diagram"></a><br><b>Street HUD</b><br><sub>Point your camera at the street: vehicles detected and labelled live, on your device.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/road-radar.svg"><img width="100%" src="web/static/instruments/road-radar.svg" alt="Road Radar diagram"></a><br><b>Road Radar</b><br><sub>Live vehicle speed estimates from your camera; the screen flashes red over the limit.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/watch.svg"><img width="100%" src="web/static/instruments/watch.svg" alt="Watch diagram"></a><br><b>Watch</b><br><sub>Disruptions, aircraft and satellite passes.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/geo-truth.svg"><img width="100%" src="web/static/instruments/geo-truth.svg" alt="Geo-Truth diagram"></a><br><b>Geo-Truth</b><br><sub>Was this photo really taken there, then?</sub></td><td width="50%"></td></tr>
+</table>
+
+### Watchdog
+
+<table>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/watchdog.svg"><img width="100%" src="web/static/instruments/watchdog.svg" alt="Watchdog modules diagram"></a><br><b>Watchdog modules</b><br><sub>How public money and public power are used. Every result is a signal, with sources.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/fair-price.svg"><img width="100%" src="web/static/instruments/fair-price.svg" alt="Fair Price diagram"></a><br><b>Fair Price</b><br><sub>What a road, building or laptop should have cost, from comparable contracts.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/copy-paste.svg"><img width="100%" src="web/static/instruments/copy-paste.svg" alt="Copy-Paste Consultants diagram"></a><br><b>Copy-Paste Consultants</b><br><sub>Paid studies checked for copied text and cost per original page.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/promises.svg"><img width="100%" src="web/static/instruments/promises.svg" alt="Promise Ledger diagram"></a><br><b>Promise Ledger</b><br><sub>Government promises tracked to money and to the ground.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/mirror-gap.svg"><img width="100%" src="web/static/instruments/mirror-gap.svg" alt="Mirror Gap diagram"></a><br><b>Mirror Gap</b><br><sub>Exports one country reports against imports the other reports.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/elections.svg"><img width="100%" src="web/static/instruments/elections.svg" alt="Election Fingerprint diagram"></a><br><b>Election Fingerprint</b><br><sub>Established statistical tests on polling-station results.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/profit-shift.svg"><img width="100%" src="web/static/instruments/profit-shift.svg" alt="Profit Shift Radar diagram"></a><br><b>Profit Shift Radar</b><br><sub>Where large groups book profits and pay tax.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/property.svg"><img width="100%" src="web/static/instruments/property.svg" alt="Offshore Property diagram"></a><br><b>Offshore Property</b><br><sub>Property held through overseas companies, checked against sanctions and public office.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/plumes.svg"><img width="100%" src="web/static/instruments/plumes.svg" alt="Claim vs Plume diagram"></a><br><b>Claim vs Plume</b><br><sub>Company climate claims next to measured emissions and methane plumes.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/double-dip.svg"><img width="100%" src="web/static/instruments/double-dip.svg" alt="Double Dip diagram"></a><br><b>Double Dip</b><br><sub>The same project funded by several donors.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/risk.svg"><img width="100%" src="web/static/instruments/risk.svg" alt="Risk Forecast diagram"></a><br><b>Risk Forecast</b><br><sub>Where to watch in the next 90 days: regions and buyers, never people.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/citizen-check.svg"><img width="100%" src="web/static/instruments/citizen-check.svg" alt="Citizen Check diagram"></a><br><b>Citizen Check</b><br><sub>Photograph a public works site from the street.</sub></td></tr>
+</table>
+
+### Investigate
+
+<table>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/place.svg"><img width="100%" src="web/static/instruments/place.svg" alt="Places diagram"></a><br><b>Places</b><br><sub>Everything public about a point on the map.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/infra.svg"><img width="100%" src="web/static/instruments/infra.svg" alt="Infra X-ray diagram"></a><br><b>Infra X-ray</b><br><sub>Which websites share an operator.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/media.svg"><img width="100%" src="web/static/instruments/media.svg" alt="Media Ownership diagram"></a><br><b>Media Ownership</b><br><sub>Who owns each outlet.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/courts.svg"><img width="100%" src="web/static/instruments/courts.svg" alt="Court &amp; Gazette Watch diagram"></a><br><b>Court &amp; Gazette Watch</b><br><sub>Insolvencies and court decisions about organisations.</sub></td></tr>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/crypto.svg"><img width="100%" src="web/static/instruments/crypto.svg" alt="Crypto Trail diagram"></a><br><b>Crypto Trail</b><br><sub>Sanctions exposure of a wallet.</sub></td><td width="50%" valign="top"><a href="web/static/instruments/image-lab.svg"><img width="100%" src="web/static/instruments/image-lab.svg" alt="Image Lab diagram"></a><br><b>Image Lab</b><br><sub>Editing, AI markers, place and time in a picture or clip.</sub></td></tr>
+</table>
+
+### Space
+
+<table>
+<tr><td width="50%" valign="top"><a href="web/static/instruments/sky-sweep.svg"><img width="100%" src="web/static/instruments/sky-sweep.svg" alt="Sky Sweep diagram"></a><br><b>Sky Sweep</b><br><sub>Look up a star in NASA's archive, or check whether a dip you found is a known planet.</sub></td><td width="50%"></td></tr>
+</table>
 
 ## Individual projects
 
