@@ -1,0 +1,57 @@
+name: Render public start page
+on:
+  push:
+    branches: [codex/render-home-17]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright pillow
+          python -m playwright install chromium
+          python -m http.server 8085 --bind 127.0.0.1 --directory web >/dev/null 2>&1 &
+          python - <<'PY'
+          import base64, io, time
+          from pathlib import Path
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          root=Path("web")
+          home=Path("products/osint/pages/home.html").read_text().replace("{{nav}}",Path("products/shield/pages/_nav.html").read_text())
+          (root/"index.html").write_text(home)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              page=browser.new_page(viewport={"width":1320,"height":760})
+              page.route("**/*",lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:8085/") else route.abort())
+              page.clock.install()
+              page.goto("http://127.0.0.1:8085/",wait_until="domcontentloaded")
+              page.wait_for_selector("#matrix button")
+              page.evaluate("document.fonts.ready")
+              page.wait_for_timeout(1600)
+              page.clock.pause_at(page.evaluate("Date.now()")+650)
+              box=page.locator(".catalog").bounding_box()
+              print(box)
+              page.set_viewport_size({"width":1320,"height":round(box["y"]+box["height"]+4)})
+              page.clock.run_for(200)
+              page.evaluate("window.BSHero.impact()")
+              frames=[]
+              for i in range(81):
+                  page.clock.fast_forward(40)
+                  frames.append(Image.open(io.BytesIO(page.screenshot())).convert("RGB"))
+              print("different",len(set(f.crop((20,80,440,440)).tobytes() for f in frames)))
+              for kind in ("preview","motion"):
+                  out=io.BytesIO()
+                  if kind=="preview":
+                      frames[36].resize((880,round(frames[36].height*2/3))).save(out,format="JPEG",quality=81)
+                  else:
+                      frames[0].save(out,format="WEBP",lossless=True,save_all=True,append_images=frames[1:],duration=[40]*80+[950],loop=0,method=3)
+                  data=base64.b64encode(out.getvalue()).decode()
+                  print(kind,len(data))
+                  for k in range(0,len(data),4000):
+                      print(kind+"__"+data[k:k+4000]+"__END")
+          PY
