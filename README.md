@@ -1,19 +1,8 @@
-<p align="center"><img src="web/static/favicon.svg" alt="Black Star" width="160"></p>
+<p align="center"><img src="docs/media/black-star-cover.svg" width="100%" alt="Black Star — 31 open-source investigation tools"></p>
 
-<h1 align="center">Black Star</h1>
+<p align="center"><a href="https://opblackstar.xyz">Open Black Star ↗</a> · <a href="#the-toolkit">Tool gallery</a> · <a href="#individual-projects">Individual projects</a> · <a href="#methodology-and-safeguards">Methods</a> · <a href="#run-locally">Self-host</a></p>
 
-<p align="center"><b>Open-source investigation tools for public accountability.</b><br>
-Follow public money, test official claims and surface signs of fraud, using official public records only.</p>
-
-<p align="center">
-<a href="https://opblackstar.xyz"><b>Live platform: opblackstar.xyz</b></a> ·
-<a href="#the-toolkit">Toolkit</a> ·
-<a href="#methodology-and-safeguards">Methodology</a> ·
-<a href="#run-locally">Self-host</a><br>
-<sub>31 tools · free to use · AGPL-3.0 · no account required · nothing you check is stored</sub>
-</p>
-
----
+Follow a contract from award to delivery, trace who owns a company, or check a suspicious message. Black Star brings the records, comparisons and source links together so you can verify each finding.
 
 ## Who it is for
 
@@ -32,8 +21,6 @@ Follow public money, test official claims and surface signs of fraud, using offi
 - **Verify evidence**: test whether a photo was edited, when and where it was taken, and whether a document copies an earlier source.
 - **Detect fraud and scams**: screen companies, links, messages and crypto addresses against official registers, sanctions lists and threat data.
 
-<p align="center"><img src="docs/media/home.jpg" alt="Black Star platform" width="900"></p>
-
 ## The toolkit
 
 <table>
@@ -48,6 +35,17 @@ Follow public money, test official claims and surface signs of fraud, using offi
 <p align="center"><sub>Also included: Copy-Paste, Mirror Gap, Elections, Profit Shift, Double Dip, Courts, Property, Plot Watch, Plumes, Risk, Citizen Check, Cam Monitor, Money Finder, Privacy Check, Rental Check, Sky Sweep, Street HUD and Road Radar.</sub></p>
 
 <p align="center"><img src="docs/media/hub-tool.jpg" alt="Tool switcher" width="900"></p>
+
+## Individual projects
+
+These public repositories contain artwork and project descriptions. The investigation tools currently run from this repository.
+
+| Everyday checks | More checks | Interactive studies |
+| --- | --- | --- |
+| [Link Check](https://github.com/kozimateo/blackstar-link-check) | [Privacy Check](https://github.com/kozimateo/blackstar-privacy-check) | [Bar](https://github.com/kozimateo/blackstar-bar) |
+| [Scam Radar](https://github.com/kozimateo/blackstar-scam-radar) | [Rental Check](https://github.com/kozimateo/blackstar-rental-check) | [Frame Diff](https://github.com/kozimateo/blackstar-frame-diff) |
+| [Real Company](https://github.com/kozimateo/blackstar-company) | [Plot Watch](https://github.com/kozimateo/blackstar-plot-watch) | [Review](https://github.com/kozimateo/blackstar-review) |
+| [Money Finder](https://github.com/kozimateo/blackstar-money-finder) |  |  |
 
 ## Methodology and safeguards
 

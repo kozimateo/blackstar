@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="438" viewBox="0 0 1280 438" role="img" aria-labelledby="name">
+<title id="name">Black Star — Public records and investigation tools</title>
+<defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#525356"/></pattern><radialGradient id="halo"><stop stop-color="#292a2c"/><stop offset="1" stop-color="#0b0c0d"/></radialGradient></defs>
+<rect width="1280" height="438" fill="#0b0c0d"/><ellipse cx="985" cy="219" rx="310" ry="219" fill="url(#halo)"/><rect x="705" y="12" width="555" height="414" fill="url(#grid)" opacity=".65"/>
+<path d="M56 344H641M726 219h513M982 31v376" stroke="#393a3b"/>
+<g fill="#f3f3ef" font-family="Arial,Helvetica,sans-serif"><text x="49" y="232" font-size="134" letter-spacing="-8">Black Star</text><text x="58" y="289" font-size="31" letter-spacing="-.8" fill="#ccc">Investigate public records</text></g>
+<rect x="58" y="59" width="10" height="10" fill="#ff694c"/><g fill="#d6d6d3" font-family="monospace" font-size="18" letter-spacing="1.5"><text x="84" y="71">OPEN SOURCE / AGPL-3.0</text><text x="58" y="388">31 TOOLS</text><text x="635" y="388" text-anchor="end">PUBLIC ACCOUNTABILITY</text></g>
+<g transform="translate(982 219) scale(1.38)">
+<style>@media (prefers-reduced-motion:no-preference){@keyframes bs-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.bs-orbit{transform-origin:0 0;animation:bs-spin 12s linear infinite}}</style>
+<g transform="rotate(-21.77)"><g class="bs-orbit"><ellipse rx="120" ry="73.6" fill="none" stroke="#a2a3a5" stroke-width="4"/><g fill="#fafafa"><circle cx="120" cy="0" r="7"/><circle cx="-120" cy="0" r="7"/></g></g></g>
+<path transform="scale(.4845)" fill="#f3f3ef" d="M0 -244 C4 -143 6 -77 16 -45 Q22 -29 56 -68 Q35 -35 40 -32 L53 -35 Q32 -22 48 -17 C69 -10 128 -5 200 0 C116 4 66 9 44 17 Q30 23 53 36 L39 33 Q35 38 55 68 Q21 30 16 46 C7 79 4 155 0 262 L0 60 Q4 16 24 0 Q4 -12 0 -60 Z M0 -244 C-4 -143 -6 -77 -16 -45 Q-22 -29 -56 -68 Q-35 -35 -40 -32 L-53 -35 Q-32 -22 -48 -17 C-69 -10 -128 -5 -200 0 C-116 4 -66 9 -44 17 Q-30 23 -53 36 L-39 33 Q-35 38 -55 68 Q-21 30 -16 46 C-7 79 -4 155 0 262 L0 60 Q-4 16 -24 0 Q-4 -12 0 -60 Z"/>
+</g></svg>
