@@ -4,7 +4,7 @@
 <style> .hi { color: var(--warn); } svg.line { width: 100%; height: 160px; } </style></head>
 <body>
 {{nav}}
-<main>
+<main data-board="ledger">
   <figure class="th" data-fx="blueprint" data-v="mirror"><canvas tabindex="0" aria-label="Interactive illustration. What one country says it sent, against what the other says it got."></canvas><figcaption><span>What one country says it sent, against what the other says it got.</span><span>Illustration with example data</span></figcaption></figure>
   <h1>Mirror Gap</h1>
   <p class="muted">Official trade statistics checked against themselves: what one country says it exported vs what the other says it imported, battlefield-relevant goods (the Common High Priority list) going to transit countries, and prices per kg far from normal. Trade data lags by months; the data age is shown below.</p>
@@ -19,7 +19,7 @@
 <script src="/static/wd.js"></script>
 <script>
 getJSON("/api/mirrorgap").then(d => {
-  $("#age").textContent = "Monthly data up to " + (d.data_to || "–") + ".";
+  $("#age").textContent = d.data_to ? "Monthly data up to " + d.data_to + "." : "Monthly trade records are unavailable.";
   const cols = [["partner_name", "Partner"], ["product", "HS6"], ["tier", "Tier"], ["label", "Item", v => esc(String(v).slice(0, 70))], ["baseline_2021_month", "€/month 2021", eur], ["recent_month", "€/month now", eur], ["ratio", "×", (v, r) => `<b class="${r.flag ? "hi" : ""}">${v == null ? "new" : num(v, 1)}</b>`]];
   table($("#spikes"), d.spikes.filter(r => r.flag).slice(0, 40), cols, show);
   table($("#ref"), d.reference.slice(0, 15), cols, show);

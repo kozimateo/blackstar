@@ -1926,3 +1926,23 @@ a.md-link:hover {
 .term-shot .frame:focus-within img {
   filter: none;
 }
+
+.bs-mark img { display:block; height:clamp(34px,5.5vh,46px); width:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .bs-mark img { transition:transform .32s cubic-bezier(.2,.8,.2,1); }
+  .bs-mark:is(:hover,:focus-visible) img { transform:perspective(160px) rotateY(28deg) scale(1.09); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .bs-mark img, header.top nav a, .mods a.card, .hero .reveal { transition:none; }
+}
+
+/* Match the catalogue while preserving the editor cell grid. */
+.stage .pane,.stage .bar,.stage .desk,.wheel-item {border-radius:7px;border-color:var(--line)}
+.stage .pane,.stage .bar {background:color-mix(in srgb,var(--bg) 93%,var(--ink))}
+.stage .bar {box-shadow:inset 0 1px var(--line)}
+.wheel-item[aria-selected="true"] {outline:1px solid var(--ink);outline-offset:2px}
+.stage .switch {border-radius:30px}
+.bar .label,.frame-top .brand {font-weight:400;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){.wheel-item {transition:border-color .25s,outline-color .25s}}
+
+body{--bg:#090909;--ink:#efefed;--line:#333;--accent:#ff7052;--dim:#aaa}.stage .bar,.stage .pane{background:#19191a}.stage .switch a{font:12px "IBM Plex Mono",monospace}.stage .wheel-item[aria-selected=true]{outline-color:#ff7052}
