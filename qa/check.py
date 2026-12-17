@@ -33,7 +33,7 @@ def verify(browser, slug, root):
         page.set_default_timeout(5000)
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
-        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base+"/") else r.abort())
+        page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base+"/") or r.request.url.startswith("https://tile.openstreetmap.org/") else r.abort())
         assert page.goto(base).ok
         page.locator("h1").first.wait_for()
         def api(path,body=None):
@@ -83,7 +83,7 @@ def verify(browser, slug, root):
             assert len(api("/api/plots").json())==1
             page.evaluate("map.setView([38.003,23.704],15,{animate:false});load()")
             page.wait_for_selector("[data-del]")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(2200)
         page.evaluate("window.scrollTo(0,0)")
         img=Image.open(BytesIO(page.screenshot())).convert("RGB")
         buf=BytesIO()

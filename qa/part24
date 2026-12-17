@@ -3,9 +3,9 @@
 <title>Plot Watch</title>
 <link rel="stylesheet" href="/static/suite.css"><meta name="theme-color" content="#070709"><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
 <style>
-  #map { height: 58vh; min-height: 320px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
+  #map { height: 58vh; min-height: 320px; border: 1px solid var(--line); border-radius: 6px; }
   .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9); }
-  .leaflet-container { background: linear-gradient(#ffffff0c 1px, transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px),#091011; background-size:32px 32px; } .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: var(--muted) !important; }
+  .leaflet-container { background: linear-gradient(#ffffff18 1px, transparent 1px),linear-gradient(90deg,#ffffff18 1px,transparent 1px),#091011; background-size:32px 32px; } .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: var(--muted) !important; }
   .leaflet-control-attribution a { color: var(--muted) !important; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; } .bar input { flex: 1 1 200px; min-width: 0; }
   .row-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .row-item:last-child { border: 0; }
@@ -28,9 +28,15 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const map = L.map("map").setView([38.0, 23.7], 9);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
+const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
 function position(){const p=map.getCenter();document.getElementById("coords").textContent=p.lat.toFixed(5)+"°, "+p.lng.toFixed(5)+"°  /  Z"+map.getZoom()} map.on("moveend",position);position();
 const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ececed";
+L.control.scale({imperial:false}).addTo(map);
+const note = L.control({position:'topright'});
+note.onAdd=()=>{const el=L.DomUtil.create('div');el.style.cssText='background:#0b0c0ddd;border-left:3px solid #ff7148;padding:6px 10px;color:#ddd;font:11px monospace';el.textContent="Loading tiles"; return el;};
+note.addTo(map);
+tiles.on("tileerror",()=>{note.getContainer().textContent="Tiles unavailable · grid only"});
+tiles.on("tileload",()=>{note.getContainer().textContent="OpenStreetMap"});
 let pts = [], poly = null, layers = L.layerGroup().addTo(map);
 function redraw() { if (poly) map.removeLayer(poly); poly = pts.length ? L.polygon(pts, {color: accent, weight: 2, fillOpacity: .15}).addTo(map) : null; }
 map.on("click", e => { pts.push([e.latlng.lat, e.latlng.lng]); redraw(); });
@@ -48,7 +54,8 @@ async function load() {
   try {
     const ps = await j("/api/plots"); layers.clearLayers();
     $("#list").innerHTML = ps.map(p => {
-      L.geoJSON(p.geojson, {style: {color: "#ff734b", weight: 2, fillOpacity: .18}}).addTo(layers);
+      const label=document.createElement("span"); label.textContent=(p.name||"Plot "+p.id)+" · "+p.area_ha+" ha";
+      L.geoJSON(p.geojson, {style: {color: "#ff734b", weight: 2, fillOpacity: .18}}).bindTooltip(label,{permanent:true,direction:"top"}).addTo(layers);
       return `<div class="row-item"><b>${esc(p.name || "Plot " + p.id)}</b> <span class="muted">${p.area_ha} ha · last pass ${esc(p.last_pass || "pending")}${p.pending ? " · change seen once, waiting for the next pass" : ""}</span>
         ${p.alerts.map(a => `<div><span class="v-suspicious">${esc(KIND[a.kind] || a.kind)}</span> ${a.area_ha} ha, first seen ${esc(a.first_seen)}, confirmed ${esc(a.confirmed)}
         <div class="pics"><figure><img src="/api/plots/alerts/${a.id}/before.png" alt="before"><figcaption>before (same season, last year)</figcaption></figure><figure><img src="/api/plots/alerts/${a.id}/after.png" alt="after"><figcaption>after</figcaption></figure></div></div>`).join("")}
