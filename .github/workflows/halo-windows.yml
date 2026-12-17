@@ -19,7 +19,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          git archive --format=zip -o app.zip HEAD core web products engines desktop cli.py requirements.txt LICENSE
+          git archive --format=zip -o app.zip HEAD core web products engines detectors ingest migrations alembic.ini desktop cli.py requirements.txt LICENSE
           if ($LASTEXITCODE) {throw 'archive failed'}
           Expand-Archive app.zip BlackStar
           Copy-Item desktop/START-HERE.txt BlackStar
@@ -71,4 +71,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          gh release create windows-preview-1 BlackStar-Windows-x64.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Black Star for Windows · Preview 1" --notes "Portable Windows x64 suite with 31 tool interfaces, Sky Dive and Halo 11. Extract the full ZIP and launch BlackStar.exe. Requires Edge WebView2. Unsigned preview. Live lookups need internet and some tools require external data, services or models."
+          gh release create windows-preview-2 BlackStar-Windows-x64.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Black Star for Windows · Preview 2" --notes "Portable Windows x64 suite with 31 tool interfaces, Sky Dive and Halo 11. Extract the full ZIP and launch BlackStar.exe. Requires Edge WebView2. Unsigned preview. Live lookups need internet and some tools require external data, services or models."
