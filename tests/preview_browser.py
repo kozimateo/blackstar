@@ -28,6 +28,18 @@ with sync_playwright() as pw:
             print(width, path, flush=True)
             assert page.goto(base + path, wait_until="domcontentloaded").ok
             page.locator("#bs-halo").wait_for()
+            if path.startswith("/tools/"):
+                diagram = page.locator(".bs-diagram")
+                diagram.wait_for()
+                image = diagram.locator("img")
+                assert image.evaluate("el => el.naturalWidth === 720")
+                assert image.get_attribute("src").endswith(path.split("/")[-1] + ".svg")
+                button = diagram.locator("button")
+                initial = image.is_visible()
+                button.click()
+                assert image.is_visible() != initial
+                button.click()
+                assert image.is_visible() == initial
             if "/review/" in path:
                 page.locator("#new").click()
                 page.locator("#yes").click()

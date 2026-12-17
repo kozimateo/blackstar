@@ -188,3 +188,49 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
   window.BlackStar = { open: open, tools: TOOLS };
 })();
+
+/* Diagram previews use the same SVG assets as the project gallery. */
+(() => {
+  const page = document.querySelector("main");
+  const tool = window.BlackStar?.tools.find(t => t[2] === location.pathname);
+  if (!page || !tool || !location.pathname.startsWith("/tools/")) return;
+  const slug = tool[2].split("/").pop();
+  const original = page.querySelector(":scope > figure.th");
+  const panel = document.createElement("section");
+  panel.className = "bs-diagram";
+  panel.setAttribute("aria-label", tool[1]+" illustration");
+  const image = new Image();
+  image.alt = tool[1]+" · animated example";
+  image.width = 720; image.height = 366;
+  const control = document.createElement("button");
+  control.type = "button";
+  panel.append(control, image);
+  const css = document.createElement("style");
+  css.textContent = `
+  main .bs-diagram { position:relative;display:grid;grid-template-columns:1fr;margin:4px 0 20px;max-width:720px;overflow:hidden;border:1px solid #313233;background:#101112;border-radius:6px; }
+  main .bs-diagram img{display:block;width:100%;height:auto;grid-row:1}
+  main .bs-diagram button {display:block;justify-self:start;margin:8px 12px;padding:8px 14px;border:1px solid #474747;border-radius:40px;color:#eee;background:#212224;font:12px "IBM Plex Mono",monospace;cursor:pointer}
+  main .bs-diagram button:hover{background:#eee;color:#101010}
+  main .bs-diagram img[hidden],main>figure.th.bs-stowed{display:none!important}
+  main .bs-diagram.compact{width:fit-content;background:transparent;border:0;margin:0 0 8px;float:none}
+  main .bs-diagram.compact button{margin:0}
+  main .bs-diagram.on-map{position:fixed;bottom:32px;left:12px;max-width:min(410px,75vw);z-index:1100;float:none}
+  @media(min-width:960px){main>.bs-diagram:not(.compact,.on-map){float:right;width:46%;margin:0 0 20px 24px}main>.bs-diagram~:is(section,.stack,.card,.table-wrap,footer,h2){clear:both}}
+  `;
+  document.head.append(css);
+  if(slug==="cams")panel.classList.add("on-map");
+  function expand(on) {
+    image.hidden = !on;
+    panel.classList.toggle("compact", !on);
+    original?.classList.toggle("bs-stowed", on);
+    control.setAttribute("aria-expanded",String(on));
+    control.textContent = on ? (original ? "Open interactive view" : "Hide illustration") : "Show illustration";
+    if (!on && original) window.dispatchEvent(new Event("resize"));
+  }
+  control.onclick = () => expand(image.hidden);
+  image.onload = () => {
+    if(original) original.before(panel); else page.prepend(panel);
+    expand(!["cams","street-hud","road-radar"].includes(slug));
+  };
+  image.src = "/static/instruments/" + slug + ".svg";
+})();
