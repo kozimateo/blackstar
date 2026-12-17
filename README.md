@@ -42,14 +42,20 @@ Live lookups need internet access. Some tools require separate datasets, configu
 
 ## Individual projects
 
-These public repositories contain artwork and project descriptions. The investigation tools currently run from this repository.
+Each repository includes its own source, setup guide, running interface preview and browser test. Use Python 3.12 to run a single tool independently. The [Windows package](#start-on-windows) includes the complete suite.
 
-| Everyday checks | More checks | Interactive studies |
-| --- | --- | --- |
-| [Link Check](https://github.com/kozimateo/blackstar-link-check) | [Privacy Check](https://github.com/kozimateo/blackstar-privacy-check) | [Bar](https://github.com/kozimateo/blackstar-bar) |
-| [Scam Radar](https://github.com/kozimateo/blackstar-scam-radar) | [Rental Check](https://github.com/kozimateo/blackstar-rental-check) | [Frame Diff](https://github.com/kozimateo/blackstar-frame-diff) |
-| [Real Company](https://github.com/kozimateo/blackstar-company) | [Plot Watch](https://github.com/kozimateo/blackstar-plot-watch) | [Review](https://github.com/kozimateo/blackstar-review) |
-| [Money Finder](https://github.com/kozimateo/blackstar-money-finder) |  |  |
+| Project | What it does |
+| --- | --- |
+| [Link Check](https://github.com/kozimateo/blackstar-link-check) | Trace redirects and inspect domain signals. |
+| [Scam Radar](https://github.com/kozimateo/blackstar-scam-radar) | Review suspicious messages for impersonation and payment requests. |
+| [Privacy Check](https://github.com/kozimateo/blackstar-privacy-check) | Work through a device settings checklist. |
+| [Real Company](https://github.com/kozimateo/blackstar-company) | Compare business identifiers and registry records. |
+| [Rental Check](https://github.com/kozimateo/blackstar-rental-check) | Check a listing for suspicious domains and registration details. |
+| [Plot Watch](https://github.com/kozimateo/blackstar-plot-watch) | Save a parcel and run satellite change checks. |
+| [Money Finder](https://github.com/kozimateo/blackstar-money-finder) | Browse official US unclaimed property directories. |
+| [Bar](https://github.com/kozimateo/blackstar-bar) | Position a floating control inside a viewport. |
+| [Frame Diff](https://github.com/kozimateo/blackstar-frame-diff) | Measure pixel changes between grayscale frames. |
+| [Review](https://github.com/kozimateo/blackstar-review) | Test approval and rejection of proposed actions. |
 
 ## Methodology and safeguards
 
