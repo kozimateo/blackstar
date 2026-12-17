@@ -44,7 +44,7 @@
     ["Records", "Corrections", "/corrections", "Corrections and right of reply.", ""],
     ["Records", "Journalists", "/leads", "Lead queue for reporters.", ""]
   ];
-  var pal, input, list, items = [], idx = 0, opener = null;
+  var activeMic=null, pal, input, list, items = [], idx = 0, opener = null;
 
   function score(t, q) {
     var name = t[1].toLowerCase(), hay = (t[1] + " " + t[0] + " " + t[3] + " " + t[4]).toLowerCase(), s = 0;
@@ -64,6 +64,43 @@
     pal.innerHTML = '<div class="box"><div class="q"><span>$</span><input type="text" autocomplete="off" spellcheck="false" placeholder="Find a tool, or type something to search public records" aria-label="Find a tool"></div><ul role="listbox"></ul><div class="foot"><span>↑ ↓ choose</span><span>Enter open</span><span>Esc close</span></div></div>';
     document.body.appendChild(pal);
     input = pal.querySelector("input"); list = pal.querySelector("ul");
+    const bar=document.createElement("div");
+    bar.className="halo-actions";
+    bar.innerHTML='<a href="/#sky-dive">Sky Dive ↘</a><button type="button">Speak</button><button type="button">Read choices</button><small role="status"></small>';
+    pal.querySelector(".q").after(bar);
+    const [mic,read]=bar.querySelectorAll("button"), note=bar.querySelector("small");
+    bar.querySelector("a").onclick=e=>{
+      close();
+      const sky=document.getElementById("sky-dive");
+      if(sky){e.preventDefault();sky.scrollIntoView({block:"start"});sky.querySelector("button")?.focus({preventScroll:true})}
+    };
+    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+    mic.disabled=!Speech;
+    read.disabled=!window.speechSynthesis;
+    const hint=Speech?"Say a tool name or Sky Dive. Your browser may process voice online.":"Voice input unavailable here. Type a tool name.";
+    note.textContent=hint;
+    read.onclick=()=>{
+      const names=Array.from(list.querySelectorAll("a")).slice(0,3).map(a=>a.innerText).join(". ");
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(names||"Try Sky Dive or another tool name"));
+    };
+    mic.onclick=()=>{
+      if(activeMic){activeMic.abort();return}
+      const rec=new Speech();
+      rec.lang="en-US";
+      rec.onresult=e=>{
+        if(activeMic!==rec||!pal.classList.contains("open"))return;
+        const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+        const phrase=e.results[0][0].transcript.replace(/^(open|show|go to) +/i,"").trim();
+        if(clean(phrase)==="skydive"){bar.querySelector("a").click();return}
+        const match=TOOLS.find(t=>clean(t[1])===clean(phrase));
+        if(match){close();location.assign(match[2]);return}
+        input.value=phrase;render();note.textContent="Choose a match or try again.";
+      };
+      rec.onerror=()=>{note.textContent="No voice input. Check microphone access or type instead."};
+      rec.onend=()=>{if(activeMic===rec){activeMic=null;mic.textContent="Speak"}};
+      try{rec.start();activeMic=rec;mic.textContent="Stop";note.textContent=hint}catch{note.textContent="Voice unavailable. Type instead."}
+    };
     input.addEventListener("input", render);
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
@@ -107,6 +144,7 @@
     opener = document.activeElement; input.value = ""; render(); pal.classList.add("open"); document.documentElement.style.overflow = "hidden"; input.focus();
   }
   function close() {
+    activeMic?.abort();window.speechSynthesis?.cancel();
     halo.setAttribute("aria-expanded","false");
     if (!pal) return; pal.classList.remove("open"); document.documentElement.style.overflow = "";
     if (opener && opener.focus) try { opener.focus(); } catch (e) { }
@@ -143,16 +181,94 @@
   const halo=document.createElement("button");
   halo.type="button";halo.id="bs-halo";halo.title="Halo · Find a tool (Ctrl K)";
   halo.setAttribute("aria-label",halo.title);halo.setAttribute("aria-expanded","false");
-  halo.innerHTML='<svg viewBox="-128 -128 256 256" aria-hidden="true"><circle r="95"/>'+
-    Array.from({length:8},(_,i)=>'<g transform="rotate('+45*i+')"><circle cy="-95" r="28"/></g>').join("")+'</svg>';
+  const skin=document.createElement("style");
+  skin.textContent=`
+  body #bs-halo{position:fixed;right:18px;bottom:18px;width:clamp(58px,6vw,78px);height:auto;aspect-ratio:1;padding:0;border:none;background:transparent;touch-action:none;cursor:grab;z-index:3010;filter:drop-shadow(0 5px 8px #0009)}
+  body #bs-halo:active{cursor:grabbing}
+  .halo-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #363638}
+  body .bs-pal .halo-actions :is(a,button){display:block;background:#242427;color:#fafafa;font:12px Inter,Arial,sans-serif;border:1px solid #424247;border-radius:20px;padding:8px 12px;cursor:pointer;text-decoration:none}
+  .halo-actions small{width:100%;font:12px/1.45 Inter,Arial,sans-serif;color:#b9b9be}
+  .halo-actions button:disabled{opacity:.5}
+  body .bs-pal .box{overflow:auto;max-height:78dvh}
+  body.home .catalog{gap:clamp(6px,1vw,15px);padding:clamp(10px,2.4vw,36px);background:#070708}
+  body.home .catalog .instrument:not(.hero){background:linear-gradient(145deg,#19191b,#101012);border:1px solid #29292b;border-radius:8px}
+  .catalog .lookup .bs-q{border-bottom:1px solid #505054}
+  .catalog .readout a:hover{color:#ff8268}
+  body.home #sky-dive{scroll-margin:80px;background:radial-gradient(ellipse at 74% 58%,#1b1d21,transparent 58%),#09090a}
+  body.home #sky-dive h2,body.home #bs-workbench h2{font:400 clamp(38px,5.6vw,86px)/1 Inter,Arial,sans-serif;letter-spacing:-.065em}
+  main[data-board]{padding-bottom:100px}
+  main[data-board] h1{letter-spacing:-.059em;line-height:1.04;text-wrap:balance}
+  main[data-board] :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select){border-radius:5px;border-color:#404044}
+  main[data-board] .card{background:#131315;border:1px solid #29292d;border-radius:7px}
+  main[data-board] th{letter-spacing:.055em;font:11px/1.45 "IBM Plex Mono",monospace;text-transform:uppercase}
+  main[data-board] td{font-variant-numeric:tabular-nums}
+  body .leaflet-container{background:#101113}
+  body .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.86) brightness(.93)}
+  body .leaflet-control-zoom a{background:#19191b;color:white}
+  body .leaflet-tooltip{background:#0d0e10eb;color:white;border:1px solid #ffffff36;border-left:3px solid #ff7046;font:11px monospace}
+  @media(max-width:680px){body.home .catalog{padding:8px}body #bs-halo{right:10px;bottom:12px}}
+  `;
+  document.head.append(skin);
+  halo.title="Halo · Drag to move, press to explore";
+  halo.setAttribute("aria-label",halo.title);
+  const c=document.createElement("canvas");
+  c.width=c.height=216;c.style.cssText="width:100%;height:100%;display:block";
+  halo.replaceChildren(c);
+  const ctx=c.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let start,dragged=false,look=0,tilt=0,phase=0,last=-100;
+  const place=(x,y)=>{
+    halo.style.left=Math.max(0,Math.min(innerWidth-halo.offsetWidth,x))+"px";
+    halo.style.top=Math.max(0,Math.min(innerHeight-halo.offsetHeight,y))+"px";
+    halo.style.right=halo.style.bottom="auto";
+  };
+  halo.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    const r=halo.getBoundingClientRect();start=[e.clientX,e.clientY,r.x,r.y];dragged=false;halo.setPointerCapture(e.pointerId)
+  };
+  halo.onpointermove=e=>{
+    if(!start)return;
+    const dx=e.clientX-start[0],dy=e.clientY-start[1];
+    if(Math.hypot(dx,dy)>5)dragged=true;
+    if(dragged)place(start[2]+dx,start[3]+dy)
+  };
+  halo.onlostpointercapture=()=>{start=null};
+  halo.addEventListener("click",e=>{if(dragged&&e.detail){e.stopImmediatePropagation();dragged=false}},true);
+  addEventListener("resize",()=>{if(halo.style.left)place(halo.offsetLeft,halo.offsetTop)});
+  addEventListener("pointermove",e=>{
+    const r=halo.getBoundingClientRect();
+    look=Math.tanh((e.clientX-r.x-r.width/2)/180);tilt=Math.tanh((e.clientY-r.y-r.height/2)/180)
+  },{passive:true});
+  function draw(now){
+    if(!reduce.matches)requestAnimationFrame(draw);
+    if(now-last<30&&!reduce.matches)return;
+    last=now;
+    const t=reduce.matches?0:now/1000,on=halo.getAttribute("aria-expanded")==="true";
+    phase+=((on?1:0)-phase)*(reduce.matches?1:.13);
+    ctx.setTransform(3,0,0,3,108,108+5*Math.sin(2*t));ctx.clearRect(-40,-40,80,80);
+    function ball(x,y,r,hot){
+      const g=ctx.createRadialGradient(x-r*.36,y-r*.55,0,x,y,r);
+      ["#fff",hot?"#ff9861":"#dce4ec",hot?"#e64114":"#60636b","#101116","#ccc"].forEach((v,i)=>g.addColorStop([0,.25,.49,.87,1][i],v));
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()
+    }
+    const parts=[{z:0,paint:()=>{
+      ball(0,0,14-phase*2,false);
+      ctx.fillStyle="#090a0d";ctx.beginPath();ctx.ellipse(look*3,tilt*3,9,6,0,0,7);ctx.fill();
+      for(const x of [-3,3]){ctx.fillStyle=on?"#ff7950":"white";ctx.beginPath();ctx.ellipse(look*4+x,tilt*4,1.3,Math.sin(t*1.7)>.993?.45:2.7,0,0,7);ctx.fill()}
+    }}];
+    for(let i=0;i<96;i++){
+      const a=i*Math.PI/48+t*.44+phase*1.2,d=23+phase*4,b=.86+.32*Math.sin(t*.8)+tilt*.23;
+      const u=d*Math.cos(a),v=d*Math.sin(a)*Math.cos(b),z=d*Math.sin(a)*Math.sin(b),k=106/(106-z),w=-.57+.32*look;
+      const x=k*(u*Math.cos(w)-v*Math.sin(w)),y=k*(v*Math.cos(w)+u*Math.sin(w));
+      parts.push({z,paint:()=>{if(i%12===0)ball(x,y,k*(3.25+phase),i===0);else{ctx.fillStyle="#e4ebff99";ctx.fillRect(x,y,.9,.9)}}})
+    }
+    parts.sort((a,b)=>a.z-b.z).forEach(p=>p.paint())
+  }
+  draw(0);reduce.addEventListener("change",()=>draw(performance.now()));
+  new MutationObserver(()=>{if(reduce.matches)draw(0)}).observe(halo,{attributes:true,attributeFilter:["aria-expanded"]});
   halo.onclick=()=>pal?.classList.contains("open")?close():open();
   halo.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
   function install(){
     document.body.append(halo);
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      halo.querySelector("svg").animate([{transform:"scale(.3)"},{transform:"scale(1)"}],{duration:540,easing:"ease-out"});
-      halo.querySelectorAll("g circle").forEach((node,i)=>node.animate([{transform:"scale(0)"},{transform:"scale(1)"},{transform:"scale(.38)"}],{duration:900,delay:260+i*58,fill:"backwards"}));
-    }
     const head=document.querySelector("main h1:not(.wordmark):not(.sr-only)");
     const row=TOOLS.find(t=>t[2]===location.pathname);
     if(head&&row&&!location.pathname.startsWith("/static/")){
@@ -195,6 +311,7 @@
   const tool = window.BlackStar?.tools.find(t => t[2] === location.pathname);
   if (!page || !tool || !location.pathname.startsWith("/tools/")) return;
   const slug = tool[2].split("/").pop();
+  if(!["sky-sweep","watch","place"].includes(slug))return;
   const original = page.querySelector(":scope > figure.th");
   const panel = document.createElement("section");
   panel.className = "bs-diagram";
@@ -207,7 +324,7 @@
   panel.append(control, image);
   const css = document.createElement("style");
   css.textContent = `
-  main .bs-diagram { position:relative;scroll-margin-top:90px;display:grid;grid-template-columns:1fr;margin:4px 0 20px;max-width:720px;overflow:hidden;border:1px solid #313233;background:#101112;border-radius:6px; }
+  main .bs-diagram { position:relative;scroll-margin-top:90px;display:grid;grid-template-columns:1fr;margin:4px 0 20px;max-width:720px;overflow:hidden;border:1px solid #313233;background:#070708;border-radius:6px; }
   main .bs-diagram img{display:block;width:100%;height:auto;grid-row:1}
   main .bs-diagram button {display:block;justify-self:start;margin:8px 12px;padding:8px 14px;border:1px solid #474747;border-radius:40px;color:#eee;background:#212224;font:12px "IBM Plex Mono",monospace;cursor:pointer}
   main .bs-diagram button:hover{background:#eee;color:#101010}
@@ -231,7 +348,7 @@
   control.onclick = () => expand(image.hidden);
   image.onload = () => {
     if(original) original.before(panel); else page.prepend(panel);
-    expand(!["cams","street-hud","road-radar"].includes(slug));
+    expand(true);
   };
   image.src = "/static/instruments/" + slug + ".svg";
 })();
