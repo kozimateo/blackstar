@@ -18,13 +18,13 @@
 <body>
 <header class="bs-head"><a href="https://github.com/kozimateo/blackstar">Black Star</a><span>Everyday checks / 01</span></header>
 <main data-board="check"><div class="bs-code">URL analysis</div><div class="hero"><h1>Link Check</h1>
-    <p class="muted">Paste a link from a message or email. We open it safely on our server (no scripts run) and tell you how much to trust it.</p></div>
+    <p class="muted">Paste a link from a message or email. The local checker follows redirects without executing page scripts and explains potential risks.</p></div>
   <form class="check" id="f">
     <input id="u" name="u" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
            placeholder="https://example.com/…" aria-label="Link to check" required>
     <button class="primary" type="submit">Check</button>
   </form>
-  <p class="faint" style="font-size:12px">We don't keep a record of the links you check. Results are only saved if you save a local result (kept 7 days).</p>
+  <p class="faint" style="font-size:12px">Use Save local result to keep a report for seven days. The report link works on this computer.</p>
   <p id="busy" class="muted">Checking… this takes up to 15 seconds.</p>
   <p id="err" class="v-dangerous"></p>
   <section id="out" hidden>

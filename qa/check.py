@@ -81,7 +81,7 @@ def verify(browser, slug, root):
             r=api("/api/plots",{"name":"Sample parcel","geojson":shape})
             assert r.ok,r.text()
             assert len(api("/api/plots").json())==1
-            page.evaluate("map.setZoom(14,{animate:false});load()")
+            page.evaluate("map.setView([38.003,23.704],15,{animate:false});load()")
             page.wait_for_selector("[data-del]")
         page.wait_for_timeout(450)
         page.evaluate("window.scrollTo(0,0)")
@@ -94,6 +94,7 @@ def verify(browser, slug, root):
         page.set_viewport_size({"width":390,"height":844})
         page.wait_for_timeout(300)
         print("WIDTH",slug,page.evaluate("document.documentElement.scrollWidth"))
+        assert page.evaluate("document.documentElement.scrollWidth")<=390
         assert not errors,errors
         print("PASS",slug)
         page.close()

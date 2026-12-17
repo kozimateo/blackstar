@@ -5,7 +5,7 @@
 <style>
   #map { height: 58vh; min-height: 320px; border: 1px solid var(--line); border-radius: 0; background: var(--bg); }
   .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9); }
-  .leaflet-container { background: var(--bg); } .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: var(--muted) !important; }
+  .leaflet-container { background: linear-gradient(#ffffff0c 1px, transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px),#091011; background-size:32px 32px; } .leaflet-control-attribution { background: rgba(0,0,0,.6) !important; color: var(--muted) !important; }
   .leaflet-control-attribution a { color: var(--muted) !important; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; } .bar input { flex: 1 1 200px; min-width: 0; }
   .row-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .row-item:last-child { border: 0; }
@@ -15,8 +15,8 @@
 <body>
 <header class="bs-head"><a href="https://github.com/kozimateo/blackstar">Black Star</a><span>Earth observation / 08</span></header>
 <main data-board="atlas"><div class="bs-code">Sentinel-2</div><h1>Plot Watch</h1>
-  <p class="muted">Draw a plot on the map. We check it on every new Sentinel-2 pass (every few days) and alert you when the land changes: new building or cleared ground, fire, or vegetation loss. A change must show on two clear passes before we alert.</p>
-  <form id="unlock"><input type="password" id="secret" placeholder="Local reviewer key" aria-label="Local reviewer key" required autocomplete="off"> <button>Unlock plots</button></form><div id="map"></div>
+  <p class="muted">Draw a plot on the map. Run python scan.py to compare clear Sentinel-2 passes with the previous year. A change must appear twice before it is flagged.</p>
+  <form id="unlock"><input type="password" id="secret" placeholder="Local reviewer key" aria-label="Local reviewer key" required autocomplete="off"> <button>Unlock plots</button></form><div id="map"></div><output id="coords" class="bs-code"></output>
   <div class="bar"><input id="nm" maxlength="200" placeholder="Name (e.g. my olive grove)"><button id="undo">Undo point</button><button id="clear">Clear</button><button class="primary" id="save">Watch this plot</button></div>
   <p class="faint" style="font-size:12px">Tap the map to add corners (at least 3). Max 25 km². Use the key printed by run.py to access saved plots.</p>
   <p id="err" class="v-dangerous"></p>
@@ -29,6 +29,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const map = L.map("map").setView([38.0, 23.7], 9);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(map);
+function position(){const p=map.getCenter();document.getElementById("coords").textContent=p.lat.toFixed(5)+"°, "+p.lng.toFixed(5)+"°  /  Z"+map.getZoom()} map.on("moveend",position);position();
 const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ececed";
 let pts = [], poly = null, layers = L.layerGroup().addTo(map);
 function redraw() { if (poly) map.removeLayer(poly); poly = pts.length ? L.polygon(pts, {color: accent, weight: 2, fillOpacity: .15}).addTo(map) : null; }
@@ -47,7 +48,7 @@ async function load() {
   try {
     const ps = await j("/api/plots"); layers.clearLayers();
     $("#list").innerHTML = ps.map(p => {
-      L.geoJSON(p.geojson, {style: {color: accent, weight: 1, fillOpacity: .08}}).addTo(layers);
+      L.geoJSON(p.geojson, {style: {color: "#ff734b", weight: 2, fillOpacity: .18}}).addTo(layers);
       return `<div class="row-item"><b>${esc(p.name || "Plot " + p.id)}</b> <span class="muted">${p.area_ha} ha · last pass ${esc(p.last_pass || "pending")}${p.pending ? " · change seen once, waiting for the next pass" : ""}</span>
         ${p.alerts.map(a => `<div><span class="v-suspicious">${esc(KIND[a.kind] || a.kind)}</span> ${a.area_ha} ha, first seen ${esc(a.first_seen)}, confirmed ${esc(a.confirmed)}
         <div class="pics"><figure><img src="/api/plots/alerts/${a.id}/before.png" alt="before"><figcaption>before (same season, last year)</figcaption></figure><figure><img src="/api/plots/alerts/${a.id}/after.png" alt="after"><figcaption>after</figcaption></figure></div></div>`).join("")}

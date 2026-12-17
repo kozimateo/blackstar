@@ -40,9 +40,6 @@ async def local(request: Request, call_next):
 def root():
     return RedirectResponse("/tools/plot-watch")
 
-if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8090, access_log=False, proxy_headers=False)
-
 from web.auth import hash_token, new_token
 from core.models import Reviewer
 from core.db import session_scope
@@ -67,3 +64,6 @@ async def unlock(request: Request):
     result = Response(status_code=204)
     result.set_cookie("suite_token", launch_key, httponly=True, samesite="strict")
     return result
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8090, access_log=False, proxy_headers=False)
